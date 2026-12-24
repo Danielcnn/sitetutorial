@@ -1,6 +1,76 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+
+<script>
+const JSON_URL = './dicas-geogebra.json';
+const STORAGE_KEY = 'geogebra_dicas_cache_v1';
+const SOURCE_KEY = 'geogebra_dicas_source_v1'; // 'remoto' | 'local'
+
+function definirEstadoFonte(texto, usandoLocal) {
+  const el = document.getElementById('status-fonte'); // ajuste ao ID do seu elemento
+  if (el) {
+    el.textContent = texto;
+    el.dataset.origem = usandoLocal ? 'local' : 'remoto';
+  }
+}
+
+async function carregarDicas(forcarRemoto = false) {
+  const url = ${JSON_URL}?v=${Date.now()}_${Math.random().toString(36).slice(2, 7)};
+
+  try {
+    const resposta = await fetch(url, {
+      cache: 'no-store',
+      headers: { 'Pragma': 'no-cache', 'Cache-Control': 'no-cache' }
+    });
+    if (!resposta.ok) throw new Error(HTTP ${resposta.status});
+
+    const dados = await resposta.json();
+    const dicas = Array.isArray(dados) ? dados : (dados.dicas ?? []);
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(dicas));
+    localStorage.setItem(SOURCE_KEY, 'remoto');
+    definirEstadoFonte('Atualizado do JSON', false);
+    renderizarDicas(dicas);
+    return dicas;
+  } catch (erro) {
+    const bruto = localStorage.getItem(STORAGE_KEY);
+    if (bruto && !forcarRemoto) {
+      const dicasLocais = JSON.parse(bruto);
+      definirEstadoFonte('Usando dados locais', true);
+      renderizarDicas(dicasLocais);
+      return dicasLocais;
+    }
+    definirEstadoFonte('Falha ao carregar JSON', true);
+    renderizarDicas([]);
+    return [];
+  }
+}
+
+function limparDadosLocais() {
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(SOURCE_KEY);
+  carregarDicas(true);
+}
+
+// Na abertura da página, prioriza sempre o JSON do repositório
+document.addEventListener('DOMContentLoaded', () => {
+  carregarDicas(false);
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+  
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dicas de GeoGebra — Catálogo Dinâmico</title>
