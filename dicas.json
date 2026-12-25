@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "categoria": "GeoGebra",
+    "titulo": "Controle Deslizante para Função Quadrática",
+    "applet": "https://www.geogebra.org/",
+    "imagem": "",
+    "dica": "XxxCrie os controles deslizantes a, b e c e digite f(x) = a*x^2 + b*x + c na Janela de Álgebra para observar o vértice e as raízes em tempo real.",
+    "data": "2026-12-25"
+  },
+  {
+    "id": 2,
+    "categoria": "Geometria",
+    "titulo": "Teorema de Pitágoras Visual",
+    "applet": "",
+    "imagem": "",
+    "dica": "Construa quadrados sobre os três lados de um triângulo retângulo e compare suas áreas para reforçar a relação a² = b² + c².",
+    "data": "2026-12-24"
+  }
+]
