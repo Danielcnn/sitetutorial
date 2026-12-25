@@ -2,10 +2,10 @@
   {
     "id": 1,
     "categoria": "GeoGebra",
-    "titulo": "Controle Deslizante para Função Quadrática",
-    "applet": "https://www.geogebra.org/",
-    "imagem": "",
-    "dica": "XxxCrie os controles deslizantes a, b e c e digite f(x) = a*x^2 + b*x + c na Janela de Álgebra para observar o vértice e as raízes em tempo real.",
+    "titulo": "Teorema de Talles",
+    "applet": "https://www.geogebra.org/m/mt9hrkeu",
+    "imagem": "https://danielcnn.github.io/modelosemgeogebra/dica01.png",
+    "dica": "O Teorema de Tales no círculo afirma que todo ângulo inscrito em uma semicircunferência mede exatamente 90°. Na prática, qualquer triângulo desenhado dentro de um círculo que tenha o diâmetro como um de seus lados e o terceiro vértice tocando a borda (circunferência) será sempre um triângulo retângulo.",
     "data": "2026-12-25"
   },
   {
