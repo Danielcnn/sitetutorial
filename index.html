@@ -125,13 +125,24 @@
       border-color: var(--accent);
     }
 
+    .card-img-wrap {
+      width: 100%;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .card-img {
       width: 100%;
-      height: 180px;
-      object-fit: cover;
-      background: #0b1220;
-      border-bottom: 1px solid var(--border);
+      height: auto;
+      max-height: none;
+      object-fit: contain;
       display: block;
+      cursor: zoom-in;
+      border-radius: 4px;
     }
 
     .card-body { padding: 18px; }
@@ -247,6 +258,30 @@
       gap: 10px;
       margin-top: 18px;
     }
+
+    /* Lightbox para ampliar imagem */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1100;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 92vh;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
   </style>
 </head>
 <body>
@@ -316,6 +351,11 @@
     </div>
   </div>
 
+  <!-- Lightbox de Imagem -->
+  <div class="lightbox" id="imageLightbox" aria-hidden="true">
+    <img id="lightboxImg" src="" alt="Imagem ampliada">
+  </div>
+
   <!-- JSON Embutido (fallback inicial) -->
   <script id="dados-locais" type="application/json">
     [
@@ -351,6 +391,8 @@
     const modalBackdrop = document.getElementById('modalBackdrop');
     const modalTitle = document.getElementById('modalTitle');
     const dicaForm = document.getElementById('dicaForm');
+    const imageLightbox = document.getElementById('imageLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
 
     function salvarLocalStorage() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(todasDicas));
@@ -364,6 +406,19 @@
         .replaceAll('"', '&quot;')
         .replaceAll("'", '&#039;');
     }
+
+    window.ampliarImagem = function(src, alt) {
+      lightboxImg.src = src;
+      lightboxImg.alt = alt || 'Imagem ampliada';
+      imageLightbox.classList.add('open');
+      imageLightbox.setAttribute('aria-hidden', 'false');
+    };
+
+    imageLightbox.addEventListener('click', () => {
+      imageLightbox.classList.remove('open');
+      imageLightbox.setAttribute('aria-hidden', 'true');
+      lightboxImg.src = '';
+    });
 
     function renderizarDicas() {
       const termo = searchInput.value.trim().toLowerCase();
@@ -388,7 +443,7 @@
         card.className = 'card';
 
         const imgHtml = item.imagem
-          ? `<img class="card-img" src="${escapeHtml(item.imagem)}" alt="${escapeHtml(item.titulo)}" onerror="this.style.display='none'">`
+          ? `<div class="card-img-wrap"><img class="card-img" src="${escapeHtml(item.imagem)}" alt="${escapeHtml(item.titulo)}" onclick="ampliarImagem(this.src, this.alt)" onerror="this.parentElement.style.display='none'"></div>`
           : '';
 
         const appletHtml = item.applet
