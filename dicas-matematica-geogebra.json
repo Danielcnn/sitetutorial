@@ -1,5 +1,21 @@
 [
   {
+    "id": 1798233313268,
+    "titulo": "Método de Newton-Raphson (Aplicativo)",
+    "categoria": "Matemática",
+    "applet": "https://www.geogebra.org/m/dbsspaqs",
+    "imagem": "https://danielcnn.github.io/sitetutorial/newton1.png",
+    "dica": "É um algoritmo iterativo para encontrar raízes de funções (valores de x onde f(x) = 0) \n\nComo funciona na prática\n\nA ideia é chutar um ponto inicial x₀, traçar a reta tangente à curva em (x₀, f(x₀)) e usar onde essa reta corta o eixo x como o próximo palpite x₁. Repita até a diferença \\(\\vert{}x_{n+1} - x_n\\vert{}\\) ficar menor que a tolerância desejada."
+  },
+  {
+    "id": 1798233009014,
+    "titulo": "Teorema de Pitágoras",
+    "categoria": "Geometria",
+    "applet": "https://www.geogebra.org/m/suzhghe4",
+    "imagem": "https://danielcnn.github.io/sitetutorial/tpitagoras.png",
+    "dica": "Quiz sobre o Teorema de Pitágoras.\nEm qualquer triângulo retângulo (com um ângulo de 90°), o quadrado da hipotenusa é igual à soma dos quadrados dos catetos: a² = b² + c²."
+  },
+  {
     "id": 1798212237960,
     "titulo": "Geometria - El Postulante",
     "categoria": "GeoGebra",
