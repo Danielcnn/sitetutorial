@@ -1,5 +1,13 @@
 [
   {
+    "id": 1798212237960,
+    "titulo": "Geometria - El Postulante",
+    "categoria": "GeoGebra",
+    "applet": "https://drive.google.com/file/d/1lR_jLtdPYR-ZDssc4fp30EiTUCJyAnht/view?usp=drive_link",
+    "imagem": "https://danielcnn.github.io/sitetutorial/Postulante.png",
+    "dica": "Livro para consulta: \n\nGeometría (Colección El Postulante) é um livro pré-vestibular peruano, mais conhecido pela edição de Salvador Timoteo publicada pela Editorial San Marcos, voltado à preparação para exames de admissão universitária"
+  },
+  {
     "id": 1798204819739,
     "titulo": "Aprendendo Geogebra - Volume 01",
     "categoria": "GeoGebra",
