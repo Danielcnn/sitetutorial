@@ -1,11 +1,27 @@
 [
   {
+    "id": 1798234224542,
+    "titulo": "Propriedades do Eneágono",
+    "categoria": "Geometria",
+    "applet": "https://www.geogebra.org/m/reumdsz8",
+    "imagem": "http://danielcnn.github.io/sitetutorial/ene.png",
+    "dica": "Eneágono é um polígono de 9 lados e 9 vértices (também chamado de nonágono, sinônimo menos comum no português).\nEsse applet mostra a relação entre uma das diagonais do Eneágono e seus lados."
+  },
+  {
+    "id": 1798233938941,
+    "titulo": "Puzzle de Geometria Plana (Quadrados)",
+    "categoria": "Geometria",
+    "applet": "https://www.geogebra.org/m/gg89j66c",
+    "imagem": "https://danielcnn.github.io/sitetutorial/puzzle03.png",
+    "dica": "Puzzles de geometria plana são desafios visuais e matemáticos — em formato de enigma, desenho ou peça física — que usam propriedades de figuras em 2D (triângulos, círculos, quadrados, ângulos e áreas) para chegar a uma resposta. Em vez de depender de decoreba pesada, eles costumam pedir um \"clique\" visual, como notar simetrias ou fazer um traçado auxiliar."
+  },
+  {
     "id": 1798233313268,
     "titulo": "Método de Newton-Raphson (Aplicativo)",
     "categoria": "Matemática",
     "applet": "https://www.geogebra.org/m/dbsspaqs",
     "imagem": "https://danielcnn.github.io/sitetutorial/newton1.png",
-    "dica": "É um algoritmo iterativo para encontrar raízes de funções (valores de x onde f(x) = 0) \n\nComo funciona na prática\n\nA ideia é chutar um ponto inicial x₀, traçar a reta tangente à curva em (x₀, f(x₀)) e usar onde essa reta corta o eixo x como o próximo palpite x₁. Repita até a diferença \\(\\vert{}x_{n+1} - x_n\\vert{}\\) ficar menor que a tolerância desejada."
+    "dica": "É um algoritmo iterativo para encontrar raízes de funções (valores de x onde f(x) = 0) \n\nComo funciona na prática\n\nA ideia é chutar um ponto inicial x₀, traçar a reta tangente à curva em (x₀, f(x₀)) e usar onde essa reta corta o eixo x como o próximo palpite x₁. Repita até a diferença ficar menor que a tolerância desejada."
   },
   {
     "id": 1798233009014,
