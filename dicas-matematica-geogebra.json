@@ -1,26 +1,20 @@
-[
+ [
   {
-    "id": "sample-1",
-    "titulo": "Teorema de Pitágoras Interativo",
-    "categoria": "Geometria",
-    "applet": "https://www.geogebra.org/m/jfqw4q7n",
-    "imagem": "",
-    "dica": "Em qualquer triângulo retângulo, a área do quadrado construído sobre a hipotenusa é igual à soma das áreas dos quadrados construídos sobre os catetos: a² = b² + c²."
-  },
-  {
-    "id": "sample-2",
-    "titulo": "Função Quadrática e Controle Deslizante",
+    "id": 1,
     "categoria": "GeoGebra",
-    "applet": "",
-    "imagem": "",
-    "dica": "Crie três controles deslizantes (a, b e c) no GeoGebra e digite f(x) = a*x^2 + b*x + c no campo de entrada para visualizar em tempo real como cada coeficiente altera a parábola."
+    "titulo": "Teorema de Talles",
+    "applet": "https://www.geogebra.org/m/mt9hrkeu",
+    "imagem": "https://danielcnn.github.io/modelosemgeogebra/dica01.png",
+    "dica": "O Teorema de Tales no círculo afirma que todo ângulo inscrito em uma semicircunferência mede exatamente 90°. Na prática, qualquer triângulo desenhado dentro de um círculo que tenha o diâmetro como um de seus lados e o terceiro vértice tocando a borda (circunferência) será sempre um triângulo retângulo.",
+    "data": "2026-12-25"
   },
   {
-    "id": "sample-3",
-    "titulo": "Dica Rápida de Fatoração",
-    "categoria": "Matemática",
+    "id": 2,
+    "categoria": "Geometria",
+    "titulo": "Teorema de Pitágoras Visual",
     "applet": "",
     "imagem": "",
-    "dica": "Sempre que encontrar uma diferença de dois quadrados, lembre-se da identidade notável: x² − y² = (x + y)(x − y). Isso simplifica rapidamente equações e frações algébricas."
+    "dica": "Construa quadrados sobre os três lados de um triângulo retângulo e compare suas áreas para reforçar a relação a² = b² + c².",
+    "data": "2026-12-24"
   }
 ]
