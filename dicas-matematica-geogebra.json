@@ -1,20 +1,10 @@
- [
+[
   {
-    "id": 1,
-    "categoria": "GeoGebra",
+    "id": "sample-1",
     "titulo": "Teorema de Talles",
+    "categoria": "Geometria",
     "applet": "https://www.geogebra.org/m/mt9hrkeu",
     "imagem": "https://danielcnn.github.io/modelosemgeogebra/dica01.png",
-    "dica": "O Teorema de Tales no círculo afirma que todo ângulo inscrito em uma semicircunferência mede exatamente 90°. Na prática, qualquer triângulo desenhado dentro de um círculo que tenha o diâmetro como um de seus lados e o terceiro vértice tocando a borda (circunferência) será sempre um triângulo retângulo.",
-    "data": "2026-12-25"
-  },
-  {
-    "id": 2,
-    "categoria": "Geometria",
-    "titulo": "Teorema de Pitágoras Visual",
-    "applet": "",
-    "imagem": "",
-    "dica": "Construa quadrados sobre os três lados de um triângulo retângulo e compare suas áreas para reforçar a relação a² = b² + c².",
-    "data": "2026-12-24"
+    "dica": "O Teorema de Tales no círculo afirma que todo ângulo inscrito em uma semicircunferência mede exatamente 90 graus. Em outras palavras, se você desenhar um triângulo dentro de um círculo onde um dos lados é o diâmetro e o terceiro vértice toca qualquer ponto da borda, esse triângulo será sempre um triângulo retângulo."
   }
 ]
