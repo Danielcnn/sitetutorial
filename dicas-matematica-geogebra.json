@@ -1,5 +1,21 @@
 [
   {
+    "id": 1798235369553,
+    "titulo": "Matlab - Métodos Numéricos e gráficos",
+    "categoria": "Matemática",
+    "applet": "https://link.amazon/B0afMixbt",
+    "imagem": "https://danielcnn.github.io/sitetutorial/matlab03.png",
+    "dica": "Neste livro, apresentamos uma série de questões resolvidas usando o Matlab, uma das ferramentas mais populares e poderosas para a computação científica. Os leitores terão acesso a algoritmos para resolver problemas de métodos numéricos, como o método de Newton-Raphson e o método da bisseção, que são fundamentais para encontrar as raízes de equações não lineares. Além disso, os leitores também aprenderão a construir gráficos para visualizar e analisar os resultados obtidos. O livro é indicado para estudantes e profissionais que desejam aprimorar suas habilidades em programação e matemática aplicada usando o Matlab."
+  },
+  {
+    "id": 1798235183928,
+    "titulo": "[MATLAB] Método de Newton-Raphson",
+    "categoria": "Matemática",
+    "applet": "https://telegra.ph/Algoritmo-M%C3%A9todo-de-Newton-Raphson-MATLAB-12-25",
+    "imagem": "http://danielcnn.github.io/sitetutorial/matlab1.png",
+    "dica": "Encontrar as raízes aproximadas da equação, usando o método de Newton-Raphson, com valor incial x = 3. Algoritmo em MATLAB."
+  },
+  {
     "id": 1798234224542,
     "titulo": "Propriedades do Eneágono",
     "categoria": "Geometria",
