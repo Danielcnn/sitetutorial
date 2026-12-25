@@ -1,0 +1,26 @@
+[
+  {
+    "id": "sample-1",
+    "titulo": "Teorema de Pitágoras Interativo",
+    "categoria": "Geometria",
+    "applet": "https://www.geogebra.org/m/jfqw4q7n",
+    "imagem": "",
+    "dica": "Em qualquer triângulo retângulo, a área do quadrado construído sobre a hipotenusa é igual à soma das áreas dos quadrados construídos sobre os catetos: a² = b² + c²."
+  },
+  {
+    "id": "sample-2",
+    "titulo": "Função Quadrática e Controle Deslizante",
+    "categoria": "GeoGebra",
+    "applet": "",
+    "imagem": "",
+    "dica": "Crie três controles deslizantes (a, b e c) no GeoGebra e digite f(x) = a*x^2 + b*x + c no campo de entrada para visualizar em tempo real como cada coeficiente altera a parábola."
+  },
+  {
+    "id": "sample-3",
+    "titulo": "Dica Rápida de Fatoração",
+    "categoria": "Matemática",
+    "applet": "",
+    "imagem": "",
+    "dica": "Sempre que encontrar uma diferença de dois quadrados, lembre-se da identidade notável: x² − y² = (x + y)(x − y). Isso simplifica rapidamente equações e frações algébricas."
+  }
+]
