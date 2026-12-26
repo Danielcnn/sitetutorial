@@ -1,5 +1,13 @@
 [
   {
+    "id": 1798319336210,
+    "titulo": "[PUZZLE] Área do semicírculo",
+    "categoria": "Geometria",
+    "applet": "https://www.geogebra.org/m/wtpgjbkc",
+    "imagem": "http://danielcnn.github.io/sitetutorial/ar2027.png",
+    "dica": "Éssa é uma outra forma de calcular a área do semicírculo, dados dois segmentos a, b e c conforme a figura.\nVocê pode conferir usando a área do círculo em função do raio e dividindo o resultado por dois."
+  },
+  {
     "id": 1798317407292,
     "titulo": "[PUZZLE] Triângulo Equilátero",
     "categoria": "Geometria",
