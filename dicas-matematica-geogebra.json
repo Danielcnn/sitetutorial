@@ -1,5 +1,13 @@
 [
   {
+    "id": 1798317407292,
+    "titulo": "[PUZZLE] Triângulo Equilátero",
+    "categoria": "Geometria",
+    "applet": "https://www.geogebra.org/m/zgtrtw3z",
+    "imagem": "http://danielcnn.github.io/sitetutorial/tq2027.png",
+    "dica": "Puzzles de geometria plana são desafios visuais em 2D que pedem para você descobrir medidas, áreas, ângulos ou montar figuras usando raciocínio lógico e propriedades geométricas — geralmente mais baseados em sacadas do que em decoreba de fórmulas.\n\nEm vez de um enunciado cheio de números prontos, eles costumam dar poucas pistas e exigir um \"olhar diferente\" para o desenho (como recortar mentalmente uma região, girar uma peça ou puxar um traço extra)."
+  },
+  {
     "id": 1798316041653,
     "titulo": "2000 Puzzle de Geometria Plana",
     "categoria": "Geometria",
