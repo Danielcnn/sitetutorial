@@ -1,60 +1,437 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matemática, Geometria e GeoGebra</title>
-<!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-WPKBPZM2');</script>
-    
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f5f8fc;--card:#fff;--ink:#14213d;--mut:#5a6785;--line:#d5deec;--blue:#2257d6;--green:#1d7a4c;--amber:#f4a623}
-body.dark{--bg:#0f1a30;--card:#18263f;--ink:#eef2fb;--mut:#a9b6d3;--line:#2d3e60;--blue:#5b8cff}
-*{box-sizing:border-box}body{margin:0;font:16px/1.6 'Source Sans 3',system-ui,sans-serif;color:var(--ink);background:var(--bg) linear-gradient(var(--line) 1px,transparent 1px) 0 0/28px 28px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px)}
-.container{max-width:1100px;margin:auto;padding:20px}
-header{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;padding:24px 0}
-h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:0 0 10px}h1{font-size:clamp(2rem,5vw,3.4rem)}
-figure{margin:0;background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:12px;text-align:center}figure svg{width:100%;max-height:250px}figure input{width:90%}
-.btn{display:inline-flex;gap:6px;align-items:center;padding:10px 18px;border:2px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.95rem;font-weight:600;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 var(--ink);transition:.12s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)}.btn:active{transform:translateY(3px);box-shadow:none}
-.btn-primary{background:var(--blue);color:#fff}.btn-danger{color:#c62828}.btn-sm{padding:5px 12px;font-size:.85rem}
-:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.filter-btn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:12px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;font-family:inherit;font-size:1rem;font-weight:600;cursor:pointer}
-.filter-btn b{font-size:1.8rem;color:var(--green)}.filter-btn small{color:var(--mut)}
-.filter-btn.active{border-color:var(--blue);box-shadow:inset 0 -5px var(--blue)}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-body:not(.admin) :is(#addBtn,#exportBtn,.card-actions){display:none}
-input[type=search],.modal :is(input,select,textarea){width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
-.status-bar{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--mut);margin:12px 0;font-size:.9rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px}
-.card,.modal,.empty-state{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}.card{display:flex;flex-direction:column;gap:12px}
-.card-header,.card-footer,.modal-header{display:flex;justify-content:space-between;gap:10px;align-items:center}.card-footer{margin-top:auto}
-.category-badge{color:var(--green);font-weight:600;font-size:.85rem}.card-img{width:100%;height:180px;object-fit:contain;background:#fff;border-radius:10px;cursor:zoom-in}
-.tip-box{border-left:4px solid var(--amber);padding-left:12px;white-space:pre-wrap;max-height:10em;overflow:auto}.empty-state{grid-column:1/-1;text-align:center}
-.modal-backdrop{display:none;position:fixed;inset:0;background:#000b;place-items:center;padding:16px;z-index:9}.modal-backdrop.open{display:grid}
-.modal{width:min(520px,100%);max-height:90vh;overflow:auto}.modal form>div{margin-bottom:10px;gap:10px}.lightbox-img{max-width:95%;max-height:90vh}.modal-footer{display:flex;justify-content:flex-end}
-.toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;z-index:10}.toast.show{opacity:1}
-@media(max-width:700px){header{grid-template-columns:1fr}}
-</style></head><body>
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WPKBPZM2"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<div class="container">
-<header><div><h1>Matemática que você pode mexer</h1><p>Dicas, applets de GeoGebra e desafios de cálculo, métodos numéricos e geometria.</p>
-<button id="themeToggle" class="btn" aria-label="Alternar tema">🌙</button></div>
-<figure><svg viewBox="0 0 260 230" role="img" aria-label="Dois quadrados, um girado, com a área comum sombreada">
-<polygon id="sombra" fill="#f4a623" opacity=".6"/><rect x="70" y="70" width="120" height="120" fill="none" stroke="#1d7a4c" stroke-width="3"/>
-<rect id="azul" x="70" y="70" width="120" height="120" fill="none" stroke="#2257d6" stroke-width="3"/></svg>
-<input id="ang" type="range" min="0" max="90" value="30" aria-label="Ângulo α"><div id="valor"></div></figure></header>
-<nav class="tiles" aria-label="Áreas"><button class="filter-btn active" data-category="Todos"><b>∞</b>Todos<small></small></button><button class="filter-btn" data-category="Matemática"><b>∑</b>Matemática<small></small></button><button class="filter-btn" data-category="Geometria"><b>△</b>Geometria<small></small></button><button class="filter-btn" data-category="GeoGebra"><b>◎</b>GeoGebra<small></small></button><button class="filter-btn" data-category="Cálculo"><b>∫</b>Cálculo<small></small></button><button class="filter-btn" data-category="Métodos Numéricos"><b>≈</b>Métodos Numéricos<small></small></button><button class="filter-btn" data-category="Puzzles de Geometria"><b>✦</b>Puzzles de Geometria<small></small></button></nav>
-<div class="actions"><a class="btn" href="https://link.amazon/B05dat2Uu" target="_blank" rel="noopener noreferrer sponsored">📚 Aprendendo GeoGebra</a>
-<button id="refreshBtn" class="btn">↻ Atualizar</button><button id="addBtn" class="btn btn-primary">＋ Adicionar Dica</button><button id="exportBtn" class="btn">⬇ Exportar JSON</button></div>
-<input type="search" id="searchInput" placeholder="Buscar por título, dica ou categoria..." aria-label="Buscar">
-<div class="status-bar"><span id="statusText">Carregando dados...</span><span id="countText"></span></div>
-<main id="cardsGrid" class="grid"></main></div>
-<!-- Modal Adicionar / Editar -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Dicas de Matemática, Geometria e GeoGebra</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef2f7;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --danger: #dc2626;
+      --success: #059669;
+      --badge-bg: #dbeafe;
+      --badge-text: #1e40af;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --badge-bg: #1e3a8a;
+      --badge-text: #bfdbfe;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .badge-top {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--badge-text);
+      background: var(--badge-bg);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 680px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover { background: var(--surface-alt); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .btn-sm { padding: 6px 10px; font-size: 0.82rem; }
+
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filters, .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-box span {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .status-bar {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .category-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card-img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: zoom-in;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .tip-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    /* Modais */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 540px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-group textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .lightbox-img {
+      max-width: 92vw;
+      max-height: 85vh;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 2000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge-top">📐 Recursos Educacionais Interativos</span>
+        <h1>Dicas de Matemática, Geometria e GeoGebra</h1>
+        <p class="subtitle">
+          Adicione, edite, exclua e exporte postagens com applet do GeoGebra, imagem e caixa de dica em uma interface moderna e responsiva.
+        </p>
+      </div>
+      <button id="themeToggle" class="btn" title="Alternar tema">🌙</button>
+    </header>
+
+    <section class="toolbar">
+      <div class="toolbar-row">
+        <div class="filters">
+          <button class="btn filter-btn active" data-category="Todos">Todos</button>
+          <button class="btn filter-btn" data-category="Matemática">Matemática</button>
+          <button class="btn filter-btn" data-category="Geometria">Geometria</button>
+          <button class="btn filter-btn" data-category="GeoGebra">GeoGebra</button>
+        </div>
+        <div class="actions">
+          <a href="https://danielcnn.github.io/modelosemgeogebra/" target="_blank" rel="noopener noreferrer" class="btn">
+            📚 Aprendendo GeoGebra
+          </a>
+          <button id="addBtn" class="btn btn-primary">＋ Adicionar Dica</button>
+          <button id="exportBtn" class="btn">⬇ Exportar JSON</button>
+          <button id="refreshBtn" class="btn">↻ Atualizar</button>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="search" id="searchInput" placeholder="Buscar por título, dica ou categoria..." />
+      </div>
+    </section>
+
+    <div class="status-bar">
+      <span id="statusText">Carregando dados...</span>
+      <span id="countText"></span>
+    </div>
+
+    <main id="cardsGrid" class="grid">
+      <div class="empty-state">Carregando dados...</div>
+    </main>
+  </div>
+
+  <!-- Modal Adicionar / Editar -->
   <div id="postModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
       <div class="modal-header">
@@ -69,7 +446,11 @@ input[type=search],.modal :is(input,select,textarea){width:100%;padding:12px;bor
         </div>
         <div class="form-group">
           <label for="categoria">Categoria</label>
-          <select id="categoria"><option>Matemática</option><option>Geometria</option><option>GeoGebra</option><option>Cálculo</option><option>Métodos Numéricos</option><option>Puzzles de Geometria</option></select>
+          <select id="categoria">
+            <option value="GeoGebra">GeoGebra</option>
+            <option value="Geometria">Geometria</option>
+            <option value="Matemática">Matemática</option>
+          </select>
         </div>
         <div class="form-group">
           <label for="applet">Endereço do Applet (URL)</label>
@@ -225,14 +606,10 @@ input[type=search],.modal :is(input,select,textarea){width:100%;padding:12px;bor
           return matchCategory && matchTerm;
         });
 
-      document.querySelectorAll('.filter-btn').forEach(t => {
-        const c = t.dataset.category, n = posts.filter(p => c === 'Todos' || p.categoria === c).length;
-        t.querySelector('small').textContent = n ? n + (n > 1 ? ' dicas' : ' dica') : 'em breve';
-      });
       countText.textContent = `${filtered.length} de ${posts.length} dica(s)`;
 
       if (filtered.length === 0) {
-        cardsGrid.innerHTML = `<div class="empty-state">Ainda não há dicas aqui. Escolha outra área ou mude a busca.</div>`;
+        cardsGrid.innerHTML = `<div class="empty-state">Nenhuma dica encontrada. Clique em <strong>"＋ Adicionar Dica"</strong> ou ajuste os filtros.</div>`;
         return;
       }
 
@@ -365,19 +742,8 @@ input[type=search],.modal :is(input,select,textarea){width:100%;padding:12px;bor
 
     searchInput.addEventListener('input', renderCards);
 
-    if (new URLSearchParams(location.search).has('admin')) document.body.classList.add('admin');
-
-    const ang = document.getElementById('ang');
-    function girar() {
-      const g = +ang.value;
-      document.getElementById('azul').setAttribute('transform', `rotate(${-g} 70 190)`);
-      const t = 120 * Math.tan((45 - g / 2) * Math.PI / 180);
-      document.getElementById('sombra').setAttribute('points', `70,190 70,70 ${70+t},70 ${70+120*Math.cos(g*Math.PI/180)},${190-120*Math.sin(g*Math.PI/180)}`);
-      document.getElementById('valor').textContent = `α = ${g}°   área = ${Math.tan((45 - g / 2) * Math.PI / 180).toFixed(3)} · z²`;
-    }
-    ang.addEventListener('input', girar); girar();
-
     // Sempre busca do GitHub ao abrir a página
     loadFromGitHub(false);
   </script>
-</body></html>
+</body>
+</html>
