@@ -1,2 +1,2 @@
 # sitetutorial
-Jogos
+Applets em Geogebra 
