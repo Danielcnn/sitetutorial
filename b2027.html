@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Método da Bisseção — MATLAB Interativo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-0: #0b1120;
+      --bg-1: #111827;
+      --bg-2: #1e293b;
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(148, 163, 184, 0.34);
+      --text-0: #f8fafc;
+      --text-1: #cbd5e1;
+      --text-2: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --warn: #fbbf24;
+      --err: #fb7185;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at top right, rgba(52, 211, 153, 0.10), transparent 42%), var(--bg-0);
+      color: var(--text-0);
+      min-height: 100vh;
+    }
+
+    .mono { font-family: var(--font-mono); }
+
+    .container-app {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .card {
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .col-fx { grid-column: span 12; }
+    .col-num { grid-column: span 2; }
+    .col-btn { grid-column: span 2; }
+
+    @media (max-width: 960px) {
+      .col-num { grid-column: span 3; }
+      .col-btn { grid-column: span 6; }
+    }
+
+    @media (max-width: 640px) {
+      .col-num, .col-btn { grid-column: span 12; }
+    }
+
+    label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-1);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-0);
+      color: var(--text-0);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #059669, #34d399);
+      color: #052e16;
+    }
+
+    .btn-check {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #061322;
+    }
+
+    .btn-secondary {
+      background: var(--bg-2);
+      color: var(--text-0);
+      border-color: var(--border-strong);
+    }
+
+    .preset-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.7);
+      color: var(--text-1);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent-2);
+      color: var(--text-0);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 1024px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    pre.code-block {
+      margin: 0;
+      padding: 16px;
+      background: #070c17;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+
+    .kw { color: #38bdf8; font-weight: 600; }
+    .fn { color: #34d399; }
+    .cm { color: #64748b; font-style: italic; }
+    .num { color: #fbbf24; }
+
+    .canvas-box {
+      position: relative;
+      height: 360px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #070c17;
+      overflow: hidden;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
+    canvas:active { cursor: grabbing; }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 760px) {
+      .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .canvas-box { height: 300px; }
+    }
+
+    .kpi {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--text-2);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-val {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-0);
+      word-break: break-word;
+    }
+
+    .table-wrap {
+      max-height: 340px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    th, td {
+      padding: 8px 10px;
+      text-align: right;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      white-space: nowrap;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: #0f172a;
+      color: var(--text-1);
+      font-weight: 600;
+      z-index: 1;
+    }
+
+    tbody tr { cursor: pointer; transition: background 0.12s; }
+    tbody tr:hover { background: rgba(56, 189, 248, 0.10); }
+    tbody tr.active { background: rgba(52, 211, 153, 0.18); }
+
+    .banner {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      border: 1px solid transparent;
+      display: none;
+    }
+
+    .banner.warn {
+      display: block;
+      background: rgba(251, 191, 36, 0.12);
+      border-color: rgba(251, 191, 36, 0.4);
+      color: #fde68a;
+    }
+
+    .banner.err {
+      display: block;
+      background: rgba(251, 113, 133, 0.14);
+      border-color: rgba(251, 113, 133, 0.45);
+      color: #fecdd3;
+    }
+
+    .banner.ok {
+      display: block;
+      background: rgba(52, 211, 153, 0.12);
+      border-color: rgba(52, 211, 153, 0.4);
+      color: #a7f3d0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container-app">
+    <!-- Cabeçalho e controles -->
+    <section class="card p-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+            Método da Bisseção <span class="text-emerald-400">MATLAB</span>
+          </h1>
+          <p class="text-sm text-slate-400 mt-1">
+            Escolha a equação <span class="mono text-slate-200">f(x)</span>, defina o intervalo <span class="mono text-emerald-300">[a, b]</span> e verifique se existe troca de sinal antes de calcular a raiz.
+          </p>
+        </div>
+        <div class="text-xs mono px-3 py-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 text-emerald-300">
+          c = (a + b) / 2 &nbsp;|&nbsp; f(a)·f(b) &lt; 0
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="col-fx">
+          <label for="fxInput">
+            <span>Equação <span class="mono text-emerald-400">f(x)</span></span>
+            <span class="mono text-slate-400 text-[11px]">Suporta: +, -, *, /, ^, sin, sen, cos, tan, exp, ln, sqrt, abs, pi, e</span>
+          </label>
+          <input id="fxInput" type="text" value="x^3 - 4*x - 2" spellcheck="false" autocomplete="off" />
+        </div>
+
+        <div class="col-num">
+          <label for="aInput">Extremo <span class="mono text-sky-400">a</span></label>
+          <input id="aInput" type="number" step="any" value="2" />
+        </div>
+
+        <div class="col-num">
+          <label for="bInput">Extremo <span class="mono text-amber-300">b</span></label>
+          <input id="bInput" type="number" step="any" value="3" />
+        </div>
+
+        <div class="col-num">
+          <label for="tolInput">Tol. <span class="mono text-emerald-400">tol</span></label>
+          <input id="tolInput" type="number" step="any" value="1e-6" />
+        </div>
+
+        <div class="col-num">
+          <label for="maxIterInput">Máx. <span class="mono text-emerald-400">max_it</span></label>
+          <input id="maxIterInput" type="number" min="1" max="5000" step="1" value="100" />
+        </div>
+
+        <div class="col-btn">
+          <button id="checkBtn" class="btn btn-check" type="button">Verificar [a, b]</button>
+        </div>
+
+        <div class="col-btn">
+          <button id="runBtn" class="btn btn-primary" type="button">Calcular Raiz</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs text-slate-400 mr-1">Exemplos rápidos:</span>
+          <button type="button" class="preset-btn" data-fx="x^3 - 4*x - 2" data-a="2" data-b="3">x^3 - 4*x - 2 [2, 3]</button>
+          <button type="button" class="preset-btn" data-fx="x^3 - 4*x - 2" data-a="-2" data-b="-1">x^3 - 4*x - 2 [-2, -1]</button>
+          <button type="button" class="preset-btn" data-fx="x*sin(x) - cos(x)" data-a="0" data-b="1">x*sin(x) - cos(x) [0, 1]</button>
+          <button type="button" class="preset-btn" data-fx="exp(-x) - x" data-a="0" data-b="1">exp(-x) - x [0, 1]</button>
+          <button type="button" class="preset-btn" data-fx="x^2 - 5" data-a="2" data-b="3">x^2 - 5 [2, 3]</button>
+        </div>
+        <button id="resetBtn" type="button" class="preset-btn">Resetar</button>
+      </div>
+
+      <!-- Status de Bolzano / Mensagens -->
+      <div id="bolzanoCard" class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs mono">
+        <div class="px-3 py-2 rounded-lg border border-slate-700/70 bg-slate-900/70 flex justify-between">
+          <span class="text-slate-400">f(a)</span>
+          <span id="valFa" class="text-sky-300 font-semibold">—</span>
+        </div>
+        <div class="px-3 py-2 rounded-lg border border-slate-700/70 bg-slate-900/70 flex justify-between">
+          <span class="text-slate-400">f(b)</span>
+          <span id="valFb" class="text-amber-300 font-semibold">—</span>
+        </div>
+        <div class="px-3 py-2 rounded-lg border border-slate-700/70 bg-slate-900/70 flex justify-between">
+          <span class="text-slate-400">f(a) · f(b)</span>
+          <span id="valProd" class="text-slate-200 font-semibold">—</span>
+        </div>
+      </div>
+
+      <div id="banner" class="banner" role="status"></div>
+    </section>
+
+    <!-- Coluna esquerda: Algoritmo MATLAB | Coluna direita: KPIs + Gráfico + Tabela -->
+    <div class="main-grid">
+      <section class="card p-5 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-semibold">Algoritmo em MATLAB</h2>
+            <p class="text-xs text-slate-400 mt-0.5">
+              Sincronizado com sua função e intervalo, com verificação de <span class="mono">f(a)*f(b) &lt; 0</span>.
+            </p>
+          </div>
+          <button id="copyBtn" type="button" class="btn btn-secondary !w-auto !px-3 !py-1.5 text-xs">
+            Copiar .m
+          </button>
+        </div>
+        <pre id="matlabCode" class="code-block"></pre>
+      </section>
+
+      <section class="flex flex-col gap-4">
+        <div class="card p-4">
+          <div class="summary-grid">
+            <div class="kpi">
+              <div class="kpi-label">Raiz aproximada (c)</div>
+              <div id="kpiRoot" class="kpi-val text-emerald-300">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">f(c)</div>
+              <div id="kpiFc" class="kpi-val">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Iterações</div>
+              <div id="kpiIter" class="kpi-val">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Largura |b − a|</div>
+              <div id="kpiWidth" class="kpi-val">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="text-base font-semibold">Gráfico e Intervalo [a, b]</h2>
+            <div class="flex flex-wrap items-center gap-3 text-xs text-slate-300">
+              <button id="fitBtn" type="button" class="preset-btn">Ajustar zoom</button>
+              <span id="hoverReadout" class="mono text-slate-400">Passe o mouse</span>
+            </div>
+          </div>
+          <div class="canvas-box">
+            <canvas id="plotCanvas"></canvas>
+          </div>
+        </div>
+
+        <div class="card p-4">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h2 class="text-base font-semibold">Tabela de Iterações</h2>
+            <span class="text-xs text-slate-400">Clique em uma linha para visualizar o subintervalo</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Iter</th>
+                  <th>a</th>
+                  <th>b</th>
+                  <th>c = (a+b)/2</th>
+                  <th>f(c)</th>
+                  <th>|b − a|</th>
+                </tr>
+              </thead>
+              <tbody id="iterBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const dom = {
+        fxInput: document.getElementById('fxInput'),
+        aInput: document.getElementById('aInput'),
+        bInput: document.getElementById('bInput'),
+        tolInput: document.getElementById('tolInput'),
+        maxIterInput: document.getElementById('maxIterInput'),
+        checkBtn: document.getElementById('checkBtn'),
+        runBtn: document.getElementById('runBtn'),
+        resetBtn: document.getElementById('resetBtn'),
+        copyBtn: document.getElementById('copyBtn'),
+        valFa: document.getElementById('valFa'),
+        valFb: document.getElementById('valFb'),
+        valProd: document.getElementById('valProd'),
+        banner: document.getElementById('banner'),
+        matlabCode: document.getElementById('matlabCode'),
+        kpiRoot: document.getElementById('kpiRoot'),
+        kpiFc: document.getElementById('kpiFc'),
+        kpiIter: document.getElementById('kpiIter'),
+        kpiWidth: document.getElementById('kpiWidth'),
+        fitBtn: document.getElementById('fitBtn'),
+        hoverReadout: document.getElementById('hoverReadout'),
+        canvas: document.getElementById('plotCanvas'),
+        iterBody: document.getElementById('iterBody')
+      };
+
+      const state = {
+        f: null,
+        result: null,
+        selectedIter: -1,
+        matlabPlain: '',
+        view: { xMin: 0, xMax: 4, yMin: -6, yMax: 16 },
+        drag: null
+      };
+
+      function showBanner(msg, type) {
+        dom.banner.textContent = msg;
+        dom.banner.className = 'banner ' + (type || 'warn');
+      }
+
+      function clearBanner() {
+        dom.banner.textContent = '';
+        dom.banner.className = 'banner';
+      }
+
+      function normalizeExpr(raw) {
+        return String(raw || '')
+          .replace(/\bsen\s*\(/gi, 'sin(')
+          .replace(/\btg\s*\(/gi, 'tan(')
+          .replace(/\be\b/g, 'E')
+          .replace(/\bpi\b/gi, 'PI');
+      }
+
+      function toMatlabExpr(raw) {
+        return String(raw || '').trim()
+          .replace(/\bsen\s*\(/gi, 'sin(')
+          .replace(/\btg\s*\(/gi, 'tan(')
+          .replace(/\bln\s*\(/gi, 'log(')
+          .replace(/\be\b/g, 'exp(1)');
+      }
+
+      // Parser recursivo seguro (sem eval)
+      function tokenize(expr) {
+        const s = normalizeExpr(expr);
+        const tokens = [];
+        let i = 0;
+        while (i < s.length) {
+          const ch = s[i];
+          if (/\s/.test(ch)) { i++; continue; }
+          if (/[0-9.]/.test(ch)) {
+            let num = '';
+            while (i < s.length && /[0-9.eE+-]/.test(s[i])) {
+              if ((s[i] === '+' || s[i] === '-') && !/[eE]$/.test(num)) break;
+              num += s[i++];
+            }
+            const val = Number(num);
+            if (!Number.isFinite(val)) throw new Error('Número inválido: ' + num);
+            tokens.push({ type: 'num', value: val });
+            continue;
+          }
+          if (/[A-Za-z_]/.test(ch)) {
+            let id = '';
+            while (i < s.length && /[A-Za-z0-9_]/.test(s[i])) id += s[i++];
+            tokens.push({ type: 'id', value: id });
+            continue;
+          }
+          if ('+-*/^(),'.includes(ch)) {
+            tokens.push({ type: 'op', value: ch });
+            i++;
+            continue;
+          }
+          throw new Error('Caractere inválido: ' + ch);
+        }
+        return tokens;
+      }
+
+      function compileSafeReal(expr) {
+        const tokens = tokenize(expr);
+        if (!tokens.length) throw new Error('Expressão vazia.');
+        let pos = 0;
+        let currentX = 0;
+
+        const peek = () => tokens[pos];
+        const consume = () => tokens[pos++];
+
+        function parseExpr() { return parseAddSub(); }
+
+        function parseAddSub() {
+          let left = parseMulDiv();
+          while (peek() && (peek().value === '+' || peek().value === '-')) {
+            const op = consume().value;
+            const right = parseMulDiv();
+            left = op === '+' ? left + right : left - right;
+          }
+          return left;
+        }
+
+        function parseMulDiv() {
+          let left = parseUnary();
+          while (peek()) {
+            const t = peek();
+            if (t.value === '*' || t.value === '/') {
+              const op = consume().value;
+              const right = parseUnary();
+              left = op === '*' ? left * right : left / right;
+            } else if (t.type === 'num' || t.type === 'id' || t.value === '(') {
+              const right = parseUnary();
+              left = left * right;
+            } else {
+              break;
+            }
+          }
+          return left;
+        }
+
+        function parseUnary() {
+          if (peek() && peek().value === '+') { consume(); return parseUnary(); }
+          if (peek() && peek().value === '-') { consume(); return -parseUnary(); }
+          return parsePow();
+        }
+
+        function parsePow() {
+          const base = parsePrimary();
+          if (peek() && peek().value === '^') {
+            consume();
+            return Math.pow(base, parseUnary());
+          }
+          return base;
+        }
+
+        function parsePrimary() {
+          const t = peek();
+          if (!t) throw new Error('Fim inesperado da expressão.');
+          if (t.type === 'num') { consume(); return t.value; }
+          if (t.value === '(') {
+            consume();
+            const v = parseExpr();
+            if (!peek() || peek().value !== ')') throw new Error('Parêntese ")" esperado.');
+            consume();
+            return v;
+          }
+          if (t.type === 'id') {
+            consume();
+            const name = t.value;
+            if (name === 'x') return currentX;
+            if (name === 'PI') return Math.PI;
+            if (name === 'E') return Math.E;
+            if (peek() && peek().value === '(') {
+              consume();
+              const arg = parseExpr();
+              if (!peek() || peek().value !== ')') throw new Error('Parêntese ")" esperado após ' + name);
+              consume();
+              const map = {
+                sin: Math.sin, cos: Math.cos, tan: Math.tan,
+                exp: Math.exp, log: Math.log, ln: Math.log,
+                sqrt: Math.sqrt, abs: Math.abs
+              };
+              if (!map[name]) throw new Error('Função não suportada: ' + name);
+              return map[name](arg);
+            }
+            throw new Error('Identificador desconhecido: ' + name);
+          }
+          throw new Error('Token inesperado: ' + t.value);
+        }
+
+        return function evalReal(x) {
+          pos = 0;
+          currentX = x;
+          const out = parseExpr();
+          if (pos !== tokens.length) throw new Error('Expressão incompleta.');
+          return out;
+        };
+      }
+
+      function buildMatlabCode(fxRaw, a, b, tol, maxIt) {
+        const fxM = toMatlabExpr(fxRaw);
+        return `% Define a função a ser resolvida
+f = @(x) ${fxM};
+
+% Define o intervalo inicial
+a = ${a};
+b = ${b};
+
+% Define a tolerância para o critério de parada
+tol = ${tol};
+
+% Define o número máximo de iterações
+max_it = ${maxIt};
+
+% Verifica se existe raiz no intervalo (Teorema de Bolzano)
+if f(a)*f(b) > 0
+    error('Não há garantia de raiz no intervalo [a, b].');
+end
+
+% Iteração do método da bisseção
+fprintf('%-6s %-12s %-12s %-12s %-12s %-12s\\n', 'Iter', 'a', 'b', 'c', 'f(c)', '|b-a|');
+for i = 1:max_it
+    % Calcula o ponto médio do intervalo
+    c = (a + b)/2;
+    fc = f(c);
+    fprintf('%-6d %-12.6f %-12.6f %-12.6f %-12.6f %-12.6e\\n', i, a, b, c, fc, abs(b - a));
+
+    % Critério de parada
+    if abs(b - a) < tol || fc == 0
+        break;
+    end
+
+    % Atualiza os extremos do intervalo
+    if f(a)*fc < 0
+        b = c;
+    else
+        a = c;
+    end
+end
+
+fprintf('\\nRaiz aproximada: %.8f\\n', c);`;
+      }
+
+      function escapeHtml(s) {
+        return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function highlightMatlab(code) {
+        return escapeHtml(code)
+          .replace(/(%.*$)/gm, '<span class="cm">$1</span>')
+          .replace(/\b(for|end|if|else|elseif|break|error)\b/g, '<span class="kw">$1</span>')
+          .replace(/\b(fprintf|sin|cos|tan|exp|log|sqrt|abs)\b/g, '<span class="fn">$1</span>')
+          .replace(/\b(\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)\b/g, '<span class="num">$1</span>');
+      }
+
+      function fmtNum(v, dec = 6) {
+        if (!Number.isFinite(v)) return 'NaN';
+        if (Math.abs(v) > 0 && (Math.abs(v) < 1e-4 || Math.abs(v) >= 1e5)) return v.toExponential(3);
+        return v.toFixed(dec);
+      }
+
+      function validateInputs() {
+        const fxRaw = dom.fxInput.value.trim();
+        const a = parseFloat(dom.aInput.value);
+        const b = parseFloat(dom.bInput.value);
+        const tol = parseFloat(dom.tolInput.value);
+        const maxIt = parseInt(dom.maxIterInput.value, 10);
+
+        if (!fxRaw || !Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(tol) || tol <= 0 || !Number.isFinite(maxIt) || maxIt < 1) {
+          showBanner('Verifique f(x), a, b, tol (> 0) e max_it (>= 1).', 'err');
+          return null;
+        }
+        if (a === b) {
+          showBanner('Os extremos a e b devem ser diferentes.', 'err');
+          return null;
+        }
+        let f;
+        try {
+          f = compileSafeReal(fxRaw);
+        } catch (e) {
+          showBanner('Erro em f(x): ' + e.message, 'err');
+          return null;
+        }
+        return { fxRaw, f, a: Math.min(a, b), b: Math.max(a, b), tol, maxIt };
+      }
+
+      function updateBolzano(f, a, b) {
+        const fa = f(a);
+        const fb = f(b);
+        const prod = fa * fb;
+
+        dom.valFa.textContent = fmtNum(fa, 5);
+        dom.valFb.textContent = fmtNum(fb, 5);
+        dom.valProd.textContent = Number.isFinite(prod) ? prod.toExponential(3) : 'NaN';
+
+        if (!Number.isFinite(fa) || !Number.isFinite(fb)) {
+          dom.valProd.className = 'text-rose-400 font-semibold';
+          return { ok: false, reason: 'nan', fa, fb, prod };
+        }
+        if (fa === 0) {
+          dom.valProd.className = 'text-emerald-300 font-semibold';
+          return { ok: true, exactRoot: a, fa, fb, prod };
+        }
+        if (fb === 0) {
+          dom.valProd.className = 'text-emerald-300 font-semibold';
+          return { ok: true, exactRoot: b, fa, fb, prod };
+        }
+        if (prod < 0) {
+          dom.valProd.className = 'text-emerald-300 font-semibold';
+          return { ok: true, fa, fb, prod };
+        }
+        dom.valProd.className = 'text-amber-300 font-semibold';
+        return { ok: false, reason: 'same_sign', fa, fb, prod };
+      }
+
+      function runBisection(f, a0, b0, tol, maxIt) {
+        const rows = [];
+        let a = a0;
+        let b = b0;
+        let c = (a + b) / 2;
+        let status = 'max_it';
+
+        for (let i = 1; i <= maxIt; i++) {
+          c = (a + b) / 2;
+          const fa = f(a);
+          const fc = f(c);
+          const width = Math.abs(b - a);
+          rows.push({ iter: i, a, b, c, fc, width });
+
+          if (!Number.isFinite(fa) || !Number.isFinite(fc)) {
+            status = 'nan';
+            break;
+          }
+          if (width < tol || fc === 0) {
+            status = 'converged';
+            break;
+          }
+          if (fa * fc < 0) {
+            b = c;
+          } else {
+            a = c;
+          }
+        }
+        return { rows, root: c, fRoot: f(c), width: Math.abs(b - a), status };
+      }
+
+      function renderTableAndSummary(res) {
+        dom.kpiRoot.textContent = res && Number.isFinite(res.root) ? res.root.toFixed(6) : '—';
+        dom.kpiFc.textContent = res && Number.isFinite(res.fRoot) ? res.fRoot.toExponential(2) : '—';
+        dom.kpiIter.textContent = res ? String(res.rows.length) : '—';
+        dom.kpiWidth.textContent = res && Number.isFinite(res.width) ? res.width.toExponential(2) : '—';
+
+        dom.iterBody.innerHTML = '';
+        if (!res) return;
+
+        res.rows.forEach((r, idx) => {
+          const tr = document.createElement('tr');
+          if (idx === state.selectedIter) tr.classList.add('active');
+          tr.innerHTML = `
+            <td>${r.iter}</td>
+            <td>${fmtNum(r.a)}</td>
+            <td>${fmtNum(r.b)}</td>
+            <td class="text-emerald-300 font-semibold">${fmtNum(r.c)}</td>
+            <td>${fmtNum(r.fc)}</td>
+            <td>${r.width.toExponential(2)}</td>
+          `;
+          tr.addEventListener('click', () => {
+            state.selectedIter = idx;
+            renderTableAndSummary(res);
+            drawPlot();
+          });
+          dom.iterBody.appendChild(tr);
+        });
+      }
+
+      function autoFitView(a, b) {
+        const span = Math.max(1.5, (b - a) * 1.4);
+        const cx = (a + b) / 2;
+        let yMin = -6, yMax = 6;
+        if (state.f) {
+          const vals = [];
+          for (let k = 0; k <= 120; k++) {
+            const x = cx - span + (2 * span * k) / 120;
+            const y = state.f(x);
+            if (Number.isFinite(y) && Math.abs(y) < 1e4) vals.push(y);
+          }
+          if (vals.length) {
+            const minV = Math.min(...vals);
+            const maxV = Math.max(...vals);
+            const pad = Math.max(1, (maxV - minV) * 0.2);
+            yMin = minV - pad;
+            yMax = maxV + pad;
+          }
+        }
+        state.view = { xMin: cx - span, xMax: cx + span, yMin, yMax };
+      }
+
+      function resizeCanvas() {
+        const rect = dom.canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        dom.canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        dom.canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        drawPlot();
+      }
+
+      function drawPlot() {
+        const ctx = dom.canvas.getContext('2d');
+        const w = dom.canvas.width;
+        const h = dom.canvas.height;
+        const { xMin, xMax, yMin, yMax } = state.view;
+        const toPx = (x) => ((x - xMin) / (xMax - xMin)) * w;
+        const toPy = (y) => h - ((y - yMin) / (yMax - yMin)) * h;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Eixos
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+        ctx.lineWidth = 1.2;
+        if (yMin <= 0 && yMax >= 0) {
+          const y0 = toPy(0);
+          ctx.beginPath(); ctx.moveTo(0, y0); ctx.lineTo(w, y0); ctx.stroke();
+        }
+        if (xMin <= 0 && xMax >= 0) {
+          const x0 = toPx(0);
+          ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x0, h); ctx.stroke();
+        }
+
+        // Faixa do intervalo [a, b] da iteração selecionada (ou inicial)
+        const activeRow = (state.result && state.selectedIter >= 0) ? state.result.rows[state.selectedIter] : null;
+        const ia = activeRow ? activeRow.a : parseFloat(dom.aInput.value);
+        const ib = activeRow ? activeRow.b : parseFloat(dom.bInput.value);
+        if (Number.isFinite(ia) && Number.isFinite(ib)) {
+          const x1 = toPx(Math.min(ia, ib));
+          const x2 = toPx(Math.max(ia, ib));
+          ctx.fillStyle = 'rgba(52, 211, 153, 0.12)';
+          ctx.fillRect(x1, 0, Math.max(2, x2 - x1), h);
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.7)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(toPx(ia), 0); ctx.lineTo(toPx(ia), h); ctx.stroke();
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.7)';
+          ctx.beginPath(); ctx.moveTo(toPx(ib), 0); ctx.lineTo(toPx(ib), h); ctx.stroke();
+        }
+
+        // Curva f(x)
+        if (state.f) {
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          let started = false;
+          const steps = Math.max(200, Math.floor(w / 2));
+          for (let i = 0; i <= steps; i++) {
+            const x = xMin + ((xMax - xMin) * i) / steps;
+            const y = state.f(x);
+            if (!Number.isFinite(y) || Math.abs(y) > 1e5) { started = false; continue; }
+            const px = toPx(x), py = toPy(y);
+            if (!started) { ctx.moveTo(px, py); started = true; }
+            else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        }
+
+        // Ponto médio c da iteração selecionada
+        if (activeRow && Number.isFinite(activeRow.c) && Number.isFinite(activeRow.fc)) {
+          ctx.fillStyle = '#34d399';
+          ctx.beginPath();
+          ctx.arc(toPx(activeRow.c), toPy(activeRow.fc), 6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function checkOnly(shouldAutoFit) {
+        clearBanner();
+        const parsed = validateInputs();
+        if (!parsed) return;
+        const { fxRaw, f, a, b, tol, maxIt } = parsed;
+        state.f = f;
+        state.matlabPlain = buildMatlabCode(fxRaw, a, b, tol, maxIt);
+        dom.matlabCode.innerHTML = highlightMatlab(state.matlabPlain);
+
+        const check = updateBolzano(f, a, b);
+        if (check.exactRoot !== undefined) {
+          showBanner(`Raiz exata encontrada no extremo: x = ${check.exactRoot}.`, 'ok');
+        } else if (check.ok) {
+          showBanner(`Existe troca de sinal em [${a}, ${b}] (f(a)·f(b) < 0). Raiz garantida pelo Teorema de Bolzano!`, 'ok');
+        } else if (check.reason === 'nan') {
+          showBanner('f(x) não é finita em um dos extremos do intervalo.', 'err');
+        } else {
+          showBanner(`Sem troca de sinal em [${a}, ${b}] (f(a)·f(b) > 0). Não há garantia de raiz nesse intervalo.`, 'warn');
+        }
+
+        if (shouldAutoFit) autoFitView(a, b);
+        drawPlot();
+      }
+
+      function execute(shouldAutoFit) {
+        clearBanner();
+        const parsed = validateInputs();
+        if (!parsed) return;
+        const { fxRaw, f, a, b, tol, maxIt } = parsed;
+        state.f = f;
+        state.matlabPlain = buildMatlabCode(fxRaw, a, b, tol, maxIt);
+        dom.matlabCode.innerHTML = highlightMatlab(state.matlabPlain);
+
+        const check = updateBolzano(f, a, b);
+        if (!check.ok) {
+          state.result = null;
+          state.selectedIter = -1;
+          renderTableAndSummary(null);
+          if (check.reason === 'nan') {
+            showBanner('f(x) não é finita em um dos extremos. Ajuste o intervalo.', 'err');
+          } else {
+            showBanner(`Não há troca de sinal em [${a}, ${b}] (f(a)·f(b) > 0). Escolha outro intervalo para aplicar a bisseção.`, 'warn');
+          }
+          if (shouldAutoFit) autoFitView(a, b);
+          drawPlot();
+          return;
+        }
+
+        const res = runBisection(f, a, b, tol, maxIt);
+        state.result = res;
+        state.selectedIter = res.rows.length ? res.rows.length - 1 : -1;
+        renderTableAndSummary(res);
+
+        if (res.status === 'converged') {
+          showBanner(`Raiz aproximada encontrada em ${res.rows.length} iterações: x ≈ ${res.root.toFixed(8)}.`, 'ok');
+        } else if (res.status === 'nan') {
+          showBanner('Valor não finito encontrado durante as iterações.', 'err');
+        } else {
+          showBanner('Atingiu max_it sem atingir a tolerância desejada.', 'warn');
+        }
+
+        if (shouldAutoFit) autoFitView(a, b);
+        drawPlot();
+      }
+
+      function resetDefaults() {
+        dom.fxInput.value = 'x^3 - 4*x - 2';
+        dom.aInput.value = '2';
+        dom.bInput.value = '3';
+        dom.tolInput.value = '1e-6';
+        dom.maxIterInput.value = '100';
+        execute(true);
+      }
+
+      function copyMatlab() {
+        const ta = document.createElement('textarea');
+        ta.value = state.matlabPlain;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showBanner('Código MATLAB copiado para a área de transferência.', 'ok');
+        } catch {
+          showBanner('Não foi possível copiar automaticamente.', 'warn');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Interação no canvas
+      dom.canvas.addEventListener('mousedown', (e) => {
+        state.drag = { x: e.clientX, y: e.clientY, view: { ...state.view } };
+      });
+      window.addEventListener('mouseup', () => { state.drag = null; });
+      window.addEventListener('mousemove', (e) => {
+        const rect = dom.canvas.getBoundingClientRect();
+        const xNorm = (e.clientX - rect.left) / Math.max(1, rect.width);
+        const yNorm = (e.clientY - rect.top) / Math.max(1, rect.height);
+        if (xNorm >= 0 && xNorm <= 1 && yNorm >= 0 && yNorm <= 1) {
+          const xVal = state.view.xMin + xNorm * (state.view.xMax - state.view.xMin);
+          const yVal = state.f ? state.f(xVal) : NaN;
+          dom.hoverReadout.textContent = `x=${xVal.toFixed(3)} | f(x)=${Number.isFinite(yVal) ? yVal.toFixed(3) : '—'}`;
+        }
+        if (!state.drag) return;
+        const dx = (e.clientX - state.drag.x) / Math.max(1, rect.width);
+        const dy = (e.clientY - state.drag.y) / Math.max(1, rect.height);
+        const spanX = state.drag.view.xMax - state.drag.view.xMin;
+        const spanY = state.drag.view.yMax - state.drag.view.yMin;
+        state.view.xMin = state.drag.view.xMin - dx * spanX;
+        state.view.xMax = state.drag.view.xMax - dx * spanX;
+        state.view.yMin = state.drag.view.yMin + dy * spanY;
+        state.view.yMax = state.drag.view.yMax + dy * spanY;
+        drawPlot();
+      });
+      dom.canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const factor = e.deltaY > 0 ? 1.15 : 0.87;
+        const cx = (state.view.xMin + state.view.xMax) / 2;
+        const cy = (state.view.yMin + state.view.yMax) / 2;
+        const spanX = ((state.view.xMax - state.view.xMin) * factor) / 2;
+        const spanY = ((state.view.yMax - state.view.yMin) * factor) / 2;
+        state.view = { xMin: cx - spanX, xMax: cx + spanX, yMin: cy - spanY, yMax: cy + spanY };
+        drawPlot();
+      }, { passive: false });
+
+      dom.checkBtn.addEventListener('click', () => checkOnly(true));
+      dom.runBtn.addEventListener('click', () => execute(true));
+      dom.resetBtn.addEventListener('click', resetDefaults);
+      dom.copyBtn.addEventListener('click', copyMatlab);
+      dom.fitBtn.addEventListener('click', () => {
+        const a = parseFloat(dom.aInput.value) || 0;
+        const b = parseFloat(dom.bInput.value) || 1;
+        autoFitView(Math.min(a, b), Math.max(a, b));
+        drawPlot();
+      });
+
+      document.querySelectorAll('.preset-btn[data-fx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          dom.fxInput.value = btn.dataset.fx;
+          dom.aInput.value = btn.dataset.a;
+          dom.bInput.value = btn.dataset.b;
+          execute(true);
+        });
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('load', () => {
+        resizeCanvas();
+        execute(true);
+      });
+    })();
+  </script>
+</body>
+</html>
