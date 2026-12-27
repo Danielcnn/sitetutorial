@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matemática, Geometria e GeoGebra</title>
+<!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WPKBPZM2');</script>
+    
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f8fc;--card:#fff;--ink:#14213d;--mut:#5a6785;--line:#d5deec;--blue:#2257d6;--green:#1d7a4c;--amber:#f4a623}
+body.dark{--bg:#0f1a30;--card:#18263f;--ink:#eef2fb;--mut:#a9b6d3;--line:#2d3e60;--blue:#5b8cff}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 'Source Sans 3',system-ui,sans-serif;color:var(--ink);background:var(--bg) linear-gradient(var(--line) 1px,transparent 1px) 0 0/28px 28px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px)}
+.container{max-width:1100px;margin:auto;padding:20px}
+header{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;padding:24px 0}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:0 0 10px}h1{font-size:clamp(2rem,5vw,3.4rem)}
+figure{margin:0;background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:12px;text-align:center}figure svg{width:100%;max-height:250px}figure input{width:90%}
+.btn{display:inline-flex;gap:6px;align-items:center;padding:10px 18px;border:2px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.95rem;font-weight:600;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 var(--ink);transition:.12s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)}.btn:active{transform:translateY(3px);box-shadow:none}
+.btn-primary{background:var(--blue);color:#fff}.btn-danger{color:#c62828}.btn-sm{padding:5px 12px;font-size:.85rem}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.filter-btn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:12px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;font-family:inherit;font-size:1rem;font-weight:600;cursor:pointer}
+.filter-btn b{font-size:1.8rem;color:var(--green)}.filter-btn small{color:var(--mut)}
+.filter-btn.active{border-color:var(--blue);box-shadow:inset 0 -5px var(--blue)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+body:not(.admin) :is(#addBtn,#exportBtn,.card-actions){display:none}
+input[type=search],.modal :is(input,select,textarea){width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+.status-bar{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--mut);margin:12px 0;font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px}
+.card,.modal,.empty-state{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}.card{display:flex;flex-direction:column;gap:12px}
+.card-header,.card-footer,.modal-header{display:flex;justify-content:space-between;gap:10px;align-items:center}.card-footer{margin-top:auto}
+.category-badge{color:var(--green);font-weight:600;font-size:.85rem}.card-img{width:100%;height:180px;object-fit:contain;background:#fff;border-radius:10px;cursor:zoom-in}
+.tip-box{border-left:4px solid var(--amber);padding-left:12px;white-space:pre-wrap;max-height:10em;overflow:auto}.empty-state{grid-column:1/-1;text-align:center}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#000b;place-items:center;padding:16px;z-index:9}.modal-backdrop.open{display:grid}
+.modal{width:min(520px,100%);max-height:90vh;overflow:auto}.modal form>div{margin-bottom:10px;gap:10px}.lightbox-img{max-width:95%;max-height:90vh}.modal-footer{display:flex;justify-content:flex-end}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;z-index:10}.toast.show{opacity:1}
+@media(max-width:700px){header{grid-template-columns:1fr}}
+</style></head><body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WPKBPZM2"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class="container">
+<header><div><h1>Matemática que você pode mexer</h1><p>Dicas, applets de GeoGebra e desafios de cálculo, métodos numéricos e geometria.</p>
+<button id="themeToggle" class="btn" aria-label="Alternar tema">🌙</button></div>
+<figure><svg viewBox="0 0 260 230" role="img" aria-label="Dois quadrados, um girado, com a área comum sombreada">
+<polygon id="sombra" fill="#f4a623" opacity=".6"/><rect x="70" y="70" width="120" height="120" fill="none" stroke="#1d7a4c" stroke-width="3"/>
+<rect id="azul" x="70" y="70" width="120" height="120" fill="none" stroke="#2257d6" stroke-width="3"/></svg>
+<input id="ang" type="range" min="0" max="90" value="30" aria-label="Ângulo α"><div id="valor"></div></figure></header>
+<nav class="tiles" aria-label="Áreas"><button class="filter-btn active" data-category="Todos"><b>∞</b>Todos<small></small></button><button class="filter-btn" data-category="Matemática"><b>∑</b>Matemática<small></small></button><button class="filter-btn" data-category="Geometria"><b>△</b>Geometria<small></small></button><button class="filter-btn" data-category="GeoGebra"><b>◎</b>GeoGebra<small></small></button><button class="filter-btn" data-category="Cálculo"><b>∫</b>Cálculo<small></small></button><button class="filter-btn" data-category="Métodos Numéricos"><b>≈</b>Métodos Numéricos<small></small></button><button class="filter-btn" data-category="Puzzles de Geometria"><b>✦</b>Puzzles de Geometria<small></small></button></nav>
+<div class="actions"><a class="btn" href="https://link.amazon/B05dat2Uu" target="_blank" rel="noopener noreferrer sponsored">📚 Aprendendo GeoGebra</a>
+<button id="refreshBtn" class="btn">↻ Atualizar</button><button id="addBtn" class="btn btn-primary">＋ Adicionar Dica</button><button id="exportBtn" class="btn">⬇ Exportar JSON</button></div>
+<input type="search" id="searchInput" placeholder="Buscar por título, dica ou categoria..." aria-label="Buscar">
+<div class="status-bar"><span id="statusText">Carregando dados...</span><span id="countText"></span></div>
+<main id="cardsGrid" class="grid"></main></div>
+<!-- Modal Adicionar / Editar -->
+  <div id="postModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Nova Dica</h2>
+        <button id="closeModalBtn" class="btn btn-sm">✕</button>
+      </div>
+      <form id="postForm">
+        <input type="hidden" id="editIndex" value="" />
+        <div class="form-group">
+          <label for="titulo">Título *</label>
+          <input type="text" id="titulo" required placeholder="Ex: Teorema de Pitágoras dinâmico" />
+        </div>
+        <div class="form-group">
+          <label for="categoria">Categoria</label>
+          <select id="categoria"><option>Matemática</option><option>Geometria</option><option>GeoGebra</option><option>Cálculo</option><option>Métodos Numéricos</option><option>Puzzles de Geometria</option></select>
+        </div>
+        <div class="form-group">
+          <label for="applet">Endereço do Applet (URL)</label>
+          <input type="url" id="applet" placeholder="https://www.geogebra.org/m/..." />
+        </div>
+        <div class="form-group">
+          <label for="imagem">Caminho para a Imagem (URL ou caminho local)</label>
+          <input type="text" id="imagem" placeholder="imagens/exemplo.png ou https://..." />
+        </div>
+        <div class="form-group">
+          <label for="dica">Dica (Caixa de conteúdo) *</label>
+          <textarea id="dica" required placeholder="Escreva a dica ou explicação passo a passo..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="cancelModalBtn" class="btn">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Postagem</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Lightbox -->
+  <div id="lightbox" class="modal-backdrop">
+    <img id="lightboxImg" class="lightbox-img" src="" alt="Imagem ampliada" />
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const JSON_FILE = 'dicas-matematica-geogebra.json';
+    const STORAGE_KEY = 'dicas_matematica_geogebra_cache';
+    const THEME_KEY = 'dicas_theme';
+
+    let posts = [];
+    let currentCategory = 'Todos';
+
+    const cardsGrid = document.getElementById('cardsGrid');
+    const statusText = document.getElementById('statusText');
+    const countText = document.getElementById('countText');
+    const searchInput = document.getElementById('searchInput');
+    const postModal = document.getElementById('postModal');
+    const postForm = document.getElementById('postForm');
+    const modalTitle = document.getElementById('modalTitle');
+    const editIndexInput = document.getElementById('editIndex');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const toast = document.getElementById('toast');
+    const themeToggle = document.getElementById('themeToggle');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.body.classList.add('dark');
+        themeToggle.textContent = '☀️';
+      } else {
+        document.body.classList.remove('dark');
+        themeToggle.textContent = '🌙';
+      }
+      localStorage.setItem(THEME_KEY, theme);
+    }
+
+    applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+
+    themeToggle.addEventListener('click', () => {
+      const next = document.body.classList.contains('dark') ? 'light' : 'dark';
+      applyTheme(next);
+    });
+
+    function normalizePost(item, idx) {
+      return {
+        id: item.id ?? Date.now() + idx,
+        titulo: item.titulo ?? item.title ?? 'Sem título',
+        categoria: item.categoria ?? item.category ?? 'GeoGebra',
+        applet: item.applet ?? item.appletUrl ?? item.url ?? '',
+        imagem: item.imagem ?? item.image ?? item.img ?? '',
+        dica: item.dica ?? item.tip ?? item.conteudo ?? item.content ?? ''
+      };
+    }
+
+    async function loadFromGitHub(forceRefresh = false) {
+      statusText.textContent = 'Buscando dados atualizados do GitHub...';
+      try {
+        // Cache-busting forte para celulares (Android/iOS) e CDN do GitHub Pages
+        const cacheBuster = `v=${Date.now()}&r=${Math.random().toString(36).slice(2)}`;
+        const url = `./${JSON_FILE}?${cacheBuster}`;
+
+        const response = await fetch(url, {
+          method: 'GET',
+          cache: 'no-store',
+          headers: {
+            'Cache-Control': 'no-cache, no-store, must-revalidate',
+            'Pragma': 'no-cache'
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error(`Erro HTTP ${response.status} ao carregar ${JSON_FILE}`);
+        }
+
+        const data = await response.json();
+        const rawList = Array.isArray(data)
+          ? data
+          : (Array.isArray(data.postagens) ? data.postagens : (Array.isArray(data.dicas) ? data.dicas : []));
+
+        posts = rawList.map(normalizePost);
+
+        // Atualiza o cache local apenas como backup offline
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+
+        const hora = new Date().toLocaleTimeString('pt-BR');
+        statusText.textContent = `Sincronizado com ${JSON_FILE} às ${hora}`;
+        if (forceRefresh) showToast('Dados atualizados do GitHub!');
+      } catch (err) {
+        console.error(err);
+        const backup = localStorage.getItem(STORAGE_KEY);
+        if (backup) {
+          posts = JSON.parse(backup);
+          statusText.textContent = `Sem conexão com ${JSON_FILE}. Exibindo cópia offline salva.`;
+          showToast('Exibindo backup local (erro ao buscar JSON).');
+        } else {
+          posts = [];
+          statusText.textContent = `Não foi possível carregar ${JSON_FILE}. Verifique se o arquivo está na mesma pasta do index.html.`;
+        }
+      }
+      renderCards();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderCards() {
+      const term = searchInput.value.trim().toLowerCase();
+
+      const filtered = posts
+        .map((post, originalIndex) => ({ post, originalIndex }))
+        .filter(({ post }) => {
+          const matchCategory = currentCategory === 'Todos' || post.categoria === currentCategory;
+          const matchTerm = !term ||
+            post.titulo.toLowerCase().includes(term) ||
+            post.dica.toLowerCase().includes(term) ||
+            post.categoria.toLowerCase().includes(term);
+          return matchCategory && matchTerm;
+        });
+
+      document.querySelectorAll('.filter-btn').forEach(t => {
+        const c = t.dataset.category, n = posts.filter(p => c === 'Todos' || p.categoria === c).length;
+        t.querySelector('small').textContent = n ? n + (n > 1 ? ' dicas' : ' dica') : 'em breve';
+      });
+      countText.textContent = `${filtered.length} de ${posts.length} dica(s)`;
+
+      if (filtered.length === 0) {
+        cardsGrid.innerHTML = `<div class="empty-state">Ainda não há dicas aqui. Escolha outra área ou mude a busca.</div>`;
+        return;
+      }
+
+      cardsGrid.innerHTML = filtered.map(({ post, originalIndex }) => {
+        const imgHtml = post.imagem
+          ? `<img class="card-img" src="${escapeHtml(post.imagem)}" alt="${escapeHtml(post.titulo)}" loading="lazy" onclick="openLightbox('${escapeHtml(post.imagem).replace(/'/g, "\\'")}')" onerror="this.style.display='none'" />`
+          : '';
+
+        const appletHtml = post.applet
+          ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(post.applet)}" target="_blank" rel="noopener noreferrer">Abrir Applet ↗</a>`
+          : `<span></span>`;
+
+        return `
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">${escapeHtml(post.titulo)}</h3>
+              <span class="category-badge">${escapeHtml(post.categoria)}</span>
+            </div>
+            ${imgHtml}
+            <div class="tip-box">${escapeHtml(post.dica)}</div>
+            <div class="card-footer">
+              ${appletHtml}
+              <div class="card-actions">
+                <button class="btn btn-sm" onclick="editPost(${originalIndex})">Editar</button>
+                <button class="btn btn-danger btn-sm" onclick="deletePost(${originalIndex})">Excluir</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openModal(isEdit = false) {
+      modalTitle.textContent = isEdit ? 'Editar Dica' : 'Nova Dica';
+      postModal.classList.add('open');
+    }
+
+    function closeModal() {
+      postModal.classList.remove('open');
+      postForm.reset();
+      editIndexInput.value = '';
+    }
+
+    window.editPost = function(index) {
+      const p = posts[index];
+      if (!p) return;
+      editIndexInput.value = index;
+      document.getElementById('titulo').value = p.titulo;
+      document.getElementById('categoria').value = p.categoria;
+      document.getElementById('applet').value = p.applet;
+      document.getElementById('imagem').value = p.imagem;
+      document.getElementById('dica').value = p.dica;
+      openModal(true);
+    };
+
+    window.deletePost = function(index) {
+      if (!confirm('Deseja realmente excluir esta dica? (Lembre-se de exportar o JSON e enviar para o GitHub)')) return;
+      posts.splice(index, 1);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+      renderCards();
+      showToast('Dica removida. Exporte o JSON para atualizar o GitHub.');
+    };
+
+    window.openLightbox = function(src) {
+      lightboxImg.src = src;
+      lightbox.classList.add('open');
+    };
+
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+
+    document.getElementById('addBtn').addEventListener('click', () => {
+      editIndexInput.value = '';
+      postForm.reset();
+      openModal(false);
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+
+    postForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const idx = editIndexInput.value;
+      const newPost = {
+        id: idx !== '' ? posts[Number(idx)].id : Date.now(),
+        titulo: document.getElementById('titulo').value.trim(),
+        categoria: document.getElementById('categoria').value,
+        applet: document.getElementById('applet').value.trim(),
+        imagem: document.getElementById('imagem').value.trim(),
+        dica: document.getElementById('dica').value.trim()
+      };
+
+      if (idx !== '') {
+        posts[Number(idx)] = newPost;
+        showToast('Dica atualizada! Exporte o JSON para salvar no GitHub.');
+      } else {
+        posts.unshift(newPost);
+        showToast('Nova dica adicionada! Exporte o JSON para salvar no GitHub.');
+      }
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+      renderCards();
+      closeModal();
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(posts, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = JSON_FILE;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(`${JSON_FILE} exportado!`);
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', () => {
+      loadFromGitHub(true);
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCategory = btn.dataset.category;
+        renderCards();
+      });
+    });
+
+    searchInput.addEventListener('input', renderCards);
+
+    if (new URLSearchParams(location.search).has('admin')) document.body.classList.add('admin');
+
+    const ang = document.getElementById('ang');
+    function girar() {
+      const g = +ang.value;
+      document.getElementById('azul').setAttribute('transform', `rotate(${-g} 70 190)`);
+      const t = 120 * Math.tan((45 - g / 2) * Math.PI / 180);
+      document.getElementById('sombra').setAttribute('points', `70,190 70,70 ${70+t},70 ${70+120*Math.cos(g*Math.PI/180)},${190-120*Math.sin(g*Math.PI/180)}`);
+      document.getElementById('valor').textContent = `α = ${g}°   área = ${Math.tan((45 - g / 2) * Math.PI / 180).toFixed(3)} · z²`;
+    }
+    ang.addEventListener('input', girar); girar();
+
+    // Sempre busca do GitHub ao abrir a página
+    loadFromGitHub(false);
+  </script>
+</body></html>
