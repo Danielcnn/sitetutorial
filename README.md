@@ -1,3 +1,33 @@
+
+
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/danielcnn/sitetutorial/main/assets/geogebra-logo.png" width="120" alt="GeoGebra Logo">
+
+# 📐 Dicas de Matemática, Geometria e GeoGebra
+
+Recursos Educacionais Interativos — Adicione, edite, exclua e exporte postagens interativas  
+*Uma plataforma responsiva e dinâmica para compartilhar conhecimentos matemáticos com applets do GeoGebra, imagens e notas.*
+
+[![Live Site](https://img.shields.io/badge/LIVE%20SITE-Acessar-2196F3?style=for-the-badge&logo=github)](http://danielcnn.github.io/sitetutorial)
+[![GeoGebra](https://img.shields.io/badge/GEOGEBRA-Interativo-6A5ACD?style=for-the-badge)](https://www.geogebra.org)
+[![License: MIT](https://img.shields.io/badge/LICENSE-MIT-green?style=for-the-badge)](#)
+
+![Status](https://img.shields.io/badge/STATUS-ATIVO-brightgreen)
+![Tecnologias](https://img.shields.io/badge/FEITO%20COM-HTML5%20%7C%20CSS3%20%7C%20JS%20%28ES6%29-blue)
+![Modo Escuro](https://img.shields.io/badge/MODO-CLARO%20%26%20ESCURO-darkviolet)
+
+[🚀 Abrir Site](http://danielcnn.github.io/sitetutorial) · [📚 Aprendendo GeoGebra](http://danielcnn.github.io/sitetutorial) · [📥 Exportar Dados](#)
+
+---
+
+</div>
+
+## 🌟 Sobre o Projeto
+
+O Dicas de Matemática, Geometria e GeoGebra é uma aplicação web interativa projetada para professores, estudantes e entusi
+
+
 <div align="center">
 
 <h1>📐 Dicas de Matemática, Geometria e GeoGebra</h1>
