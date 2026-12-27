@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Problema 1b — Soma das Áreas de Dois Quadrados (Estilo GeoGebra)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f4f5f7;
+            color: #1f2937;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Tipografia matemática estilo GeoGebra / LaTeX */
+        .math {
+            font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+            font-style: italic;
+        }
+        .math-normal {
+            font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+            font-style: normal;
+        }
+        /* Sliders amigáveis ao toque (alvos maiores) */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            background: #d1d5db;
+            border-radius: 999px;
+            outline: none;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #6161ff;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+            transition: transform 0.12s ease, background-color 0.12s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:active {
+            transform: scale(1.18);
+            background: #4338ca;
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #6161ff;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+        }
+        .slider-brown::-webkit-slider-thumb {
+            background: #8b3a10;
+        }
+        .slider-brown::-webkit-slider-thumb:active {
+            background: #6b2b0a;
+        }
+        .slider-brown::-moz-range-thumb {
+            background: #8b3a10;
+        }
+        canvas {
+            touch-action: none;
+            cursor: grab;
+        }
+        canvas:active {
+            cursor: grabbing;
+        }
+        /* Barra de rolagem discreta */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="min-h-screen lg:h-screen flex flex-col lg:overflow-hidden">
+
+    <!-- 1. Barra Superior estilo GeoGebra (azul-acinzentada suave) -->
+    <header class="bg-[#eef2f6] border-b border-slate-300 px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-sm z-20 shrink-0">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-lg bg-[#6161ff] flex items-center justify-center shadow-sm shrink-0">
+                <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="4" y="10" width="6" height="6" rx="0.5"/>
+                    <rect x="11.5" y="6.5" width="7" height="7" rx="0.5" transform="rotate(28 11.5 6.5)"/>
+                    <circle cx="10" cy="10" r="1.5" fill="white"/>
+                </svg>
+            </div>
+            <div class="min-w-0">
+                <h1 class="text-sm sm:text-base md:text-lg font-bold text-slate-800 leading-tight truncate">
+                    Problema 1b — Soma das Áreas de Dois Quadrados
+                </h1>
+                <p class="text-[11px] text-slate-500 hidden sm:block">
+                    Applet interativo com a Lei dos Cossenos (estilo GeoGebra)
+                </p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+            <!-- Botão Ocultar/Mostrar Resolução -->
+            <button id="btnToggleRes" class="px-3 py-2 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 active:bg-indigo-200 rounded-lg border border-indigo-200 transition flex items-center gap-1.5" title="Ocultar ou mostrar o painel de resolução">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/>
+                </svg>
+                <span id="toggleResText">Ocultar Resolução</span>
+            </button>
+
+            <button id="btnFit" class="px-2.5 sm:px-3 py-2 text-xs font-medium text-slate-700 bg-white hover:bg-slate-100 active:bg-slate-200 rounded-lg border border-slate-300 transition flex items-center gap-1.5" title="Centralizar e ajustar o zoom automaticamente">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                </svg>
+                <span class="hidden sm:inline">Ajustar Zoom</span>
+            </button>
+
+            <button id="btnReset" class="px-2.5 sm:px-3 py-2 text-xs font-medium text-slate-700 bg-white hover:bg-slate-100 active:bg-slate-200 rounded-lg border border-slate-300 transition flex items-center gap-1.5" title="Resetar parâmetros e zoom">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                <span class="hidden sm:inline">Resetar</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 2. Área Principal: Em desktop (lg:) lado a lado (Canvas ~68% | Resolução ~32%). Em tablets/mobile empilhado. -->
+    <div class="flex-1 flex flex-col lg:flex-row lg:overflow-hidden">
+
+        <!-- Painel Esquerdo / Principal: Canvas Interativo + Barra de Controles -->
+        <section id="canvasSection" class="flex-1 flex flex-col min-w-0 bg-white border-b lg:border-b-0 lg:border-r border-slate-300 transition-all duration-200">
+            
+            <!-- Container do Canvas com altura mínima generosa em tablets e celulares -->
+            <div id="canvasContainer" class="flex-1 relative overflow-hidden bg-white min-h-[460px] h-[58vh] lg:h-auto lg:min-h-0">
+                <canvas id="geoCanvas" class="w-full h-full block"></canvas>
+
+                <!-- Dica flutuante discreta -->
+                <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm border border-slate-200 rounded-lg px-2.5 py-1.5 text-[11px] text-slate-500 shadow-sm pointer-events-none select-none flex items-center gap-2">
+                    <span>Arraste para mover</span>
+                    <span class="text-slate-300">|</span>
+                    <span class="hidden sm:inline">Scroll ou pinça para zoom</span>
+                    <span class="sm:hidden">Pinça p/ zoom</span>
+                </div>
+
+                <!-- Controles de Zoom flutuantes (maiores para toque) -->
+                <div class="absolute bottom-3 right-3 flex flex-col gap-2">
+                    <button id="btnZoomIn" class="w-10 h-10 rounded-xl bg-white/95 hover:bg-slate-100 active:bg-slate-200 border border-slate-300 shadow-md text-slate-700 font-bold text-xl flex items-center justify-center transition" title="Aproximar (Zoom +)">+</button>
+                    <button id="btnZoomOut" class="w-10 h-10 rounded-xl bg-white/95 hover:bg-slate-100 active:bg-slate-200 border border-slate-300 shadow-md text-slate-700 font-bold text-xl flex items-center justify-center transition" title="Afastar (Zoom −)">−</button>
+                    <button id="btnFitFloat" class="w-10 h-10 rounded-xl bg-white/95 hover:bg-slate-100 active:bg-slate-200 border border-slate-300 shadow-md text-indigo-600 flex items-center justify-center transition" title="Centralizar / Ajustar Zoom">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path stroke-linecap="round" d="M12 2v4m0 12v4M2 12h4m12 0h4"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Barra Inferior de Controles Deslizantes (compacta e amigável ao toque) -->
+            <div class="bg-[#eef2f6] border-t border-slate-300 px-3 sm:px-4 py-3 shrink-0">
+                <div class="flex flex-col xl:flex-row xl:items-center gap-3">
+                    <!-- Sliders x, y e θ -->
+                    <div class="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+                        <!-- Slider x -->
+                        <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 shadow-sm">
+                            <div class="flex items-center justify-between text-xs mb-2">
+                                <label for="sliderX" class="font-medium text-slate-700 flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#8b3a10]"></span>
+                                    <span class="math font-bold text-base text-[#8b3a10]">x</span>
+                                </label>
+                                <span id="lblSliderX" class="font-mono text-sm font-semibold text-slate-800">2.5</span>
+                            </div>
+                            <input id="sliderX" type="range" min="1" max="6" step="0.1" value="2.5" class="slider-brown">
+                        </div>
+
+                        <!-- Slider y -->
+                        <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 shadow-sm">
+                            <div class="flex items-center justify-between text-xs mb-2">
+                                <label for="sliderY" class="font-medium text-slate-700 flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#8b3a10]"></span>
+                                    <span class="math font-bold text-base text-[#8b3a10]">y</span>
+                                </label>
+                                <span id="lblSliderY" class="font-mono text-sm font-semibold text-slate-800">4.0</span>
+                            </div>
+                            <input id="sliderY" type="range" min="1" max="6" step="0.1" value="4.0" class="slider-brown">
+                        </div>
+
+                        <!-- Slider θ -->
+                        <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 shadow-sm">
+                            <div class="flex items-center justify-between text-xs mb-2">
+                                <label for="sliderTheta" class="font-medium text-slate-700 flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#6161ff]"></span>
+                                    <span class="math font-bold text-base text-[#6161ff]">θ</span>
+                                </label>
+                                <span id="lblSliderTheta" class="font-mono text-sm font-semibold text-slate-800">35°</span>
+                            </div>
+                            <input id="sliderTheta" type="range" min="5" max="175" step="1" value="35">
+                        </div>
+                    </div>
+
+                    <!-- Botão Animar θ e Checkboxes -->
+                    <div class="flex flex-wrap items-center justify-between xl:justify-end gap-3 shrink-0 pt-1 xl:pt-0">
+                        <button id="btnPlay" class="px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#6161ff] hover:bg-[#4b4be6] active:bg-[#3f3fd1] rounded-xl shadow-sm transition flex items-center gap-2">
+                            <svg id="iconPlay" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            <svg id="iconPause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                            <span id="playText">Animar θ</span>
+                        </button>
+
+                        <div class="flex items-center gap-4 text-xs sm:text-sm font-medium text-slate-700">
+                            <label class="inline-flex items-center gap-2 cursor-pointer select-none py-1">
+                                <input id="chkGrid" type="checkbox" checked class="w-5 h-5 rounded text-[#6161ff] focus:ring-[#6161ff]">
+                                <span>Grade</span>
+                            </label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer select-none py-1">
+                                <input id="chkMeasures" type="checkbox" checked class="w-5 h-5 rounded text-[#6161ff] focus:ring-[#6161ff]">
+                                <span>Medidas</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Painel Direito (Desktop) / Inferior (Tablet): Resolução -->
+        <aside id="resolutionPanel" class="w-full lg:w-[32%] lg:min-w-[340px] lg:max-w-[440px] bg-[#f4f5f7] flex flex-col shrink-0 lg:overflow-y-auto custom-scroll">
+            
+            <!-- Cabeçalho do painel -->
+            <div class="px-4 py-3 bg-white border-b border-slate-200 flex items-center justify-between lg:sticky lg:top-0 z-10">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#6161ff]"></span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-700">Resolução</span>
+                </div>
+                <span class="text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                    Ao vivo
+                </span>
+            </div>
+
+            <div class="p-4 space-y-3.5 text-sm text-slate-800">
+                <!-- Definição -->
+                <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm">
+                    <p class="leading-relaxed">
+                        Sejam <span class="math font-bold text-[#8b3a10]">x</span> e <span class="math font-bold text-[#8b3a10]">y</span> os lados dos dois quadrados que compartilham um vértice formando um ângulo <span class="math font-bold text-[#6161ff]">θ</span>.
+                    </p>
+                </div>
+
+                <!-- Lei dos Cossenos (1) e (2) com substituição numérica -->
+                <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm space-y-3">
+                    <p class="font-medium text-slate-700">Aplicando a Lei dos Cossenos duas vezes:</p>
+
+                    <!-- Equação (1) -->
+                    <div class="p-3 rounded-lg bg-[#f9fafb] border border-slate-200/80 space-y-1.5">
+                        <div class="flex items-center justify-between gap-2 math-normal text-[15px]">
+                            <span>
+                                <span class="math text-blue-700 font-bold">a</span><sup>2</sup> = <span class="math">x</span><sup>2</sup> + <span class="math">y</span><sup>2</sup> − 2<span class="math">xy</span> cos <span class="math">θ</span>
+                            </span>
+                            <span class="text-xs font-sans font-semibold text-slate-500">(1)</span>
+                        </div>
+                        <div id="subEq1" class="text-[11.5px] font-mono text-slate-600 break-words">
+                            <!-- Preenchido via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Equação (2) -->
+                    <div class="p-3 rounded-lg bg-[#f9fafb] border border-slate-200/80 space-y-1.5">
+                        <div class="math-normal text-[14.5px]">
+                            <span class="math text-blue-700 font-bold">b</span><sup>2</sup> = <span class="math">x</span><sup>2</sup> + <span class="math">y</span><sup>2</sup> − 2<span class="math">xy</span> cos(180° − <span class="math">θ</span>)
+                        </div>
+                        <div class="flex items-center justify-between gap-2 math-normal text-[15px]">
+                            <span>
+                                logo, <span class="math text-blue-700 font-bold">b</span><sup>2</sup> = <span class="math">x</span><sup>2</sup> + <span class="math">y</span><sup>2</sup> + 2<span class="math">xy</span> cos <span class="math">θ</span>
+                            </span>
+                            <span class="text-xs font-sans font-semibold text-slate-500">(2)</span>
+                        </div>
+                        <div id="subEq2" class="text-[11.5px] font-mono text-slate-600 break-words">
+                            <!-- Preenchido via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soma e Conclusão em destaque vermelho -->
+                <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm space-y-2.5">
+                    <p class="leading-relaxed">
+                        Somando (1) e (2):<br>
+                        <span class="math-normal text-[15.5px] font-medium">
+                            <span class="math text-blue-700 font-bold">a</span><sup>2</sup> + <span class="math text-blue-700 font-bold">b</span><sup>2</sup> = 2(<span class="math">x</span><sup>2</sup> + <span class="math">y</span><sup>2</sup>)
+                        </span>
+                    </p>
+                    <div class="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700">
+                        <div class="text-xs font-semibold uppercase tracking-wide mb-1">Conclusão</div>
+                        <div class="flex items-center flex-wrap gap-1.5 math-normal text-[15px] font-bold">
+                            <span class="font-sans text-xs font-semibold text-red-700">Soma das áreas =</span>
+                            <span><span class="math">x</span><sup>2</sup> + <span class="math">y</span><sup>2</sup> =</span>
+                            <span class="inline-flex items-center gap-0.5 text-red-600 text-base">
+                                <span class="inline-flex flex-col items-center leading-none text-[12px] mx-0.5">
+                                    <span class="border-b border-red-600 px-0.5">1</span>
+                                    <span>2</span>
+                                </span>
+                                <span>(<span class="math">a</span><sup>2</sup> + <span class="math">b</span><sup>2</sup>)</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quadro resumo de verificação numérica ao vivo -->
+                <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Verificação Numérica</h2>
+                        <span class="text-[11px] font-semibold text-emerald-700 flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            Exato
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
+                        <div class="px-3 py-2 rounded-lg bg-[#f6efe9] border border-[#d9b39f] flex justify-between items-center">
+                            <span class="text-xs font-semibold text-[#6b2b0a] math-normal">
+                                <span class="math text-sm">x</span><sup>2</sup> + <span class="math text-sm">y</span><sup>2</sup>
+                            </span>
+                            <span id="valSumAreas" class="font-mono font-bold text-sm text-[#8b3a10]">0.00</span>
+                        </div>
+                        <div class="px-3 py-2 rounded-lg bg-red-50 border border-red-200 flex justify-between items-center">
+                            <span class="text-xs font-semibold text-red-700 math-normal">
+                                ½(<span class="math text-sm">a</span><sup>2</sup> + <span class="math text-sm">b</span><sup>2</sup>)
+                            </span>
+                            <span id="valFormula" class="font-mono font-bold text-sm text-red-600">0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-1.5 pt-1 text-xs">
+                        <div class="px-2 py-1.5 rounded-md bg-slate-50 border border-slate-200 text-center">
+                            <span class="math font-bold text-[#8b3a10]">x</span> = <span id="valX" class="font-mono font-semibold">2.5</span>
+                        </div>
+                        <div class="px-2 py-1.5 rounded-md bg-slate-50 border border-slate-200 text-center">
+                            <span class="math font-bold text-[#8b3a10]">y</span> = <span id="valY" class="font-mono font-semibold">4.0</span>
+                        </div>
+                        <div class="px-2 py-1.5 rounded-md bg-slate-50 border border-slate-200 text-center">
+                            <span class="math font-bold text-[#6161ff]">θ</span> = <span id="valTheta" class="font-mono font-semibold">35°</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1.5 text-xs">
+                        <div class="px-2 py-1.5 rounded-md bg-blue-50/70 border border-blue-200 text-center">
+                            <span class="math font-bold text-blue-700">a</span> = <span id="valA" class="font-mono font-semibold text-blue-900">0.00</span>
+                        </div>
+                        <div class="px-2 py-1.5 rounded-md bg-blue-50/70 border border-blue-200 text-center">
+                            <span class="math font-bold text-blue-700">b</span> = <span id="valB" class="font-mono font-semibold text-blue-900">0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        (function () {
+            const canvas = document.getElementById('geoCanvas');
+            const ctx = canvas.getContext('2d');
+            const container = document.getElementById('canvasContainer');
+            const resolutionPanel = document.getElementById('resolutionPanel');
+            const btnToggleRes = document.getElementById('btnToggleRes');
+            const toggleResText = document.getElementById('toggleResText');
+
+            const sliderX = document.getElementById('sliderX');
+            const sliderY = document.getElementById('sliderY');
+            const sliderTheta = document.getElementById('sliderTheta');
+            const lblSliderX = document.getElementById('lblSliderX');
+            const lblSliderY = document.getElementById('lblSliderY');
+            const lblSliderTheta = document.getElementById('lblSliderTheta');
+
+            const chkGrid = document.getElementById('chkGrid');
+            const chkMeasures = document.getElementById('chkMeasures');
+            const btnPlay = document.getElementById('btnPlay');
+            const iconPlay = document.getElementById('iconPlay');
+            const iconPause = document.getElementById('iconPause');
+            const playText = document.getElementById('playText');
+            const btnFit = document.getElementById('btnFit');
+            const btnFitFloat = document.getElementById('btnFitFloat');
+            const btnReset = document.getElementById('btnReset');
+            const btnZoomIn = document.getElementById('btnZoomIn');
+            const btnZoomOut = document.getElementById('btnZoomOut');
+
+            const subEq1 = document.getElementById('subEq1');
+            const subEq2 = document.getElementById('subEq2');
+            const valSumAreas = document.getElementById('valSumAreas');
+            const valFormula = document.getElementById('valFormula');
+            const valX = document.getElementById('valX');
+            const valY = document.getElementById('valY');
+            const valTheta = document.getElementById('valTheta');
+            const valA = document.getElementById('valA');
+            const valB = document.getElementById('valB');
+
+            // Estado da aplicação
+            const state = {
+                x: 2.5,
+                y: 4.0,
+                thetaDeg: 35,
+                showGrid: true,
+                showMeasures: true,
+                showResolution: true,
+                isPlaying: false,
+                playDir: 1,
+                scale: 52,
+                offsetX: 0,
+                offsetY: 0,
+                isDragging: false,
+                lastMouseX: 0,
+                lastMouseY: 0,
+                lastPinchDist: null
+            };
+
+            let width = 0;
+            let height = 0;
+            let dpr = window.devicePixelRatio || 1;
+            let lastTime = 0;
+            let hasInitializedFit = false;
+
+            function getGeometry() {
+                const x = state.x;
+                const y = state.y;
+                const thetaRad = state.thetaDeg * Math.PI / 180;
+
+                const O = { x: 0, y: 0 };
+                // Quadrado menor (lado x) fixo com base horizontal
+                const A1 = { x: -x, y: 0 };
+                const A2 = { x: -x, y: -x };
+                const A3 = { x: 0, y: -x };
+
+                // Quadrado maior (lado y) rotacionado por θ
+                const B1 = { x: y * Math.sin(thetaRad), y: -y * Math.cos(thetaRad) };
+                const B3 = { x: y * Math.cos(thetaRad), y: y * Math.sin(thetaRad) };
+                const B2 = { x: B1.x + B3.x, y: B1.y + B3.y };
+
+                return { O, A1, A2, A3, B1, B2, B3, thetaRad };
+            }
+
+            function worldToScreen(wx, wy) {
+                return {
+                    x: width / 2 + state.offsetX + wx * state.scale,
+                    y: height / 2 + state.offsetY - wy * state.scale
+                };
+            }
+
+            // Calcula escala e deslocamento ideais para a figura preencher bem o Canvas (auto-fit)
+            function fitToView() {
+                if (width <= 0 || height <= 0) return;
+
+                const { O, A1, A2, A3, B1, B2, B3 } = getGeometry();
+                const allPts = [O, A1, A2, A3, B1, B2, B3];
+
+                let minX = Infinity, maxX = -Infinity;
+                let minY = Infinity, maxY = -Infinity;
+                for (const p of allPts) {
+                    if (p.x < minX) minX = p.x;
+                    if (p.x > maxX) maxX = p.x;
+                    if (p.y < minY) minY = p.y;
+                    if (p.y > maxY) maxY = p.y;
+                }
+
+                const figW = Math.max(0.5, maxX - minX);
+                const figH = Math.max(0.5, maxY - minY);
+
+                // Margem confortável para as etiquetas de medida
+                const padX = Math.min(90, width * 0.14);
+                const padY = Math.min(90, height * 0.16);
+                const availW = Math.max(120, width - padX * 2);
+                const availH = Math.max(120, height - padY * 2);
+
+                const newScale = Math.min(availW / figW, availH / figH);
+                state.scale = Math.max(18, Math.min(130, newScale));
+
+                const centerWX = (minX + maxX) / 2;
+                const centerWY = (minY + maxY) / 2;
+
+                state.offsetX = -centerWX * state.scale;
+                state.offsetY = centerWY * state.scale;
+                render();
+            }
+
+            function resizeCanvas(autoFit = false) {
+                const rect = container.getBoundingClientRect();
+                if (rect.width === 0 || rect.height === 0) return;
+                width = rect.width;
+                height = rect.height;
+                dpr = window.devicePixelRatio || 1;
+                canvas.width = Math.max(1, Math.floor(width * dpr));
+                canvas.height = Math.max(1, Math.floor(height * dpr));
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                if (autoFit || !hasInitializedFit) {
+                    hasInitializedFit = true;
+                    fitToView();
+                } else {
+                    render();
+                }
+            }
+
+            function dist(p, q) {
+                return Math.hypot(p.x - q.x, p.y - q.y);
+            }
+
+            // Grade cartesiana suave estilo GeoGebra
+            function drawGrid() {
+                if (!state.showGrid) return;
+
+                let step = 1;
+                if (state.scale < 22) step = 2;
+                if (state.scale > 105) step = 0.5;
+
+                const minWX = (-width / 2 - state.offsetX) / state.scale;
+                const maxWX = (width / 2 - state.offsetX) / state.scale;
+                const minWY = (-height / 2 + state.offsetY) / state.scale;
+                const maxWY = (height / 2 + state.offsetY) / state.scale;
+
+                const startX = Math.floor(minWX / step) * step;
+                const startY = Math.floor(minWY / step) * step;
+
+                ctx.save();
+                // Subgrade
+                ctx.strokeStyle = '#f1f5f9';
+                ctx.lineWidth = 1;
+                const subStep = step / 2;
+                ctx.beginPath();
+                for (let x = Math.floor(minWX / subStep) * subStep; x <= maxWX; x += subStep) {
+                    const sx = worldToScreen(x, 0).x;
+                    ctx.moveTo(sx, 0);
+                    ctx.lineTo(sx, height);
+                }
+                for (let y = Math.floor(minWY / subStep) * subStep; y <= maxWY; y += subStep) {
+                    const sy = worldToScreen(0, y).y;
+                    ctx.moveTo(0, sy);
+                    ctx.lineTo(width, sy);
+                }
+                ctx.stroke();
+
+                // Grade principal
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                for (let x = startX; x <= maxWX; x += step) {
+                    const sx = worldToScreen(x, 0).x;
+                    ctx.moveTo(sx, 0);
+                    ctx.lineTo(sx, height);
+                }
+                for (let y = startY; y <= maxWY; y += step) {
+                    const sy = worldToScreen(0, y).y;
+                    ctx.moveTo(0, sy);
+                    ctx.lineTo(width, sy);
+                }
+                ctx.stroke();
+
+                // Eixos discretos
+                const origin = worldToScreen(0, 0);
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.lineWidth = 1.4;
+                ctx.beginPath();
+                ctx.moveTo(0, origin.y);
+                ctx.lineTo(width, origin.y);
+                ctx.moveTo(origin.x, 0);
+                ctx.lineTo(origin.x, height);
+                ctx.stroke();
+
+                // Rótulos numéricos discretos
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '10px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'top';
+                for (let x = startX; x <= maxWX; x += step) {
+                    if (Math.abs(x) < 1e-6) continue;
+                    const p = worldToScreen(x, 0);
+                    if (p.y >= 4 && p.y <= height - 16) {
+                        ctx.fillText(Number(x.toFixed(1)), p.x, p.y + 4);
+                    }
+                }
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+                for (let y = startY; y <= maxWY; y += step) {
+                    if (Math.abs(y) < 1e-6) continue;
+                    const p = worldToScreen(0, y);
+                    if (p.x >= 24 && p.x <= width - 4) {
+                        ctx.fillText(Number(y.toFixed(1)), p.x - 5, p.y);
+                    }
+                }
+                ctx.restore();
+            }
+
+            function drawSquare(vertices, fill, stroke, lineWidth) {
+                ctx.save();
+                ctx.beginPath();
+                const p0 = worldToScreen(vertices[0].x, vertices[0].y);
+                ctx.moveTo(p0.x, p0.y);
+                for (let i = 1; i < vertices.length; i++) {
+                    const pi = worldToScreen(vertices[i].x, vertices[i].y);
+                    ctx.lineTo(pi.x, pi.y);
+                }
+                ctx.closePath();
+                ctx.fillStyle = fill;
+                ctx.fill();
+                ctx.lineWidth = lineWidth;
+                ctx.strokeStyle = stroke;
+                ctx.lineJoin = 'round';
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // Etiqueta com fundo branco semitransparente arredondado
+            function drawLabelPill(x, y, varName, valueText, color) {
+                ctx.save();
+                const fullFontVar = 'bold italic 15px "Cambria Math", "Times New Roman", serif';
+                const fullFontVal = '600 13px "Inter", sans-serif';
+
+                ctx.font = fullFontVar;
+                const varW = ctx.measureText(varName).width;
+
+                let totalW = varW;
+                let valW = 0;
+                if (valueText) {
+                    ctx.font = fullFontVal;
+                    valW = ctx.measureText(valueText).width;
+                    totalW = varW + valW;
+                }
+
+                const padX = 7;
+                const boxW = totalW + padX * 2;
+                const boxH = 24;
+                const rx = x - boxW / 2;
+                const ry = y - boxH / 2;
+
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+                ctx.strokeStyle = 'rgba(203, 213, 225, 0.85)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.roundRect(rx, ry, boxW, boxH, 7);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.textBaseline = 'middle';
+                ctx.textAlign = 'left';
+                ctx.fillStyle = color;
+                ctx.font = fullFontVar;
+                ctx.fillText(varName, rx + padX, y + 0.5);
+
+                if (valueText) {
+                    ctx.font = fullFontVal;
+                    ctx.fillText(valueText, rx + padX + varW, y + 0.5);
+                }
+                ctx.restore();
+            }
+
+            function drawEdgeMeasure(p1, p2, varName, valueText, color, offsetDist) {
+                const s1 = worldToScreen(p1.x, p1.y);
+                const s2 = worldToScreen(p2.x, p2.y);
+                const mx = (s1.x + s2.x) / 2;
+                const my = (s1.y + s2.y) / 2;
+                const dx = s2.x - s1.x;
+                const dy = s2.y - s1.y;
+                const len = Math.hypot(dx, dy) || 1;
+                const nx = -dy / len;
+                const ny = dx / len;
+                drawLabelPill(mx + nx * offsetDist, my + ny * offsetDist, varName, valueText, color);
+            }
+
+            // Arco duplo preto do ângulo θ
+            function drawAngleArc(O, A3, B1, thetaRad) {
+                const sO = worldToScreen(O.x, O.y);
+                const angA3 = Math.atan2(-(A3.y - O.y), A3.x - O.x);
+                const angB1 = Math.atan2(-(B1.y - O.y), B1.x - O.x);
+                const baseRadius = Math.max(20, Math.min(36, state.scale * 0.58));
+
+                ctx.save();
+                ctx.strokeStyle = '#111827';
+                ctx.lineWidth = 1.9;
+
+                ctx.beginPath();
+                ctx.arc(sO.x, sO.y, baseRadius, angA3, angB1, true);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(sO.x, sO.y, baseRadius + 5.5, angA3, angB1, true);
+                ctx.stroke();
+                ctx.restore();
+
+                const midAngle = angA3 - thetaRad / 2;
+                const labelR = baseRadius + 32;
+                const lx = sO.x + Math.cos(midAngle) * labelR;
+                const ly = sO.y + Math.sin(midAngle) * labelR;
+                const valStr = state.showMeasures ? ` = ${Math.round(state.thetaDeg)}°` : '';
+                drawLabelPill(lx, ly, 'θ', valStr, '#111827');
+            }
+
+            function updateResolution(a, b) {
+                const x = state.x;
+                const y = state.y;
+                const theta = state.thetaDeg;
+                const a2 = a * a;
+                const b2 = b * b;
+                const sumAreas = x * x + y * y;
+                const formula = 0.5 * (a2 + b2);
+
+                lblSliderX.textContent = x.toFixed(1);
+                lblSliderY.textContent = y.toFixed(1);
+                lblSliderTheta.textContent = `${Math.round(theta)}°`;
+
+                valX.textContent = x.toFixed(1);
+                valY.textContent = y.toFixed(1);
+                valTheta.textContent = `${Math.round(theta)}°`;
+                valA.textContent = a.toFixed(2);
+                valB.textContent = b.toFixed(2);
+                valSumAreas.textContent = sumAreas.toFixed(2);
+                valFormula.textContent = formula.toFixed(2);
+
+                subEq1.textContent = `a² = ${x.toFixed(1)}² + ${y.toFixed(1)}² − 2(${x.toFixed(1)})(${y.toFixed(1)})·cos(${Math.round(theta)}°) ≈ ${a2.toFixed(2)}`;
+                subEq2.textContent = `b² = ${x.toFixed(1)}² + ${y.toFixed(1)}² + 2(${x.toFixed(1)})(${y.toFixed(1)})·cos(${Math.round(theta)}°) ≈ ${b2.toFixed(2)}`;
+            }
+
+            function render() {
+                if (width === 0 || height === 0) return;
+
+                ctx.clearRect(0, 0, width, height);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, width, height);
+
+                drawGrid();
+
+                const { O, A1, A2, A3, B1, B2, B3, thetaRad } = getGeometry();
+                const x = state.x;
+                const y = state.y;
+
+                // Dois quadrados terracota
+                drawSquare([O, A1, A2, A3], 'rgba(217, 179, 159, 0.85)', '#8b3a10', 2.4);
+                drawSquare([O, B1, B2, B3], 'rgba(217, 179, 159, 0.85)', '#8b3a10', 2.4);
+
+                // Arco duplo do ângulo θ
+                drawAngleArc(O, A3, B1, thetaRad);
+
+                // Segmento azul a (inferior)
+                const sA3 = worldToScreen(A3.x, A3.y);
+                const sB1 = worldToScreen(B1.x, B1.y);
+                ctx.save();
+                ctx.strokeStyle = '#0000ff';
+                ctx.lineWidth = 3.2;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(sA3.x, sA3.y);
+                ctx.lineTo(sB1.x, sB1.y);
+                ctx.stroke();
+                ctx.restore();
+
+                // Segmento azul b (superior)
+                const sA1 = worldToScreen(A1.x, A1.y);
+                const sB3 = worldToScreen(B3.x, B3.y);
+                ctx.save();
+                ctx.strokeStyle = '#0000ff';
+                ctx.lineWidth = 3.2;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(sA1.x, sA1.y);
+                ctx.lineTo(sB3.x, sB3.y);
+                ctx.stroke();
+                ctx.restore();
+
+                const a = dist(A3, B1);
+                const b = dist(A1, B3);
+
+                const xText = state.showMeasures ? ` = ${x.toFixed(1)}` : '';
+                const yText = state.showMeasures ? ` = ${y.toFixed(1)}` : '';
+                const aText = state.showMeasures ? ` = ${a.toFixed(2)}` : '';
+                const bText = state.showMeasures ? ` = ${b.toFixed(2)}` : '';
+
+                drawEdgeMeasure(A2, A3, 'x', xText, '#111827', 24);
+                drawEdgeMeasure(B1, B2, 'y', yText, '#111827', 26);
+                drawEdgeMeasure(A3, B1, 'a', aText, '#0000ff', 26);
+                drawEdgeMeasure(A1, B3, 'b', bText, '#0000ff', -26);
+
+                // Vértices em preto
+                const points = [O, A1, A3, B1, B3];
+                ctx.save();
+                points.forEach(pt => {
+                    const sp = worldToScreen(pt.x, pt.y);
+                    ctx.beginPath();
+                    ctx.arc(sp.x, sp.y, 4.8, 0, Math.PI * 2);
+                    ctx.fillStyle = '#000000';
+                    ctx.fill();
+                    ctx.lineWidth = 1.4;
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.stroke();
+                });
+                ctx.restore();
+
+                updateResolution(a, b);
+            }
+
+            // Ocultar / Mostrar painel de Resolução
+            btnToggleRes.addEventListener('click', () => {
+                state.showResolution = !state.showResolution;
+                resolutionPanel.classList.toggle('hidden', !state.showResolution);
+                toggleResText.textContent = state.showResolution ? 'Ocultar Resolução' : 'Mostrar Resolução';
+                // Reajusta o canvas após a mudança de layout
+                requestAnimationFrame(() => resizeCanvas(true));
+            });
+
+            // Eventos dos controles
+            sliderX.addEventListener('input', e => {
+                state.x = parseFloat(e.target.value);
+                render();
+            });
+            sliderY.addEventListener('input', e => {
+                state.y = parseFloat(e.target.value);
+                render();
+            });
+            sliderTheta.addEventListener('input', e => {
+                if (state.isPlaying) togglePlay();
+                state.thetaDeg = parseFloat(e.target.value);
+                render();
+            });
+
+            chkGrid.addEventListener('change', e => {
+                state.showGrid = e.target.checked;
+                render();
+            });
+            chkMeasures.addEventListener('change', e => {
+                state.showMeasures = e.target.checked;
+                render();
+            });
+
+            function togglePlay() {
+                state.isPlaying = !state.isPlaying;
+                iconPlay.classList.toggle('hidden', state.isPlaying);
+                iconPause.classList.toggle('hidden', !state.isPlaying);
+                playText.textContent = state.isPlaying ? 'Pausar θ' : 'Animar θ';
+                if (state.isPlaying) {
+                    lastTime = performance.now();
+                    requestAnimationFrame(animate);
+                }
+            }
+
+            function animate(now) {
+                if (!state.isPlaying) return;
+                const dt = Math.min(0.05, (now - lastTime) / 1000);
+                lastTime = now;
+
+                let nextTheta = state.thetaDeg + state.playDir * 28 * dt;
+                if (nextTheta >= 175) {
+                    nextTheta = 175;
+                    state.playDir = -1;
+                } else if (nextTheta <= 5) {
+                    nextTheta = 5;
+                    state.playDir = 1;
+                }
+                state.thetaDeg = nextTheta;
+                sliderTheta.value = Math.round(nextTheta);
+                render();
+                requestAnimationFrame(animate);
+            }
+
+            btnPlay.addEventListener('click', togglePlay);
+            btnFit.addEventListener('click', fitToView);
+            btnFitFloat.addEventListener('click', fitToView);
+            btnReset.addEventListener('click', () => {
+                if (state.isPlaying) togglePlay();
+                state.x = 2.5;
+                state.y = 4.0;
+                state.thetaDeg = 35;
+                sliderX.value = 2.5;
+                sliderY.value = 4.0;
+                sliderTheta.value = 35;
+                chkGrid.checked = true;
+                chkMeasures.checked = true;
+                state.showGrid = true;
+                state.showMeasures = true;
+                fitToView();
+            });
+
+            function zoomBy(factor) {
+                state.scale = Math.max(15, Math.min(180, state.scale * factor));
+                render();
+            }
+            btnZoomIn.addEventListener('click', () => zoomBy(1.2));
+            btnZoomOut.addEventListener('click', () => zoomBy(1 / 1.2));
+
+            // Arrastar com mouse
+            canvas.addEventListener('mousedown', e => {
+                state.isDragging = true;
+                state.lastMouseX = e.clientX;
+                state.lastMouseY = e.clientY;
+            });
+            window.addEventListener('mousemove', e => {
+                if (!state.isDragging) return;
+                state.offsetX += e.clientX - state.lastMouseX;
+                state.offsetY += e.clientY - state.lastMouseY;
+                state.lastMouseX = e.clientX;
+                state.lastMouseY = e.clientY;
+                render();
+            });
+            window.addEventListener('mouseup', () => {
+                state.isDragging = false;
+            });
+
+            // Toque: 1 dedo arrasta, 2 dedos fazem zoom por pinça
+            canvas.addEventListener('touchstart', e => {
+                if (e.touches.length === 1) {
+                    state.isDragging = true;
+                    state.lastPinchDist = null;
+                    state.lastMouseX = e.touches[0].clientX;
+                    state.lastMouseY = e.touches[0].clientY;
+                } else if (e.touches.length === 2) {
+                    state.isDragging = false;
+                    const dx = e.touches[0].clientX - e.touches[1].clientX;
+                    const dy = e.touches[0].clientY - e.touches[1].clientY;
+                    state.lastPinchDist = Math.hypot(dx, dy);
+                }
+            }, { passive: true });
+
+            canvas.addEventListener('touchmove', e => {
+                if (e.touches.length === 1 && state.isDragging) {
+                    state.offsetX += e.touches[0].clientX - state.lastMouseX;
+                    state.offsetY += e.touches[0].clientY - state.lastMouseY;
+                    state.lastMouseX = e.touches[0].clientX;
+                    state.lastMouseY = e.touches[0].clientY;
+                    render();
+                } else if (e.touches.length === 2 && state.lastPinchDist) {
+                    e.preventDefault();
+                    const dx = e.touches[0].clientX - e.touches[1].clientX;
+                    const dy = e.touches[0].clientY - e.touches[1].clientY;
+                    const newDist = Math.hypot(dx, dy);
+                    if (newDist > 10) {
+                        const factor = newDist / state.lastPinchDist;
+                        state.scale = Math.max(15, Math.min(180, state.scale * factor));
+                        state.lastPinchDist = newDist;
+                        render();
+                    }
+                }
+            }, { passive: false });
+
+            canvas.addEventListener('touchend', () => {
+                state.isDragging = false;
+                state.lastPinchDist = null;
+            });
+
+            // Zoom no scroll do mouse
+            canvas.addEventListener('wheel', e => {
+                e.preventDefault();
+                const zoomFactor = e.deltaY < 0 ? 1.1 : 1 / 1.1;
+                state.scale = Math.max(15, Math.min(180, state.scale * zoomFactor));
+                render();
+            }, { passive: false });
+
+            // Observa redimensionamento e mudança de orientação do tablet
+            if (typeof ResizeObserver !== 'undefined') {
+                const ro = new ResizeObserver(() => resizeCanvas(true));
+                ro.observe(container);
+            }
+            window.addEventListener('orientationchange', () => {
+                setTimeout(() => resizeCanvas(true), 150);
+            });
+            window.addEventListener('resize', () => resizeCanvas(false));
+
+            window.onload = function () {
+                resizeCanvas(true);
+            };
+        })();
+    </script>
+</body>
+</html>
