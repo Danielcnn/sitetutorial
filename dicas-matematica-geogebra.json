@@ -1,5 +1,13 @@
 [
   {
+    "id": 1798380742934,
+    "titulo": "[PUZZLE] Quadrado rotacionado",
+    "categoria": "GeoGebra",
+    "applet": "https://www.geogebra.org/m/gtpbfdep",
+    "imagem": "https://danielcnn.github.io/sitetutorial/problema34.png",
+    "dica": "O quadrado verde com comprimento de lado z é rodado\nno sentido anti-horário em torno de A segundo o ângulo α.\nIsto dá origem ao quadrado azul.\nExpresse a área da região sombreada em função de z e α."
+  },
+  {
     "id": 1798374933407,
     "titulo": "[PUZZLE] Quadrados",
     "categoria": "GeoGebra",
