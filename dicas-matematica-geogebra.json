@@ -1,5 +1,13 @@
 [
   {
+    "id": 1798389690157,
+    "titulo": "[PUZZLE] Quadrado rotacionado - 2a versão",
+    "categoria": "GeoGebra",
+    "applet": "https://www.geogebra.org/m/rpxh6chq",
+    "imagem": "http://danielcnn.github.io/sitetutorial/problema34v2.png",
+    "dica": "Essa é uma segunda versão, onde usamos controles deslizantes para o lado z e o âgulo alfa."
+  },
+  {
     "id": 1798380742934,
     "titulo": "[PUZZLE] Quadrado rotacionado",
     "categoria": "GeoGebra",
