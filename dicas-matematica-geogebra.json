@@ -1,5 +1,13 @@
 [
   {
+    "id": 1798340503170,
+    "titulo": "Matlab - Método da Bisseção",
+    "categoria": "Matemática",
+    "applet": "https://danielcnn.github.io/sitetutorial/b2027.html",
+    "imagem": "https://danielcnn.github.io/sitetutorial/b2027.png",
+    "dica": "O método da bisseção é um algoritmo numérico iterativo usado para encontrar aproximações da raiz (ou zero) de uma função contínua f(x) = 0 dentro de um intervalo [a, b]. Ele funciona dividindo o intervalo ao meio repetidamente e descartando a metade onde não há garantia de troca de sinal, até atingir a precisão desejada."
+  },
+  {
     "id": 1798332136954,
     "titulo": "Método de Newton-Raphson [MATLAB]",
     "categoria": "Matemática",
