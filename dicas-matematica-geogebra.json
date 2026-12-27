@@ -1,5 +1,13 @@
 [
   {
+    "id": 1798332136954,
+    "titulo": "Método de Newton-Raphson [MATLAB]",
+    "categoria": "Matemática",
+    "applet": "https://danielcnn.github.io/Matlab/",
+    "imagem": "http://danielcnn.github.io/sitetutorial/xmat.png",
+    "dica": "O \"Método de Newton-Raphson\" utiliza uma aproximação inicial para resolver uma equação dada y = f(x). Nesse método, a função f(x) é aproximada por uma reta tangente, cuja equação é encontrada a partir do valor de f(x) e de sua primeira derivada na aproximação inicial.\n\nA reta tangente intercepta o eixo X no segundo ponto. Este segundo ponto é novamente usado como aproximação para encontrar o terceiro ponto.\n\nO script procede da mesma forma e executa até 100 iterações. A precisão desejada\n(número de casas decimais necessárias) é fornecida pelo usuário. O erro entre as soluções de cada iteração é verificado a cada vez e, se for menor que a precisão desejada, as iterações são interrompidas."
+  },
+  {
     "id": 1798319336210,
     "titulo": "[PUZZLE] Área do semicírculo",
     "categoria": "Geometria",
