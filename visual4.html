@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Painel de Visualizações v4</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #14213d;
+      --mut: #5a6785;
+      --line: #d5deec;
+      --blue: #2257d6;
+      --green: #1d7a4c;
+      --amber: #f4a623;
+      --bad: #c62828;
+      --bar-bg: #e2e8f0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --ink: #f1f5f9;
+        --mut: #94a3b8;
+        --line: #334155;
+        --blue: #5b8cff;
+        --green: #34d399;
+        --bar-bg: #334155;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.65rem;
+    }
+    .sub {
+      margin: 4px 0 0;
+      color: var(--mut);
+      font-size: 0.92rem;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .btn {
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+    input[type="search"], select {
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--ink);
+      font-size: 0.92rem;
+    }
+    input[type="search"] {
+      flex: 1;
+      min-width: 200px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .stat small {
+      display: block;
+      color: var(--mut);
+      font-size: 0.82rem;
+    }
+    .stat b {
+      font-size: 1.55rem;
+      color: var(--blue);
+    }
+    .stat .delta {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.8rem;
+      color: var(--green);
+      font-weight: 600;
+    }
+    .chart-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .chart-card h2 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+    .chart-meta {
+      font-size: 0.84rem;
+      color: var(--mut);
+    }
+    .line-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .chart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chart-row {
+      display: grid;
+      grid-template-columns: minmax(110px, 170px) 1fr auto;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+    .chart-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+    }
+    .chart-track {
+      height: 16px;
+      background: var(--bar-bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .chart-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .chart-val {
+      min-width: 72px;
+      text-align: right;
+      color: var(--mut);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .status {
+      color: var(--mut);
+      font-size: 0.9rem;
+      margin: 8px 0 12px;
+    }
+    .table-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      font-size: 0.93rem;
+    }
+    th {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--mut);
+    }
+    th.num, td.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+    tr:last-child td {
+      border-bottom: 0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      border: 1px solid var(--line);
+      color: var(--mut);
+      white-space: nowrap;
+    }
+    .err {
+      color: var(--bad);
+      font-weight: 600;
+    }
+    .note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-left: 4px solid var(--amber);
+      background: var(--card);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--mut);
+    }
+    @media (max-width: 520px) {
+      .chart-row {
+        grid-template-columns: 1fr auto;
+      }
+      .chart-track {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>👁 Painel de Visualizações</h1>
+        <p class="sub">Leitura direta de <code>dicas-matematica-geogebra.json</code> e do contador Abacus (<code>danielcnn.github.io</code>).</p>
+      </div>
+      <div class="controls" style="margin:0">
+        <button id="refreshBtn" class="btn btn-primary">↻ Atualizar</button>
+        <button id="csvBtn" class="btn" disabled>⬇ Exportar CSV</button>
+      </div>
+    </header>
+
+    <div class="stats">
+      <div class="stat">
+        <small>Total acumulado (hoje)</small>
+        <b id="statTotal">—</b>
+        <span id="statDelta" class="delta"></span>
+      </div>
+      <div class="stat">
+        <small>Dia anterior (salvo localmente)</small>
+        <b id="statPrev">—</b>
+      </div>
+      <div class="stat">
+        <small>Postagens lidas</small>
+        <b id="statCount">—</b>
+      </div>
+      <div class="stat">
+        <small>Mais visualizada</small>
+        <b id="statTop" style="font-size:1.1rem">—</b>
+      </div>
+    </div>
+
+    <section class="chart-card" aria-label="Gráfico de linha: dia anterior vs hoje">
+      <div class="chart-head">
+        <h2>📈 Evolução (Dia anterior × Hoje)</h2>
+        <span id="lineMeta" class="chart-meta">Aguardando leitura…</span>
+      </div>
+      <div id="lineChart">
+        <span style="color:var(--mut);font-size:0.9rem">Aguardando leitura dos dados…</span>
+      </div>
+    </section>
+
+    <section class="chart-card" aria-label="Gráfico de visualizações por categoria">
+      <h2>📊 Visualizações por categoria</h2>
+      <div id="catChart" class="chart-list">
+        <span style="color:var(--mut);font-size:0.9rem">Aguardando leitura dos dados…</span>
+      </div>
+    </section>
+
+    <div class="controls">
+      <input type="search" id="searchInput" placeholder="Buscar por título, categoria ou ID..." aria-label="Buscar" />
+      <select id="catFilter" aria-label="Filtrar por categoria">
+        <option value="Todos">Todas as categorias</option>
+      </select>
+      <select id="sortSelect" aria-label="Ordenar">
+        <option value="views-desc">Mais visualizações</option>
+        <option value="views-asc">Menos visualizações</option>
+        <option value="title-asc">Título (A–Z)</option>
+      </select>
+    </div>
+
+    <p id="status" class="status">Carregando postagens…</p>
+
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr>
+            <th>Postagem</th>
+            <th>Categoria</th>
+            <th class="num">Chave</th>
+            <th class="num">Visualizações</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <p class="note">
+      <strong>Como funciona o histórico diário:</strong> o Abacus fornece apenas o total acumulado atual. A cada dia em que você abrir este painel, o <code>visual4.html</code> salva automaticamente o total daquele dia neste navegador (<code>localStorage</code>) para comparar <strong>hoje × dia anterior</strong> no gráfico de linha. No primeiro dia de uso ainda não há registro de ontem, então o gráfico mostra o ponto de hoje e vai preenchido automaticamente nos próximos dias.
+    </p>
+  </div>
+
+  <script>
+    const JSON_FILE = 'dicas-matematica-geogebra.json';
+    const API = 'https://abacus.jasoncameron.dev/get/danielcnn.github.io/';
+    const HIST_KEY = 'abacus_hist_danielcnn_v1';
+
+    const statusEl = document.getElementById('status');
+    const rowsEl = document.getElementById('rows');
+    const catChart = document.getElementById('catChart');
+    const lineChart = document.getElementById('lineChart');
+    const lineMeta = document.getElementById('lineMeta');
+    const searchInput = document.getElementById('searchInput');
+    const catFilter = document.getElementById('catFilter');
+    const sortSelect = document.getElementById('sortSelect');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const csvBtn = document.getElementById('csvBtn');
+    const statTotal = document.getElementById('statTotal');
+    const statDelta = document.getElementById('statDelta');
+    const statPrev = document.getElementById('statPrev');
+    const statCount = document.getElementById('statCount');
+    const statTop = document.getElementById('statTop');
+
+    let items = [];
+
+    function wait(ms) {
+      return new Promise(ok => setTimeout(ok, ms));
+    }
+
+    function todayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatShortDate(iso) {
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}`;
+    }
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(HIST_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveHistory(hist) {
+      try {
+        // Mantém os últimos 30 dias registrados
+        const keys = Object.keys(hist).sort().slice(-30);
+        const trimmed = {};
+        keys.forEach(k => { trimmed[k] = hist[k]; });
+        localStorage.setItem(HIST_KEY, JSON.stringify(trimmed));
+      } catch (e) {}
+    }
+
+    function makeKey(post) {
+      if (post.id !== undefined && post.id !== null && String(post.id).trim() !== '') {
+        return ('post-' + String(post.id).toLowerCase().replace(/[^a-z0-9-]+/g, '-')).slice(0, 64);
+      }
+      return ('post-' + String(post.titulo || post.title || 'sem-titulo')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')).slice(0, 64);
+    }
+
+    function renderLineChart(todayTotal, saveToStorage) {
+      const today = todayISO();
+      const hist = loadHistory();
+
+      if (saveToStorage) {
+        hist[today] = todayTotal;
+        saveHistory(hist);
+      }
+
+      const prevDates = Object.keys(hist).filter(d => d < today).sort();
+      const prevDate = prevDates.length ? prevDates[prevDates.length - 1] : null;
+      const prevVal = prevDate ? Number(hist[prevDate]) || 0 : null;
+
+      if (prevVal !== null) {
+        const diff = todayTotal - prevVal;
+        const sign = diff > 0 ? '+' : '';
+        statPrev.textContent = prevVal.toLocaleString('pt-BR');
+        statDelta.textContent = `${sign}${diff.toLocaleString('pt-BR')} vs ${formatShortDate(prevDate)}`;
+        lineMeta.textContent = `Comparando ${formatShortDate(prevDate)} (${prevVal.toLocaleString('pt-BR')}) → ${formatShortDate(today)} (${todayTotal.toLocaleString('pt-BR')})`;
+      } else {
+        statPrev.textContent = '—';
+        statDelta.textContent = '1º registro salvo hoje';
+        lineMeta.textContent = `Sem registro anterior ainda (ponto de hoje: ${todayTotal.toLocaleString('pt-BR')})`;
+      }
+
+      const points = prevDate
+        ? [
+            { label: `Ontem (${formatShortDate(prevDate)})`, value: prevVal, isToday: false },
+            { label: `Hoje (${formatShortDate(today)})`, value: todayTotal, isToday: true }
+          ]
+        : [
+            { label: 'Sem registro anterior', value: 0, isToday: false, empty: true },
+            { label: `Hoje (${formatShortDate(today)})`, value: todayTotal, isToday: true }
+          ];
+
+      const W = 720, H = 200;
+      const padL = 56, padR = 56, padT = 32, padB = 40;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const vals = points.map(p => p.value);
+      const maxV = Math.max(1, ...vals);
+      const minV = 0;
+      const range = Math.max(1, maxV - minV);
+
+      const coords = points.map((p, i) => {
+        const x = padL + (points.length === 1 ? plotW / 2 : (i / (points.length - 1)) * plotW);
+        const y = padT + plotH - ((p.value - minV) / range) * plotH;
+        return { ...p, x, y };
+      });
+
+      const gridLines = [0, 0.5, 1].map(f => {
+        const y = padT + plotH - f * plotH;
+        const v = Math.round(minV + f * range).toLocaleString('pt-BR');
+        return `
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--line)" stroke-dasharray="${f === 0 ? '' : '4 4'}" />
+          <text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--mut)">${v}</text>
+        `;
+      }).join('');
+
+      const pathD = `M ${coords[0].x} ${coords[0].y} L ${coords[1].x} ${coords[1].y}`;
+      const areaD = `${pathD} L ${coords[1].x} ${padT + plotH} L ${coords[0].x} ${padT + plotH} Z`;
+      const strokeDash = coords[0].empty ? 'stroke-dasharray="6 6"' : '';
+
+      const dots = coords.map(c => `
+        <circle cx="${c.x}" cy="${c.y}" r="6" fill="${c.isToday ? 'var(--blue)' : 'var(--mut)'}" stroke="var(--card)" stroke-width="2" />
+        <text x="${c.x}" y="${c.y - 12}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${c.empty ? '—' : c.value.toLocaleString('pt-BR')}</text>
+        <text x="${c.x}" y="${H - 14}" text-anchor="middle" font-size="12" fill="var(--mut)">${c.label}</text>
+      `).join('');
+
+      lineChart.innerHTML = `
+        <svg class="line-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de linha comparando visualizações do dia anterior e de hoje">
+          ${gridLines}
+          <path d="${areaD}" fill="var(--blue)" opacity="0.12" />
+          <path d="${pathD}" fill="none" stroke="var(--blue)" stroke-width="3" ${strokeDash} />
+          ${dots}
+        </svg>
+      `;
+    }
+
+    function renderCategoryChart() {
+      const totals = new Map();
+      let grandTotal = 0;
+
+      for (const it of items) {
+        const val = it.value ?? 0;
+        grandTotal += val;
+        totals.set(it.categoria, (totals.get(it.categoria) || 0) + val);
+      }
+
+      const sorted = [...totals.entries()].sort((a, b) => b[1] - a[1]);
+      if (!sorted.length) {
+        catChart.innerHTML = '<span style="color:var(--mut);font-size:0.9rem">Sem dados para exibir.</span>';
+        return;
+      }
+
+      const maxVal = Math.max(1, sorted[0][1]);
+      catChart.innerHTML = '';
+
+      for (const [cat, total] of sorted) {
+        const row = document.createElement('div');
+        row.className = 'chart-row';
+
+        const label = document.createElement('span');
+        label.className = 'chart-label';
+        label.title = cat;
+        label.textContent = cat;
+
+        const track = document.createElement('div');
+        track.className = 'chart-track';
+
+        const fill = document.createElement('div');
+        fill.className = 'chart-fill';
+        fill.style.width = `${total > 0 ? Math.max(2, (total / maxVal) * 100) : 0}%`;
+        track.appendChild(fill);
+
+        const pct = grandTotal > 0 ? Math.round((total / grandTotal) * 100) : 0;
+        const valEl = document.createElement('span');
+        valEl.className = 'chart-val';
+        valEl.textContent = `${total.toLocaleString('pt-BR')} (${pct}%)`;
+
+        row.appendChild(label);
+        row.appendChild(track);
+        row.appendChild(valEl);
+        catChart.appendChild(row);
+      }
+    }
+
+    function renderTable() {
+      const term = searchInput.value.trim().toLowerCase();
+      const cat = catFilter.value;
+      const sort = sortSelect.value;
+
+      let filtered = items.filter(it => {
+        const matchCat = cat === 'Todos' || it.categoria === cat;
+        const matchTerm = !term ||
+          it.titulo.toLowerCase().includes(term) ||
+          it.categoria.toLowerCase().includes(term) ||
+          it.key.toLowerCase().includes(term);
+        return matchCat && matchTerm;
+      });
+
+      if (sort === 'views-desc') {
+        filtered.sort((a, b) => (b.value ?? -1) - (a.value ?? -1));
+      } else if (sort === 'views-asc') {
+        filtered.sort((a, b) => (a.value ?? 1e9) - (b.value ?? 1e9));
+      } else {
+        filtered.sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR'));
+      }
+
+      rowsEl.innerHTML = '';
+      if (!filtered.length) {
+        const tr = rowsEl.insertRow();
+        const td = tr.insertCell();
+        td.colSpan = 4;
+        td.style.textAlign = 'center';
+        td.style.color = 'var(--mut)';
+        td.textContent = 'Nenhuma postagem encontrada para os filtros atuais.';
+        return;
+      }
+
+      for (const it of filtered) {
+        const tr = rowsEl.insertRow();
+        tr.insertCell().textContent = it.titulo;
+
+        const cCat = tr.insertCell();
+        const badge = document.createElement('span');
+        badge.className = 'badge';
+        badge.textContent = it.categoria;
+        cCat.appendChild(badge);
+
+        const cKey = tr.insertCell();
+        cKey.className = 'num';
+        cKey.style.color = 'var(--mut)';
+        cKey.style.fontSize = '0.8rem';
+        cKey.textContent = it.key;
+
+        const cVal = tr.insertCell();
+        cVal.className = 'num';
+        if (it.value === null) {
+          cVal.classList.add('err');
+          cVal.textContent = 'erro';
+        } else {
+          cVal.textContent = it.value.toLocaleString('pt-BR');
+        }
+      }
+    }
+
+    function updateStats() {
+      const okItems = items.filter(i => i.value !== null);
+      const total = okItems.reduce((sum, i) => sum + i.value, 0);
+      statTotal.textContent = total.toLocaleString('pt-BR');
+      statCount.textContent = items.length.toLocaleString('pt-BR');
+
+      if (okItems.length) {
+        const top = [...okItems].sort((a, b) => b.value - a.value)[0];
+        statTop.textContent = `${top.value.toLocaleString('pt-BR')} — ${top.titulo.slice(0, 26)}${top.titulo.length > 26 ? '…' : ''}`;
+      } else {
+        statTop.textContent = '—';
+      }
+      return total;
+    }
+
+    function exportCsv() {
+      const header = ['id', 'titulo', 'categoria', 'chave_abacus', 'visualizacoes'];
+      const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = [header.join(',')];
+      for (const it of items) {
+        lines.push([it.id, it.titulo, it.categoria, it.key, it.value ?? 'erro'].map(esc).join(','));
+      }
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `visualizacoes-${todayISO()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    async function load() {
+      refreshBtn.disabled = true;
+      csvBtn.disabled = true;
+      items = [];
+      rowsEl.innerHTML = '';
+      catChart.innerHTML = '<span style="color:var(--mut);font-size:0.9rem">Carregando gráfico…</span>';
+      lineChart.innerHTML = '<span style="color:var(--mut);font-size:0.9rem">Carregando gráfico…</span>';
+      statusEl.textContent = `Lendo ${JSON_FILE}…`;
+
+      try {
+        const resp = await fetch(`./${JSON_FILE}?v=${Date.now()}`, { cache: 'no-store' });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        const rawList = Array.isArray(data)
+          ? data
+          : (Array.isArray(data.postagens) ? data.postagens : (Array.isArray(data.dicas) ? data.dicas : []));
+
+        const cats = new Set();
+        items = rawList.map(p => {
+          const categoria = p.categoria ?? p.category ?? 'Sem categoria';
+          cats.add(categoria);
+          return {
+            id: p.id ?? '',
+            titulo: p.titulo ?? p.title ?? 'Sem título',
+            categoria,
+            key: makeKey(p),
+            value: null
+          };
+        });
+
+        catFilter.innerHTML = '<option value="Todos">Todas as categorias</option>';
+        [...cats].sort((a, b) => a.localeCompare(b, 'pt-BR')).forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c;
+          opt.textContent = c;
+          catFilter.appendChild(opt);
+        });
+
+        let failed = 0;
+        for (let i = 0; i < items.length; i++) {
+          const it = items[i];
+          statusEl.textContent = `Carregando ${i + 1} de ${items.length}…`;
+          try {
+            const r = await fetch(API + it.key);
+            if (r.status === 404) it.value = 0;
+            else if (r.ok) it.value = (await r.json()).value;
+            else failed++;
+          } catch (e) {
+            failed++;
+          }
+          renderTable();
+          const partialTotal = updateStats();
+          renderCategoryChart();
+          renderLineChart(partialTotal, false);
+          await wait(350);
+        }
+
+        const finalTotal = updateStats();
+        renderLineChart(finalTotal, true);
+
+        const hora = new Date().toLocaleTimeString('pt-BR');
+        statusEl.textContent = `Atualizado às ${hora} — ${items.length} postagem(ns)` +
+          (failed ? ` (${failed} com erro; clique em Atualizar)` : '');
+        csvBtn.disabled = items.length === 0;
+      } catch (err) {
+        statusEl.textContent = `Não foi possível carregar ${JSON_FILE}. Verifique se ele está na mesma pasta do visual4.html.`;
+        catChart.innerHTML = '<span style="color:var(--bad);font-size:0.9rem">Não foi possível carregar os dados do gráfico.</span>';
+        lineChart.innerHTML = '<span style="color:var(--bad);font-size:0.9rem">Não foi possível carregar os dados do gráfico.</span>';
+      } finally {
+        refreshBtn.disabled = false;
+      }
+    }
+
+    searchInput.addEventListener('input', renderTable);
+    catFilter.addEventListener('change', renderTable);
+    sortSelect.addEventListener('change', renderTable);
+    refreshBtn.addEventListener('click', load);
+    csvBtn.addEventListener('click', exportCsv);
+
+    load();
+  </script>
+</body>
+</html>
