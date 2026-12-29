@@ -19,7 +19,7 @@ h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15
 figure{margin:0;background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:12px;text-align:center}figure svg{width:100%;max-height:250px}figure input{width:90%}
 .btn{display:inline-flex;gap:6px;align-items:center;padding:10px 18px;border:2px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.95rem;font-weight:600;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 var(--ink);transition:.12s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)}.btn:active{transform:translateY(3px);box-shadow:none}
-.btn-primary{background:var(--blue);color:#fff}.btn-amazon{background:var(--amber);color:#14213d}.card-links{display:flex;flex-wrap:wrap;gap:10px}.btn-danger{color:#c62828}.btn-sm{padding:5px 12px;font-size:.85rem}
+.btn-primary{background:var(--blue);color:#fff}.btn-amazon{background:var(--amber);color:#14213d}.card-links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.btn-danger{color:#c62828}.btn-sm{padding:5px 12px;font-size:.85rem}
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
 .filter-btn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:12px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;font-family:inherit;font-size:1rem;font-weight:600;cursor:pointer}
@@ -248,7 +248,7 @@ input[type=search],.modal :is(input,select,textarea){width:100%;padding:12px;bor
         const amazonHtml = `<a class="btn btn-amazon btn-sm" href="https://link.amazon/B09SxpKBu" target="_blank" rel="noopener noreferrer sponsored">🛒 Ver na Amazon</a>`;
 
         return `
-          <article class="card">
+          <article class="card" data-post-id="${escapeHtml(post.id)}">
             <div class="card-header">
               <h3 class="card-title">${escapeHtml(post.titulo)}</h3>
               <span class="category-badge">${escapeHtml(post.categoria)}</span>
@@ -384,4 +384,115 @@ input[type=search],.modal :is(input,select,textarea){width:100%;padding:12px;bor
     // Sempre busca do GitHub ao abrir a página
     loadFromGitHub(false);
   </script>
+
+<!-- CONTADOR DE VISUALIZAÇÕES -->
+<style>
+  .views-badge{display:inline-flex;align-items:center;gap:5px;margin-left:10px;
+    padding:6px 10px;border:1px solid currentColor;border-radius:999px;
+    font-size:14px;line-height:1;vertical-align:middle;opacity:.8}
+  .views-badge svg{width:16px;height:16px}
+</style>
+<script>
+(function () {
+  var API = "https://abacus.jasoncameron.dev";
+  var NS = "danielcnn.github.io";
+  var ONLINE = location.hostname === NS;   // testes no computador não contam
+  var cache = {}, queue = Promise.resolve();
+
+  // O serviço limita a frequência de pedidos, então eles vão em fila
+  function request(action, key) {
+    var result = queue.then(function () {
+      return fetch(API + "/" + action + "/" + NS + "/" + key).then(function (r) {
+        if (r.status === 404) return 0;
+        if (!r.ok) throw new Error(r.status);
+        return r.json().then(function (d) { return d.value; });
+      });
+    });
+    queue = result.catch(function () {}).then(function () {
+      return new Promise(function (ok) { setTimeout(ok, 400); });
+    });
+    return result;
+  }
+
+  function slug(text) {
+    return ("post-" + text.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")).slice(0, 64);
+  }
+
+  function show(key, value) {
+    cache[key] = value;
+    document.querySelectorAll('.views-badge[data-key="' + key + '"] b')
+      .forEach(function (b) { b.textContent = value.toLocaleString("pt-BR"); });
+  }
+
+  // Conta 1 vez por dia, por navegador, por postagem
+  function count(key) {
+    if (!ONLINE) return;
+    var mark = "visto:" + key, today = new Date().toDateString();
+    try {
+      if (localStorage.getItem(mark) === today) return;
+      localStorage.setItem(mark, today);
+    } catch (e) {}
+    request("hit", key).then(function (v) { show(key, v); }).catch(function () {});
+  }
+
+  // Só conta quando o título fica 2 segundos visível na tela
+  var timers = new Map();
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      clearTimeout(timers.get(en.target));
+      if (en.isIntersecting) {
+        timers.set(en.target, setTimeout(function () {
+          count(en.target.dataset.viewsKey);
+          observer.unobserve(en.target);
+        }, 2000));
+      }
+    });
+  }, { threshold: 1 });
+
+  var LINKS = 'a[href*="amazon."], a[href*="amzn."], a[href*="link.amazon"]';
+  var TITLES = 'h2, h3, h4, [class*="title"], [class*="titulo"]';
+
+  function addBadges() {
+    document.querySelectorAll(LINKS).forEach(function (link) {
+      if (link.closest("header") || link.closest(".actions") || /Aprendendo GeoGebra/i.test(link.textContent)) return;
+      if (link.nextElementSibling && link.nextElementSibling.matches(".views-badge")) return;
+
+      // Sobe no HTML até achar o cartão da postagem (o que tem o título)
+      var card = link.parentElement, title = null;
+      while (card && card !== document.body) {
+        if (card.querySelectorAll(LINKS).length > 1) return;
+        title = card.querySelector(TITLES);
+        if (title) break;
+        card = card.parentElement;
+      }
+      if (!title) return;
+
+      var postId = card.dataset.postId;
+      var key = postId ? ("post-" + String(postId).toLowerCase().replace(/[^a-z0-9-]+/g, "-")).slice(0, 64) : slug(title.textContent.trim());
+      var badge = document.createElement("span");
+      badge.className = "views-badge";
+      badge.dataset.key = key;
+      badge.title = "Visualizações";
+      badge.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
+        '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>…</b>';
+      link.insertAdjacentElement("afterend", badge);
+
+      title.dataset.viewsKey = key;
+      observer.observe(title);
+
+      if (key in cache) show(key, cache[key]);
+      else {
+        cache[key] = 0;
+        request("get", key).then(function (v) { show(key, Math.max(v, cache[key])); })
+          .catch(function () {});
+      }
+    });
+  }
+
+  // As postagens são carregadas depois, então observamos a página
+  new MutationObserver(addBadges).observe(document.body, { childList: true, subtree: true });
+  addBadges();
+})();
+</script>
 </body></html>
