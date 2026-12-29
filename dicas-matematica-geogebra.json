@@ -1,5 +1,12 @@
 [
- 
+  {
+    "id": 1798544471818,
+    "titulo": "Geogebra Interativo",
+    "categoria": "GeoGebra",
+    "applet": "https://drive.google.com/file/d/10U_PNAjEPvl-6EHPKDh7M0-c3m5DpvZ3/view?usp=drive_link",
+    "imagem": "http://danielcnn.github.io/sitetutorial/geogebrainterativo.png",
+    "dica": "A matemática, muitas vezes, é vista como um bicho de sete cabeças, um emaranhado de números, fórmulas e conceitos abstratos que intimidam até mesmo os estudantes mais dedicados. Mas o que se esconde por trás dessa disciplina tão fundamental para nossa vida? Um universo empolgante de descobertas, lógica e criatividade, pronto para ser explorado com entusiasmo e interatividade!"
+  },
   {
     "id": 1798503712341,
     "titulo": "Questões de Vestibular passo a passo",
