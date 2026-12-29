@@ -1,0 +1,66 @@
+<!-- CONTADOR (invisível). Cole no inicio.html, logo ANTES de </body>.
+     Se já colou a versão anterior, apague-a e cole esta no lugar. -->
+<script>
+(function () {
+  var NS = "danielcnn.github.io";
+  var queue = Promise.resolve();
+
+  function slug(text) {
+    return ("post-" + text.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")).slice(0, 64);
+  }
+
+  // Conta 1 vez por dia, por navegador, por postagem
+  function count(key) {
+    // Não conta: testes no computador, leitura feita pelo painel, nem o dono
+    if (location.hostname !== NS || window.self !== window.top) return;
+    var mark = "visto:" + key, today = new Date().toDateString();
+    try {
+      if (localStorage.getItem("sou-dono") || localStorage.getItem(mark) === today) return;
+      localStorage.setItem(mark, today);
+    } catch (e) {}
+    // Envia em fila, porque o serviço limita a frequência de pedidos
+    queue = queue.then(function () {
+      return fetch("https://abacus.jasoncameron.dev/hit/" + NS + "/" + key).catch(function () {});
+    }).then(function () {
+      return new Promise(function (ok) { setTimeout(ok, 400); });
+    });
+  }
+
+  var timers = new Map();
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      clearTimeout(timers.get(en.target));
+      if (en.isIntersecting) {
+        timers.set(en.target, setTimeout(function () {
+          count(en.target.dataset.viewsKey);
+          observer.unobserve(en.target);
+        }, 2000));
+      }
+    });
+  }, { threshold: 1 });
+
+  var LINKS = 'a[href*="amazon."], a[href*="amzn."]';
+  var TITLES = 'h2, h3, h4, [class*="title"], [class*="titulo"]';
+
+  // Encontra o título de cada postagem a partir do botão da Amazon
+  function findPosts() {
+    document.querySelectorAll(LINKS).forEach(function (link) {
+      if (link.closest("header") || /Aprendendo GeoGebra/i.test(link.textContent)) return;
+      var card = link.parentElement, title = null;
+      while (card && card !== document.body) {
+        if (card.querySelectorAll(LINKS).length > 1) return;
+        title = card.querySelector(TITLES);
+        if (title) break;
+        card = card.parentElement;
+      }
+      if (!title || title.dataset.viewsKey) return;
+      title.dataset.viewsKey = slug(title.textContent.trim());
+      observer.observe(title);
+    });
+  }
+
+  new MutationObserver(findPosts).observe(document.body, { childList: true, subtree: true });
+  findPosts();
+})();
+</script>

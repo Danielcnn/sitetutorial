@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel de visualizações</title>
+<style>
+  :root{color-scheme:light dark}
+  body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:20px}
+  table{width:100%;border-collapse:collapse;margin-top:16px}
+  th,td{padding:10px;border-bottom:1px solid #8886;text-align:left}
+  th:last-child,td:last-child{text-align:right}
+  button{padding:8px 14px;cursor:pointer}
+  iframe{position:absolute;left:-9999px;width:1000px;height:800px}
+</style>
+</head>
+<body>
+<h1>👁 Visualizações</h1>
+<p id="status">Lendo as postagens…</p>
+<button onclick="location.reload()">Atualizar</button>
+<table>
+  <thead><tr><th>Postagem</th><th>Visualizações</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<iframe id="site" src="inicio.html" title="Leitura das postagens"></iframe>
+<script>
+var API = "https://abacus.jasoncameron.dev/get/danielcnn.github.io/";
+// Neste navegador, suas visitas deixam de ser contadas
+try { localStorage.setItem("sou-dono", "1"); } catch (e) {}
+
+function wait(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+
+async function load() {
+  var status = document.getElementById("status"), frame = document.getElementById("site");
+  var posts = [], last = -1, stable = 0;
+  // Espera as postagens terminarem de carregar (até 20 segundos)
+  for (var i = 0; i < 40 && stable < 4; i++) {
+    await wait(500);
+    posts = [...frame.contentDocument.querySelectorAll("[data-views-key]")];
+    stable = posts.length && posts.length === last ? stable + 1 : 0;
+    last = posts.length;
+  }
+  if (!posts.length) {
+    status.textContent = "Nenhuma postagem encontrada. Confira se o contador foi colado no inicio.html.";
+    return;
+  }
+  var unique = new Map(posts.map(function (p) { return [p.dataset.viewsKey, p.textContent.trim()]; }));
+  var results = [], total = 0, failed = 0, done = 0;
+  for (var [key, name] of unique) {
+    status.textContent = "Carregando " + (++done) + " de " + unique.size + "…";
+    var value = null;
+    try {
+      var r = await fetch(API + key);
+      if (r.status === 404) value = 0;
+      else if (r.ok) value = (await r.json()).value;
+    } catch (e) {}
+    if (value === null) failed++; else total += value;
+    results.push({ name: name, value: value });
+    await wait(400);
+  }
+  results.sort(function (a, b) { return (b.value || 0) - (a.value || 0); });
+  results.forEach(function (item) {
+    var row = document.getElementById("rows").insertRow();
+    row.insertCell().textContent = item.name;
+    row.insertCell().textContent = item.value === null ? "erro" : item.value.toLocaleString("pt-BR");
+  });
+  status.textContent = "Total: " + total.toLocaleString("pt-BR") + " visualizações em " + unique.size +
+    " postagens" + (failed ? " (" + failed + " não carregaram; tente Atualizar)" : "");
+}
+load();
+</script>
+</body>
+</html>
