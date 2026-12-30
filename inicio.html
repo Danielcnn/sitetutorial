@@ -1,6 +1,28 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Matemática, Geometria e GeoGebra</title>
+
+<script>
+(function () {
+var API = "https://abacus.jasoncameron.dev";
+var NS = "danielcnn.github.io";
+if (location.hostname !== NS) return;
+
+document.addEventListener("click", function (e) {
+var link = e.target.closest('.card a.btn-primary, .card a.btn-amazon');
+if (!link) return;
+var card = link.closest('.card');
+var postId = card && card.dataset.postId;
+if (!postId) return;
+var key = ("click-" + String(postId).toLowerCase().replace(/[^a-z0-9-]+/g, "-")).slice(0, 64);
+fetch(API + "/hit/" + NS + "/" + key, { keepalive: true }).catch(function () {});
+});
+})();
+</script>
+
+
+
+    
 <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
