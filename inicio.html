@@ -125,15 +125,15 @@ body.dark{--bg:#121212;--card:#1b1b1b;--ink:#f2f2f2;--mut:#b5b8be;--line:#333;--
 .tip-box{color:var(--mut)}
 .posts-box{height:92vh;min-height:720px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:8px;scrollbar-gutter:stable}
 .posts-box:focus-visible{outline:2px solid var(--blue)}
-.posts-box .card:first-child .card-img{max-height:420px;object-fit:contain;background:#fff}
+.posts-box .card:first-child .card-img{max-height:300px}
 @media(max-width:800px){.posts-box{height:85vh;min-height:560px;padding:10px}}
 .lab{margin-bottom:40px}
-.lab-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
-.lab select{width:100%;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:600 1rem 'Source Sans 3',sans-serif;cursor:pointer}
-.lab option{padding:8px 6px}
+.lab-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start}
+.lab-list{display:flex;flex-direction:column;gap:10px;max-height:85vh;overflow-y:auto}
+.lab-list .btn{flex:none;justify-content:center;text-align:center}
+.lab-list .btn[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .lab iframe{display:block;width:100%;height:85vh;min-height:620px;border:1px solid var(--line);border-radius:8px;background:#fff}
-@media(max-width:800px){.lab-grid{grid-template-columns:minmax(0,1fr)}.lab iframe{height:75vh;min-height:480px}}
-.wrap{max-width:1600px}
+@media(max-width:800px){.lab-grid{grid-template-columns:minmax(0,1fr)}.lab-list{max-height:220px}.lab iframe{height:75vh;min-height:480px}}
 </style></head><body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WPKBPZM2"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -167,7 +167,7 @@ body.dark{--bg:#121212;--card:#1b1b1b;--ink:#f2f2f2;--mut:#b5b8be;--line:#333;--
 <div class="wrap"><section class="box lab" aria-labelledby="labTitle">
 <h2 id="labTitle">Applets para praticar</h2>
 <div class="lab-grid">
-<select id="labList" size="3" aria-label="Escolha um applet"></select>
+<div id="labList" class="lab-list"></div>
 <div><iframe id="labFrame" title="Applet GeoGebra" loading="lazy" allowfullscreen></iframe>
 <p style="margin:8px 0 0"><a id="labLink" target="_blank" rel="noopener noreferrer">Abrir em tela maior ↗</a></p></div>
 </div></section></div>
@@ -186,11 +186,14 @@ body.dark{--bg:#121212;--card:#1b1b1b;--ink:#f2f2f2;--mut:#b5b8be;--line:#333;--
     frame.src = "https://www.geogebra.org/material/iframe/id/" + applets[i][1];
     frame.title = applets[i][0];
     link.href = "https://www.geogebra.org/m/" + applets[i][1];
-    list.selectedIndex = i;
+    Array.prototype.forEach.call(list.children, function (b, n) { b.setAttribute("aria-pressed", n === i); });
   }
-  applets.forEach(function (a) { list.add(new Option(a[0])); });
-  list.size = Math.min(Math.max(applets.length, 2), 8); // cresce com a lista, até 8 linhas
-  list.onchange = function () { open(list.selectedIndex); };
+  applets.forEach(function (a, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "btn btn-amazon"; b.textContent = a[0];
+    b.onclick = function () { open(i); };
+    list.appendChild(b);
+  });
   open(0);
 })();
 </script>
