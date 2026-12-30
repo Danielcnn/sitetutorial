@@ -59,6 +59,7 @@ input[type=search],.modal :is(input,select,textarea){width:100%;padding:12px;bor
 .modal-backdrop{display:none;position:fixed;inset:0;background:#000b;place-items:center;padding:16px;z-index:9}.modal-backdrop.open{display:grid}
 .modal{width:min(520px,100%);max-height:90vh;overflow:auto}.modal form>div{margin-bottom:10px;gap:10px}.lightbox-img{max-width:95%;max-height:90vh}.modal-footer{display:flex;justify-content:flex-end}
 .toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;z-index:10}.toast.show{opacity:1}
+.ranking{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}.ranking a{color:var(--blue);font-weight:600}
 @media(max-width:700px){header{grid-template-columns:1fr}}
 </style></head><body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WPKBPZM2"
@@ -73,6 +74,10 @@ input[type=search],.modal :is(input,select,textarea){width:100%;padding:12px;bor
 <nav class="tiles" aria-label="Áreas"><button class="filter-btn active" data-category="Todos"><b>∞</b>Todos<small></small></button><button class="filter-btn" data-category="Matemática"><b>∑</b>Matemática<small></small></button><button class="filter-btn" data-category="Geometria"><b>△</b>Geometria<small></small></button><button class="filter-btn" data-category="GeoGebra"><b>◎</b>GeoGebra<small></small></button><button class="filter-btn" data-category="Cálculo"><b>∫</b>Cálculo<small></small></button><button class="filter-btn" data-category="Métodos Numéricos"><b>≈</b>Métodos Numéricos<small></small></button><button class="filter-btn" data-category="Puzzles de Geometria"><b>✦</b>Puzzles de Geometria<small></small></button></nav>
 <div class="actions"><a class="btn" href="https://link.amazon/B05dat2Uu" target="_blank" rel="noopener noreferrer sponsored">📚 Aprendendo GeoGebra</a>
 <button id="refreshBtn" class="btn">↻ Atualizar</button><button id="addBtn" class="btn btn-primary">＋ Adicionar Dica</button><button id="exportBtn" class="btn">⬇ Exportar JSON</button></div>
+<section id="rankingBox" class="ranking" hidden>
+<h2>⭐ Favoritos: mais vistos</h2>
+<ol id="rankingList"></ol>
+</section>
 <input type="search" id="searchInput" placeholder="Buscar por título, dica ou categoria..." aria-label="Buscar">
 <div class="status-bar"><span id="statusText">Carregando dados...</span><span id="countText"></span></div>
 <main id="cardsGrid" class="grid"></main></div>
@@ -441,8 +446,35 @@ input[type=search],.modal :is(input,select,textarea){width:100%;padding:12px;bor
       .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")).slice(0, 64);
   }
 
+  // Monta o ranking com as 5 postagens mais vistas
+  function ranking() {
+    var top = posts.map(function (p) {
+      var key = ("post-" + String(p.id).toLowerCase().replace(/[^a-z0-9-]+/g, "-")).slice(0, 64);
+      return { post: p, views: cache[key] || 0 };
+    }).filter(function (x) { return x.views > 0; })
+      .sort(function (a, b) { return b.views - a.views; })
+      .slice(0, 5);
+
+    var list = document.getElementById("rankingList");
+    list.textContent = "";
+    top.forEach(function (x) {
+      var li = document.createElement("li");
+      var item = document.createElement(/^https?:/i.test(x.post.applet) ? "a" : "span");
+      if (item.tagName === "A") {
+        item.href = x.post.applet;
+        item.target = "_blank";
+        item.rel = "noopener noreferrer";
+      }
+      item.textContent = x.post.titulo;
+      li.append(item, " (" + x.views.toLocaleString("pt-BR") + " visualizações)");
+      list.appendChild(li);
+    });
+    document.getElementById("rankingBox").hidden = top.length === 0;
+  }
+
   function show(key, value) {
     cache[key] = value;
+    ranking();
     document.querySelectorAll('.views-badge[data-key="' + key + '"] b')
       .forEach(function (b) { b.textContent = value.toLocaleString("pt-BR"); });
   }
