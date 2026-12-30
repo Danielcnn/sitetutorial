@@ -32,6 +32,7 @@ fetch(API + "/hit/" + NS + "/" + key, { keepalive: true }).catch(function () {})
     
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f8fc;--card:#fff;--ink:#14213d;--mut:#5a6785;--line:#dbe3f1;--blue:#2257d6;--green:#1d7a4c;--amber:#f4a623}
 body.dark{--bg:#0f1a30;--card:#18263f;--ink:#eef2fb;--mut:#a9b6d3;--line:#2d3e60;--blue:#3f74ea;--green:#55c28c}
@@ -69,32 +70,71 @@ input[type=search],.modal :is(input,select,textarea){width:100%;padding:12px 16p
 .modal{width:min(520px,100%);max-height:90vh;overflow:auto}.modal form>div{margin-bottom:10px;gap:10px}.lightbox-img{max-width:95%;max-height:90vh}.modal-footer{display:flex;justify-content:flex-end}
 .toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;z-index:10}.toast.show{opacity:1}
 @media(max-width:700px){header{grid-template-columns:1fr;padding:22px}}
+/* blog */
+.old{}
+:root{--bg:#e9eef6}
+.wrap{max-width:1080px;margin:auto;padding:0 16px}
+.hero{background:linear-gradient(#ffffff22 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#ffffff22 1px,transparent 1px) 0 0/28px 28px,#1c3f8f;color:#fff;text-align:center;padding:52px 16px}
+h1,.card h3{font-family:Lora,Georgia,serif}h1{font-size:clamp(2rem,5vw,3.2rem)}.hero p{margin:0}
+.bar{background:var(--card);border-bottom:1px solid var(--line)}.bar .wrap{display:flex;flex-wrap:wrap}
+.tab{display:flex;gap:6px;align-items:center;padding:13px 16px;border:0;background:none;color:var(--ink);font:600 .95rem 'Source Sans 3',sans-serif;text-decoration:none;cursor:pointer}
+.tab:hover{color:var(--blue);box-shadow:inset 0 -3px var(--blue)}.end{margin-left:auto}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;padding-top:24px;padding-bottom:40px;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;margin-bottom:18px}
+.box h2{font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:8px}.box ol{padding-left:20px}.box a:not([class]){color:var(--blue)}
+.grid{display:block}.card,.empty-state{border-radius:6px;padding:28px;margin-bottom:24px}
+.card-header{flex-direction:column-reverse;align-items:flex-start;gap:4px}.card h3{font-size:1.7rem;margin:0}
+.card-img{height:auto;max-height:420px}.tip-box{color:var(--ink);max-height:none;font-size:1.08rem}
+.card-footer{border-top:1px solid var(--line);padding-top:14px}
+.tiles{flex-direction:column;overflow:visible;padding:0;gap:0}
+.filter-btn{border:0;border-radius:4px;background:none;padding:6px 8px}.filter-btn small{margin-left:auto}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.social{flex-wrap:wrap}
+@media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}.card{padding:18px}}
+body,body:not(.dark){--bg:#fff}body.dark{--bg:#0f1a30}
+.wrap{max-width:1100px}
+.hero{display:flex;gap:20px;align-items:center;text-align:left;padding:24px 28px;margin-top:12px;background:linear-gradient(#4a4a4a,#222)}
+.hero span{font-size:4rem;line-height:1}h1{font-size:clamp(1.5rem,4vw,2.2rem);margin:0}
+.layout{grid-template-columns:230px minmax(0,1fr)}aside{order:-1}
+.box{border:0;border-radius:0;padding:0;background:none;margin-bottom:24px}
+.menu .tab,.filter-btn{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 4px;text-align:left;box-shadow:none}
+.menu .end{margin:0}.filter-btn b{display:none}
+.filters{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.filters input[type=search],.filters select{flex:1;min-width:170px;width:auto;padding:8px 10px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink);font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:28px 24px}
+.card{border:0;border-radius:0;padding:0;margin:0;background:none;gap:6px}
+.card-img{order:-2;height:200px;object-fit:cover;border-radius:0}.card-header{order:-1}
+.category-badge{color:var(--green);text-transform:uppercase}.card h3{font-family:'Source Sans 3',sans-serif;font-size:1.35rem}
+.tip-box{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-size:1rem;padding:0;border:0}
+.tip-box.open{display:block}.more{align-self:flex-start;border:0;background:none;padding:0;color:var(--blue);font:600 .9rem 'Source Sans 3',sans-serif;cursor:pointer}
+@media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}aside{order:1}}
 </style></head><body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WPKBPZM2"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<div class="container">
-<div class="topbar"><span class="brand">△ Matemática e GeoGebra</span><nav class="social" aria-label="Redes sociais do canal"><a class="icon" href="https://tiktok.com/@oprofessordematematica" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a><a class="icon" href="https://www.youtube.com/@GeogebraOficial" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a><a class="icon" href="https://www.instagram.com/puzzles.geometria" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a class="icon" href="https://t.me/professordematematica" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><i class="fa-brands fa-telegram" aria-hidden="true"></i></a><button id="themeToggle" class="icon" aria-label="Alternar tema">🌙</button></nav></div>
-<header><div><h1>Matemática que você pode mexer</h1><p>Dicas, applets de GeoGebra e desafios de cálculo, métodos numéricos e geometria.</p>
-<div class="actions"><a class="btn btn-primary" href="https://www.geogebra.org/classic" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 21 19H3Z"/><circle cx="12" cy="13.5" r="3.5"/></svg>GeoGebra Classic ↗</a><button id="ggbBtn" class="btn" aria-expanded="false" aria-controls="ggbBox">📐 Usar GeoGebra aqui</button><a class="btn" href="https://link.amazon/B05dat2Uu" target="_blank" rel="noopener noreferrer sponsored">📚 Aprendendo GeoGebra</a></div>
-
-</div>
-<figure><svg viewBox="-55 15 250 180" role="img" aria-label="Dois quadrados, um girado, com a área comum sombreada">
-<polygon id="sombra" fill="#f4a623" opacity=".6"/><rect x="70" y="70" width="120" height="120" fill="none" stroke="#1d7a4c" stroke-width="3"/>
-<rect id="azul" x="70" y="70" width="120" height="120" fill="none" stroke="#2257d6" stroke-width="3"/></svg>
-<input id="ang" type="range" min="0" max="90" value="30" aria-label="Ângulo α"></figure></header>
-<nav class="tiles" aria-label="Áreas"><button class="filter-btn active" data-category="Todos"><b>∞</b>Todos<small></small></button><button class="filter-btn" data-category="Matemática"><b>∑</b>Matemática<small></small></button><button class="filter-btn" data-category="Geometria"><b>△</b>Geometria<small></small></button><button class="filter-btn" data-category="GeoGebra"><b>◎</b>GeoGebra<small></small></button><button class="filter-btn" data-category="Cálculo"><b>∫</b>Cálculo<small></small></button><button class="filter-btn" data-category="Métodos Numéricos"><b>≈</b>Métodos Numéricos<small></small></button><button class="filter-btn" data-category="Puzzles de Geometria"><b>✦</b>Puzzles de Geometria<small></small></button></nav>
-
-<section id="ggbBox" class="ranking" hidden>
+<div class="wrap"><div class="hero"><span aria-hidden="true">△</span><div><h1>Matemática que você pode mexer</h1><p>Dicas, applets de GeoGebra, cálculo, métodos numéricos e geometria.</p></div></div></div>
+<div class="wrap layout">
+<div><div class="filters"><input type="search" id="searchInput" placeholder="Buscar por título, dica ou categoria..." aria-label="Buscar"><select id="catSel" aria-label="Categoria"><option value="Todos">Todas as categorias</option><option>Matemática</option><option>Geometria</option><option>GeoGebra</option><option>Cálculo</option><option>Métodos Numéricos</option><option>Puzzles de Geometria</option></select><select id="sortSel" aria-label="Ordenar"><option value="">Ordem publicada</option><option value="az">Título (A–Z)</option></select></div>
+<section id="ggbBox" class="box" hidden>
 <h2>GeoGebra Classic</h2>
 <iframe id="ggbFrame" title="GeoGebra Classic" data-src="https://www.geogebra.org/classic" style="width:100%;height:75vh;min-height:420px;border:0;border-radius:10px;background:#fff" allowfullscreen></iframe>
 </section>
-<section id="rankingBox" class="ranking" hidden>
-<h2>⭐ Favoritos: mais vistos</h2>
+<div class="status-bar"><span id="statusText">Carregando dados...</span><span id="countText"></span></div>
+<div class="tools"><button id="refreshBtn" class="btn">↻ Atualizar</button><button id="addBtn" class="btn btn-primary">＋ Adicionar Dica</button><button id="exportBtn" class="btn">⬇ Exportar JSON</button></div>
+<main id="cardsGrid" class="grid"></main></div>
+<aside>
+<div class="box menu"><a class="tab" href="#">Início</a><a class="tab" href="https://www.geogebra.org/classic" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 21 19H3Z"/><circle cx="12" cy="13.5" r="3.5"/></svg>GeoGebra Classic ↗</a><button id="ggbBtn" class="tab" aria-expanded="false" aria-controls="ggbBox">📐 Usar GeoGebra aqui</button><button id="themeToggle" class="tab end" aria-label="Alternar tema">🌙</button></div>
+<div class="box"><h2>Siga o canal</h2><nav class="social" aria-label="Redes sociais do canal"><a class="icon" href="https://tiktok.com/@oprofessordematematica" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a><a class="icon" href="https://www.youtube.com/@GeogebraOficial" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a><a class="icon" href="https://www.instagram.com/puzzles.geometria" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a class="icon" href="https://t.me/professordematematica" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><i class="fa-brands fa-telegram" aria-hidden="true"></i></a></nav></div>
+<div class="box"><h2>Marcadores</h2><nav class="tiles" aria-label="Áreas"><button class="filter-btn active" data-category="Todos"><b>∞</b>Todos<small></small></button><button class="filter-btn" data-category="Matemática"><b>∑</b>Matemática<small></small></button><button class="filter-btn" data-category="Geometria"><b>△</b>Geometria<small></small></button><button class="filter-btn" data-category="GeoGebra"><b>◎</b>GeoGebra<small></small></button><button class="filter-btn" data-category="Cálculo"><b>∫</b>Cálculo<small></small></button><button class="filter-btn" data-category="Métodos Numéricos"><b>≈</b>Métodos Numéricos<small></small></button><button class="filter-btn" data-category="Puzzles de Geometria"><b>✦</b>Puzzles de Geometria<small></small></button></nav></div>
+<section id="rankingBox" class="box" hidden>
+<h2>Postagens populares</h2>
 <ol id="rankingList"></ol>
 </section>
-<div class="toolbar"><input type="search" id="searchInput" placeholder="Buscar por título, dica ou categoria..." aria-label="Buscar"><button id="refreshBtn" class="btn">↻ Atualizar</button><button id="addBtn" class="btn btn-primary">＋ Adicionar Dica</button><button id="exportBtn" class="btn">⬇ Exportar JSON</button></div>
-<div class="status-bar"><span id="statusText">Carregando dados...</span><span id="countText"></span></div>
-<main id="cardsGrid" class="grid"></main></div>
+<div class="box"><h2>Experimente</h2><figure><svg viewBox="-55 15 250 180" role="img" aria-label="Dois quadrados, um girado, com a área comum sombreada">
+<polygon id="sombra" fill="#f4a623" opacity=".6"/><rect x="70" y="70" width="120" height="120" fill="none" stroke="#1d7a4c" stroke-width="3"/>
+<rect id="azul" x="70" y="70" width="120" height="120" fill="none" stroke="#2257d6" stroke-width="3"/></svg>
+<input id="ang" type="range" min="0" max="90" value="30" aria-label="Ângulo α"></figure></div>
+<div class="box"><h2>Ebook</h2><a class="btn btn-amazon" href="https://link.amazon/B05dat2Uu" target="_blank" rel="noopener noreferrer sponsored">📚 Aprendendo GeoGebra</a></div>
+</aside></div>
 <!-- Modal Adicionar / Editar -->
   <div id="postModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
@@ -265,6 +305,7 @@ input[type=search],.modal :is(input,select,textarea){width:100%;padding:12px 16p
             post.categoria.toLowerCase().includes(term);
           return matchCategory && matchTerm;
         });
+      if (document.getElementById('sortSel').value === 'az') filtered.sort((a, b) => a.post.titulo.localeCompare(b.post.titulo, 'pt-BR'));
 
       document.querySelectorAll('.filter-btn').forEach(t => {
         const c = t.dataset.category, n = posts.filter(p => c === 'Todos' || p.categoria === c).length;
@@ -296,6 +337,7 @@ input[type=search],.modal :is(input,select,textarea){width:100%;padding:12px 16p
             </div>
             ${imgHtml}
             <div class="tip-box">${escapeHtml(post.dica)}</div>
+            <button class="more" onclick="this.textContent = this.previousElementSibling.classList.toggle('open') ? 'Ler menos' : 'Ler mais'">Ler mais</button>
             <div class="card-footer">
               <div class="card-links">
                 ${appletHtml}
@@ -410,6 +452,10 @@ input[type=search],.modal :is(input,select,textarea){width:100%;padding:12px 16p
     });
 
     searchInput.addEventListener('input', renderCards);
+    document.getElementById('sortSel').addEventListener('change', renderCards);
+    const catSel = document.getElementById('catSel');
+    catSel.addEventListener('change', () => document.querySelector(`.filter-btn[data-category="${catSel.value}"]`).click());
+    document.querySelectorAll('.filter-btn').forEach(b => b.addEventListener('click', () => catSel.value = b.dataset.category));
 
     if (new URLSearchParams(location.search).has('admin')) document.body.classList.add('admin');
 
