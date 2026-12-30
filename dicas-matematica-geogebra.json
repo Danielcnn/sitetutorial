@@ -1,5 +1,13 @@
 [
   {
+    "id": 1798667334525,
+    "titulo": "Área de regiões sombreadas",
+    "categoria": "GeoGebra",
+    "applet": "https://www.geogebra.org/m/u2xv5hgp",
+    "imagem": "https://danielcnn.github.io/sitetutorial/rs2027.png",
+    "dica": "Exercício resolvido, sobre área de regiões sombreadas"
+  },
+  {
     "id": 1798667061989,
     "titulo": "Semicirculos e raios",
     "categoria": "GeoGebra",
