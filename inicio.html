@@ -108,10 +108,16 @@ body,body:not(.dark){--bg:#fff}body.dark{--bg:#0f1a30}
 .tip-box{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-size:1rem;padding:0;border:0}
 .tip-box.open{display:block}.more{align-self:flex-start;border:0;background:none;padding:0;color:var(--blue);font:600 .9rem 'Source Sans 3',sans-serif;cursor:pointer}
 @media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr);gap:0}aside{display:contents}aside>*{order:2}aside>.m-social{order:-2}aside>.m-exp{order:-1}.layout>div{order:0;margin-bottom:28px}}
+.hero{justify-content:space-between;padding:34px 36px;border-radius:18px;background:linear-gradient(#ffffff14 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,#ffffff14 1px,transparent 1px) 0 0/26px 26px,linear-gradient(120deg,#14213d,#2257d6)}
+.hero p{font-size:1.1rem;opacity:.9}.hero svg{width:210px;flex:none}
+@media(max-width:700px){.hero{padding:24px 20px}.hero svg{display:none}}
 </style></head><body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WPKBPZM2"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<div class="wrap"><div class="hero"><span aria-hidden="true">△</span><div><h1>Matemática que você pode mexer</h1><p>Dicas, applets de GeoGebra, cálculo, métodos numéricos e geometria.</p></div></div></div>
+<div class="wrap"><div class="wrap"><div class="hero">
+<div><h1>Matemática que você pode mexer</h1><p>Dicas, applets de GeoGebra, cálculo, métodos numéricos e geometria.</p></div>
+<svg viewBox="0 0 200 180" aria-hidden="true" fill="none" stroke-width="2.5"><circle cx="100" cy="100" r="70" stroke="#7fd1a8"/><path d="M30 100H170L135 39.4Z" stroke="#fff"/><path d="M135 39.4V100" stroke="#f4a623" stroke-dasharray="6 5"/><g fill="#f4a623"><circle cx="30" cy="100" r="5"/><circle cx="170" cy="100" r="5"/><circle cx="135" cy="39.4" r="5"/></g></svg>
+</div></div>
 <div class="wrap layout">
 <div><div class="filters"><input type="search" id="searchInput" placeholder="Buscar por título, dica ou categoria..." aria-label="Buscar"><select id="catSel" aria-label="Categoria"><option value="Todos">Todas as categorias</option><option>Matemática</option><option>Geometria</option><option>GeoGebra</option><option>Cálculo</option><option>Métodos Numéricos</option><option>Puzzles de Geometria</option></select><select id="sortSel" aria-label="Ordenar"><option value="">Ordem publicada</option><option value="az">Título (A–Z)</option></select></div>
 <section id="ggbBox" class="box" hidden>
