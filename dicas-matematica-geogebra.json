@@ -1,5 +1,13 @@
 [
   {
+    "id": 1798667061989,
+    "titulo": "Semicirculos e raios",
+    "categoria": "GeoGebra",
+    "applet": "https://www.geogebra.org/m/ubhgj6bu",
+    "imagem": "http://danielcnn.github.io/sitetutorial/novoarco2027.png",
+    "dica": "Exercicio resolvido, usando controles deslizantes."
+  },
+  {
     "id": 1798665646652,
     "titulo": "Comprimento do Arco - Comando: ArcoCircular",
     "categoria": "GeoGebra",
