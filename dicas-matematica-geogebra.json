@@ -1,5 +1,13 @@
 [
   {
+    "id": 1798665646652,
+    "titulo": "Comprimento do Arco - Comando: ArcoCircular",
+    "categoria": "GeoGebra",
+    "applet": "https://www.geogebra.org/m/jwwa4qwh",
+    "imagem": "https://danielcnn.github.io/sitetutorial/arco2027.png",
+    "dica": "Na figura o arco EF está representado pela cor vermelha.\nO que fazer para o geogebra destar o comprimento desse Arco EF.\nNa caixa de entrada digite: ArcoCircular(O,F,E)"
+  },
+  {
     "id": 1798624854709,
     "titulo": "Geometria Espacial - Tetratedro e Prisma",
     "categoria": "GeoGebra",
