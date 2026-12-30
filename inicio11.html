@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matemática, Geometria e GeoGebra</title>
+
+<script>
+(function () {
+var API = "https://abacus.jasoncameron.dev";
+var NS = "danielcnn.github.io";
+if (location.hostname !== NS) return;
+
+document.addEventListener("click", function (e) {
+var link = e.target.closest('.card a.btn-primary, .card a.btn-amazon');
+if (!link) return;
+var card = link.closest('.card');
+var postId = card && card.dataset.postId;
+if (!postId) return;
+var key = ("click-" + String(postId).toLowerCase().replace(/[^a-z0-9-]+/g, "-")).slice(0, 64);
+fetch(API + "/hit/" + NS + "/" + key, { keepalive: true }).catch(function () {});
+});
+})();
+</script>
+
+
+
+    
+<!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WPKBPZM2');</script>
+    
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fc;--card:#fff;--ink:#14213d;--mut:#5a6785;--line:#dbe3f1;--blue:#2257d6;--green:#1d7a4c;--amber:#f4a623}
+body.dark{--bg:#0f1a30;--card:#18263f;--ink:#eef2fb;--mut:#a9b6d3;--line:#2d3e60;--blue:#3f74ea;--green:#55c28c}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:16px/1.6 'Source Sans 3',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+.container{max-width:1100px;margin:auto;padding:0 20px 40px}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:0 0 10px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 0}
+.brand{font:800 1.2rem 'Bricolage Grotesque',sans-serif}
+.social{display:flex;gap:8px}
+.icon{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.15rem;text-decoration:none;cursor:pointer}
+.icon:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+header{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;padding:36px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/28px 28px,var(--card)}
+h1{font-size:clamp(2rem,5vw,3.3rem)}header p{color:var(--mut);font-size:1.1rem}
+figure{margin:0;text-align:center}figure svg{width:100%;max-height:260px}figure input{width:80%}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:10px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:600 .95rem 'Source Sans 3',sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--blue)}.btn-primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn-amazon{background:var(--amber);border-color:var(--amber);color:#14213d}.btn-danger{color:#c62828}.btn-sm{padding:6px 12px;font-size:.85rem}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.tiles{display:flex;gap:8px;overflow-x:auto;padding:20px 0 12px}
+.filter-btn{flex:none;display:flex;gap:8px;align-items:center;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:600 .95rem 'Source Sans 3',sans-serif;cursor:pointer}
+.filter-btn b{color:var(--green);font-size:1.15rem}.filter-btn small{color:var(--mut);font-weight:400}
+.filter-btn.active{background:var(--ink);border-color:var(--ink);color:var(--bg)}.filter-btn.active :is(b,small){color:inherit}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}.toolbar input{flex:1;min-width:220px}
+body:not(.admin) :is(#addBtn,#exportBtn,.card-actions){display:none}
+input[type=search],.modal :is(input,select,textarea){width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+.status-bar{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--mut);margin:8px 0 16px;font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:20px}
+.card,.modal,.empty-state,.ranking{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}.card{display:flex;flex-direction:column;gap:12px}
+.ranking{margin-top:16px}.ranking a{color:var(--blue);font-weight:600}
+.card-header,.card-footer,.modal-header{display:flex;justify-content:space-between;gap:10px;align-items:center}.card-footer{margin-top:auto}.card-links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.category-badge{color:var(--green);font-weight:600;font-size:.85rem}.card-img{width:100%;height:180px;object-fit:contain;background:#fff;border-radius:12px;cursor:zoom-in}
+.tip-box{color:var(--mut);white-space:pre-wrap;max-height:10em;overflow:auto}.empty-state{grid-column:1/-1;text-align:center}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#000b;place-items:center;padding:16px;z-index:9}.modal-backdrop.open{display:grid}
+.modal{width:min(520px,100%);max-height:90vh;overflow:auto}.modal form>div{margin-bottom:10px;gap:10px}.lightbox-img{max-width:95%;max-height:90vh}.modal-footer{display:flex;justify-content:flex-end}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;z-index:10}.toast.show{opacity:1}
+@media(max-width:700px){header{grid-template-columns:1fr;padding:22px}}
+/* blog */
+.old{}
+:root{--bg:#e9eef6}
+.wrap{max-width:1080px;margin:auto;padding:0 16px}
+.hero{background:linear-gradient(#ffffff22 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#ffffff22 1px,transparent 1px) 0 0/28px 28px,#1c3f8f;color:#fff;text-align:center;padding:52px 16px}
+h1,.card h3{font-family:Lora,Georgia,serif}h1{font-size:clamp(2rem,5vw,3.2rem)}.hero p{margin:0}
+.bar{background:var(--card);border-bottom:1px solid var(--line)}.bar .wrap{display:flex;flex-wrap:wrap}
+.tab{display:flex;gap:6px;align-items:center;padding:13px 16px;border:0;background:none;color:var(--ink);font:600 .95rem 'Source Sans 3',sans-serif;text-decoration:none;cursor:pointer}
+.tab:hover{color:var(--blue);box-shadow:inset 0 -3px var(--blue)}.end{margin-left:auto}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;padding-top:24px;padding-bottom:40px;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;margin-bottom:18px}
+.box h2{font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:8px}.box ol{padding-left:20px}.box a:not([class]){color:var(--blue)}.box a.btn-amazon{display:flex}
+.grid{display:block}.card,.empty-state{border-radius:6px;padding:28px;margin-bottom:24px}
+.card-header{flex-direction:column-reverse;align-items:flex-start;gap:4px}.card h3{font-size:1.7rem;margin:0}
+.card-img{height:auto;max-height:420px}.tip-box{color:var(--ink);max-height:none;font-size:1.08rem}
+.card-footer{border-top:1px solid var(--line);padding-top:14px}
+.tiles{flex-direction:column;overflow:visible;padding:0;gap:0}
+.filter-btn{border:0;border-radius:4px;background:none;padding:6px 8px}.filter-btn small{margin-left:auto}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.social{flex-wrap:wrap}
+@media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}.card{padding:18px}}
+body,body:not(.dark){--bg:#fff}body.dark{--bg:#0f1a30}
+.wrap{max-width:1100px}
+.hero{display:flex;gap:20px;align-items:center;text-align:left;padding:24px 28px;margin-top:12px;background:linear-gradient(#4a4a4a,#222)}
+.hero span{font-size:4rem;line-height:1}h1{font-size:clamp(1.5rem,4vw,2.2rem);margin:0}
+.layout{grid-template-columns:230px minmax(0,1fr)}aside{order:-1}
+.box{border:0;border-radius:0;padding:0;background:none;margin-bottom:24px}
+.menu .tab,.filter-btn{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 4px;text-align:left;box-shadow:none}
+.menu .end{margin:0}.filter-btn b{display:none}
+.filters{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.filters input[type=search],.filters select{flex:1;min-width:170px;width:auto;padding:8px 10px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink);font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:28px 24px}
+.card{border:0;border-radius:0;padding:0;margin:0;background:none;gap:6px}
+.card-img{order:-2;height:200px;object-fit:cover;border-radius:0}.card-header{order:-1}
+.category-badge{color:var(--green);text-transform:uppercase}.card h3{font-family:'Source Sans 3',sans-serif;font-size:1.35rem}
+.tip-box{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-size:1rem;padding:0;border:0}
+.tip-box.open{display:block}.more{align-self:flex-start;border:0;background:none;padding:0;color:var(--blue);font:600 .9rem 'Source Sans 3',sans-serif;cursor:pointer}
+@media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr);gap:0}aside{display:contents}aside>*{order:2}aside>.m-social{order:-2}aside>.m-exp{order:-1}.layout>div{order:0;margin-bottom:28px}}
+.hero{justify-content:space-between;padding:34px 36px;border-radius:18px;background:linear-gradient(#ffffff14 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,#ffffff14 1px,transparent 1px) 0 0/26px 26px,linear-gradient(120deg,#14213d,#2257d6)}
+.hero p{font-size:1.1rem;opacity:.9}.hero svg{width:210px;flex:none}
+@media(max-width:700px){.hero{padding:24px 20px}.hero svg{display:none}}
+/* jornal moderno */
+body,body:not(.dark){--bg:#fff;--card:#fff;--ink:#121212;--mut:#55585e;--line:#e2e2e2;--blue:#1565c0}
+body.dark{--bg:#121212;--card:#1b1b1b;--ink:#f2f2f2;--mut:#b5b8be;--line:#333;--blue:#64a8f5}
+[data-cat="Matemática"],[data-category="Matemática"]{--c:#d62839}[data-cat="Geometria"],[data-category="Geometria"]{--c:#0b8f5a}[data-cat="GeoGebra"],[data-category="GeoGebra"]{--c:#1565c0}[data-cat="Cálculo"],[data-category="Cálculo"]{--c:#7b2cbf}[data-cat="Métodos Numéricos"],[data-category="Métodos Numéricos"]{--c:#d96c00}[data-cat="Puzzles de Geometria"],[data-category="Puzzles de Geometria"]{--c:#c2187a}
+.box h2{border:0;border-top:4px solid var(--ink);padding-top:8px;font-size:1rem}
+.filter-btn{border-left:5px solid var(--c,var(--ink));padding-left:10px}
+.grid{gap:28px 24px}.card{border-top:4px solid var(--c,var(--ink));padding-top:12px}
+.card:first-child{grid-column:1/-1}.card:first-child .card-img{height:auto;max-height:440px}.card:first-child h3{font-size:clamp(1.6rem,4vw,2.5rem)}
+.card h3{font-family:'Playfair Display',serif;font-size:1.4rem}
+.category-badge{background:var(--c,var(--ink));color:#fff;padding:2px 10px;font-size:.75rem}
+.tip-box{color:var(--mut)}
+</style></head><body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WPKBPZM2"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class="wrap"><div class="wrap"><div class="hero">
+<div><h1>Matemática que você pode mexer</h1><p>Dicas, applets de GeoGebra, cálculo, métodos numéricos e geometria.</p></div>
+<svg viewBox="0 0 200 180" aria-hidden="true" fill="none" stroke-width="2.5"><circle cx="100" cy="100" r="70" stroke="#7fd1a8"/><path d="M30 100H170L135 39.4Z" stroke="#fff"/><path d="M135 39.4V100" stroke="#f4a623" stroke-dasharray="6 5"/><g fill="#f4a623"><circle cx="30" cy="100" r="5"/><circle cx="170" cy="100" r="5"/><circle cx="135" cy="39.4" r="5"/></g></svg>
+</div></div>
+<div class="wrap layout">
+<div><div class="filters"><input type="search" id="searchInput" placeholder="Buscar por título, dica ou categoria..." aria-label="Buscar"><select id="catSel" aria-label="Categoria"><option value="Todos">Todas as categorias</option><option>Matemática</option><option>Geometria</option><option>GeoGebra</option><option>Cálculo</option><option>Métodos Numéricos</option><option>Puzzles de Geometria</option></select><select id="sortSel" aria-label="Ordenar"><option value="">Ordem publicada</option><option value="az">Título (A–Z)</option></select></div>
+<section id="ggbBox" class="box" hidden>
+<h2>GeoGebra Classic</h2>
+<iframe id="ggbFrame" title="GeoGebra Classic" data-src="https://www.geogebra.org/classic" style="width:100%;height:75vh;min-height:420px;border:0;border-radius:10px;background:#fff" allowfullscreen></iframe>
+</section>
+<div class="status-bar"><span id="statusText">Carregando dados...</span><span id="countText"></span></div>
+<div class="tools"><button id="refreshBtn" class="btn">↻ Atualizar</button><button id="addBtn" class="btn btn-primary">＋ Adicionar Dica</button><button id="exportBtn" class="btn">⬇ Exportar JSON</button></div>
+<main id="cardsGrid" class="grid"></main></div>
+<aside>
+<div class="box menu"><a class="tab" href="#">Início</a><a class="tab" href="https://www.geogebra.org/classic" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 21 19H3Z"/><circle cx="12" cy="13.5" r="3.5"/></svg>GeoGebra Classic ↗</a><button id="ggbBtn" class="tab" aria-expanded="false" aria-controls="ggbBox">📐 Usar GeoGebra aqui</button><button id="appBtn" class="tab" aria-haspopup="dialog">🧩 Abrir aplicativo</button><button id="themeToggle" class="tab end" aria-label="Alternar tema">🌙</button></div>
+<div class="box m-social"><h2>Siga o canal</h2><nav class="social" aria-label="Redes sociais do canal"><a class="icon" href="https://tiktok.com/@oprofessordematematica" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a><a class="icon" href="https://www.youtube.com/@GeogebraOficial" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a><a class="icon" href="https://www.instagram.com/puzzles.geometria" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a class="icon" href="https://t.me/professordematematica" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><i class="fa-brands fa-telegram" aria-hidden="true"></i></a></nav></div>
+<div class="box"><h2>Marcadores</h2><nav class="tiles" aria-label="Áreas"><button class="filter-btn active" data-category="Todos"><b>∞</b>Todos<small></small></button><button class="filter-btn" data-category="Matemática"><b>∑</b>Matemática<small></small></button><button class="filter-btn" data-category="Geometria"><b>△</b>Geometria<small></small></button><button class="filter-btn" data-category="GeoGebra"><b>◎</b>GeoGebra<small></small></button><button class="filter-btn" data-category="Cálculo"><b>∫</b>Cálculo<small></small></button><button class="filter-btn" data-category="Métodos Numéricos"><b>≈</b>Métodos Numéricos<small></small></button><button class="filter-btn" data-category="Puzzles de Geometria"><b>✦</b>Puzzles de Geometria<small></small></button></nav></div>
+<section id="rankingBox" class="box" hidden>
+<h2>Postagens populares</h2>
+<ol id="rankingList"></ol>
+</section>
+<div class="box m-exp"><h2>Experimente</h2>
+<iframe id="expFrame" src="https://www.geogebra.org/classic/nztvpjrd?embed" title="Exemplo interativo no GeoGebra" loading="lazy" allowfullscreen style="display:block;width:100%;height:340px;border:1px solid var(--line);border-radius:8px;background:#fff"></iframe>
+<p style="margin:8px 0 0;font-size:.9rem"><a id="expLink" href="https://www.geogebra.org/classic/nztvpjrd" target="_blank" rel="noopener noreferrer">Abrir em tela maior ↗</a></p></div>
+<div class="box"><h2>Ebook</h2><a class="btn btn-amazon" href="https://link.amazon/B05dat2Uu" target="_blank" rel="noopener noreferrer sponsored">📚 Aprendendo GeoGebra</a><a class="btn btn-amazon" style="margin-top:10px" href="https://link.amazon/B00v7cCOp" target="_blank" rel="noopener noreferrer sponsored">📘 Fundamentos de Matemática</a><button type="button" id="expBtn" class="btn btn-amazon" style="display:flex;width:100%;margin-top:10px;text-align:left">🔄 Alternar exemplo</button></div>
+</aside></div>
+<!-- Modal Adicionar / Editar -->
+  <div id="postModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Nova Dica</h2>
+        <button id="closeModalBtn" class="btn btn-sm">✕</button>
+      </div>
+      <form id="postForm">
+        <input type="hidden" id="editIndex" value="" />
+        <div class="form-group">
+          <label for="titulo">Título *</label>
+          <input type="text" id="titulo" required placeholder="Ex: Teorema de Pitágoras dinâmico" />
+        </div>
+        <div class="form-group">
+          <label for="categoria">Categoria</label>
+          <select id="categoria"><option>Matemática</option><option>Geometria</option><option>GeoGebra</option><option>Cálculo</option><option>Métodos Numéricos</option><option>Puzzles de Geometria</option></select>
+        </div>
+        <div class="form-group">
+          <label for="applet">Endereço do Applet (URL)</label>
+          <input type="url" id="applet" placeholder="https://www.geogebra.org/m/..." />
+        </div>
+        <div class="form-group">
+          <label for="imagem">Caminho para a Imagem (URL ou caminho local)</label>
+          <input type="text" id="imagem" placeholder="imagens/exemplo.png ou https://..." />
+        </div>
+        <div class="form-group">
+          <label for="dica">Dica (Caixa de conteúdo) *</label>
+          <textarea id="dica" required placeholder="Escreva a dica ou explicação passo a passo..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="cancelModalBtn" class="btn">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Postagem</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Lightbox -->
+  <div id="lightbox" class="modal-backdrop">
+    <img id="lightboxImg" class="lightbox-img" src="" alt="Imagem ampliada" />
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const JSON_FILE = 'dicas-matematica-geogebra.json';
+    const STORAGE_KEY = 'dicas_matematica_geogebra_cache';
+    const THEME_KEY = 'dicas_theme';
+
+    let posts = [];
+    let currentCategory = 'Todos';
+
+    const cardsGrid = document.getElementById('cardsGrid');
+    const statusText = document.getElementById('statusText');
+    const countText = document.getElementById('countText');
+    const searchInput = document.getElementById('searchInput');
+    const postModal = document.getElementById('postModal');
+    const postForm = document.getElementById('postForm');
+    const modalTitle = document.getElementById('modalTitle');
+    const editIndexInput = document.getElementById('editIndex');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const toast = document.getElementById('toast');
+    const themeToggle = document.getElementById('themeToggle');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.body.classList.add('dark');
+        themeToggle.textContent = '☀️';
+      } else {
+        document.body.classList.remove('dark');
+        themeToggle.textContent = '🌙';
+      }
+      localStorage.setItem(THEME_KEY, theme);
+    }
+
+    applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+
+    themeToggle.addEventListener('click', () => {
+      const next = document.body.classList.contains('dark') ? 'light' : 'dark';
+      applyTheme(next);
+    });
+
+    function normalizePost(item, idx) {
+      return {
+        id: item.id ?? Date.now() + idx,
+        titulo: item.titulo ?? item.title ?? 'Sem título',
+        categoria: item.categoria ?? item.category ?? 'GeoGebra',
+        applet: item.applet ?? item.appletUrl ?? item.url ?? '',
+        imagem: item.imagem ?? item.image ?? item.img ?? '',
+        dica: item.dica ?? item.tip ?? item.conteudo ?? item.content ?? ''
+      };
+    }
+
+    async function loadFromGitHub(forceRefresh = false) {
+      statusText.textContent = 'Buscando dados atualizados do GitHub...';
+      try {
+        // Cache-busting forte para celulares (Android/iOS) e CDN do GitHub Pages
+        const cacheBuster = `v=${Date.now()}&r=${Math.random().toString(36).slice(2)}`;
+        const url = `./${JSON_FILE}?${cacheBuster}`;
+
+        const response = await fetch(url, {
+          method: 'GET',
+          cache: 'no-store',
+          headers: {
+            'Cache-Control': 'no-cache, no-store, must-revalidate',
+            'Pragma': 'no-cache'
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error(`Erro HTTP ${response.status} ao carregar ${JSON_FILE}`);
+        }
+
+        const data = await response.json();
+        const rawList = Array.isArray(data)
+          ? data
+          : (Array.isArray(data.postagens) ? data.postagens : (Array.isArray(data.dicas) ? data.dicas : []));
+
+        posts = rawList.map(normalizePost);
+
+        // Atualiza o cache local apenas como backup offline
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+
+        const hora = new Date().toLocaleTimeString('pt-BR');
+        statusText.textContent = `Sincronizado com ${JSON_FILE} às ${hora}`;
+        if (forceRefresh) showToast('Dados atualizados do GitHub!');
+      } catch (err) {
+        console.error(err);
+        const backup = localStorage.getItem(STORAGE_KEY);
+        if (backup) {
+          posts = JSON.parse(backup);
+          statusText.textContent = `Sem conexão com ${JSON_FILE}. Exibindo cópia offline salva.`;
+          showToast('Exibindo backup local (erro ao buscar JSON).');
+        } else {
+          posts = [];
+          statusText.textContent = `Não foi possível carregar ${JSON_FILE}. Verifique se o arquivo está na mesma pasta do index.html.`;
+        }
+      }
+      renderCards();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderCards() {
+      const term = searchInput.value.trim().toLowerCase();
+
+      const filtered = posts
+        .map((post, originalIndex) => ({ post, originalIndex }))
+        .filter(({ post }) => {
+          const matchCategory = currentCategory === 'Todos' || post.categoria === currentCategory;
+          const matchTerm = !term ||
+            post.titulo.toLowerCase().includes(term) ||
+            post.dica.toLowerCase().includes(term) ||
+            post.categoria.toLowerCase().includes(term);
+          return matchCategory && matchTerm;
+        });
+      if (document.getElementById('sortSel').value === 'az') filtered.sort((a, b) => a.post.titulo.localeCompare(b.post.titulo, 'pt-BR'));
+
+      document.querySelectorAll('.filter-btn').forEach(t => {
+        const c = t.dataset.category, n = posts.filter(p => c === 'Todos' || p.categoria === c).length;
+        t.querySelector('small').textContent = n ? n + (n > 1 ? ' dicas' : ' dica') : 'em breve';
+      });
+      countText.textContent = `${filtered.length} de ${posts.length} dica(s)`;
+
+      if (filtered.length === 0) {
+        cardsGrid.innerHTML = `<div class="empty-state">Ainda não há dicas aqui. Escolha outra área ou mude a busca.</div>`;
+        return;
+      }
+
+      cardsGrid.innerHTML = filtered.map(({ post, originalIndex }) => {
+        const imgHtml = post.imagem
+          ? `<img class="card-img" src="${escapeHtml(post.imagem)}" alt="${escapeHtml(post.titulo)}" loading="lazy" onclick="openLightbox('${escapeHtml(post.imagem).replace(/'/g, "\\'")}')" onerror="this.style.display='none'" />`
+          : '';
+
+        const appletHtml = post.applet
+          ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(post.applet)}" target="_blank" rel="noopener noreferrer">Abrir Applet ↗</a>`
+          : '';
+
+        const amazonHtml = `<a class="btn btn-amazon btn-sm" href="https://link.amazon/B09SxpKBu" target="_blank" rel="noopener noreferrer sponsored">🛒 Ver na Amazon</a>`;
+
+        return `
+          <article class="card" data-cat="${escapeHtml(post.categoria)}" data-post-id="${escapeHtml(post.id)}">
+            <div class="card-header">
+              <h3 class="card-title">${escapeHtml(post.titulo)}</h3>
+              <span class="category-badge">${escapeHtml(post.categoria)}</span>
+            </div>
+            ${imgHtml}
+            <div class="tip-box">${escapeHtml(post.dica)}</div>
+            <button class="more" onclick="this.textContent = this.previousElementSibling.classList.toggle('open') ? 'Ler menos' : 'Ler mais'">Ler mais</button>
+            <div class="card-footer">
+              <div class="card-links">
+                ${appletHtml}
+                ${amazonHtml}
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm" onclick="editPost(${originalIndex})">Editar</button>
+                <button class="btn btn-danger btn-sm" onclick="deletePost(${originalIndex})">Excluir</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openModal(isEdit = false) {
+      modalTitle.textContent = isEdit ? 'Editar Dica' : 'Nova Dica';
+      postModal.classList.add('open');
+    }
+
+    function closeModal() {
+      postModal.classList.remove('open');
+      postForm.reset();
+      editIndexInput.value = '';
+    }
+
+    window.editPost = function(index) {
+      const p = posts[index];
+      if (!p) return;
+      editIndexInput.value = index;
+      document.getElementById('titulo').value = p.titulo;
+      document.getElementById('categoria').value = p.categoria;
+      document.getElementById('applet').value = p.applet;
+      document.getElementById('imagem').value = p.imagem;
+      document.getElementById('dica').value = p.dica;
+      openModal(true);
+    };
+
+    window.deletePost = function(index) {
+      if (!confirm('Deseja realmente excluir esta dica? (Lembre-se de exportar o JSON e enviar para o GitHub)')) return;
+      posts.splice(index, 1);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+      renderCards();
+      showToast('Dica removida. Exporte o JSON para atualizar o GitHub.');
+    };
+
+    window.openLightbox = function(src) {
+      lightboxImg.src = src;
+      lightbox.classList.add('open');
+    };
+
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+
+    document.getElementById('addBtn').addEventListener('click', () => {
+      editIndexInput.value = '';
+      postForm.reset();
+      openModal(false);
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+
+    postForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const idx = editIndexInput.value;
+      const newPost = {
+        id: idx !== '' ? posts[Number(idx)].id : Date.now(),
+        titulo: document.getElementById('titulo').value.trim(),
+        categoria: document.getElementById('categoria').value,
+        applet: document.getElementById('applet').value.trim(),
+        imagem: document.getElementById('imagem').value.trim(),
+        dica: document.getElementById('dica').value.trim()
+      };
+
+      if (idx !== '') {
+        posts[Number(idx)] = newPost;
+        showToast('Dica atualizada! Exporte o JSON para salvar no GitHub.');
+      } else {
+        posts.unshift(newPost);
+        showToast('Nova dica adicionada! Exporte o JSON para salvar no GitHub.');
+      }
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+      renderCards();
+      closeModal();
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(posts, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = JSON_FILE;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(`${JSON_FILE} exportado!`);
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', () => {
+      loadFromGitHub(true);
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCategory = btn.dataset.category;
+        renderCards();
+      });
+    });
+
+    searchInput.addEventListener('input', renderCards);
+    document.getElementById('sortSel').addEventListener('change', renderCards);
+    const catSel = document.getElementById('catSel');
+    catSel.addEventListener('change', () => document.querySelector(`.filter-btn[data-category="${catSel.value}"]`).click());
+    document.querySelectorAll('.filter-btn').forEach(b => b.addEventListener('click', () => catSel.value = b.dataset.category));
+
+    if (new URLSearchParams(location.search).has('admin')) document.body.classList.add('admin');
+
+
+    // Sempre busca do GitHub ao abrir a página
+    loadFromGitHub(false);
+  </script>
+
+<!-- CONTADOR DE VISUALIZAÇÕES -->
+<style>
+  .views-badge{display:inline-flex;align-items:center;gap:5px;margin-left:10px;
+    padding:6px 10px;border:1px solid currentColor;border-radius:999px;
+    font-size:14px;line-height:1;vertical-align:middle;opacity:.8}
+  .views-badge svg{width:16px;height:16px}
+</style>
+<script>
+(function () {
+  var API = "https://abacus.jasoncameron.dev";
+  var NS = "danielcnn.github.io";
+  var ONLINE = location.hostname === NS;   // testes no computador não contam
+  var cache = {}, queue = Promise.resolve();
+
+  // O serviço limita a frequência de pedidos, então eles vão em fila
+  function request(action, key) {
+    var result = queue.then(function () {
+      return fetch(API + "/" + action + "/" + NS + "/" + key).then(function (r) {
+        if (r.status === 404) return 0;
+        if (!r.ok) throw new Error(r.status);
+        return r.json().then(function (d) { return d.value; });
+      });
+    });
+    queue = result.catch(function () {}).then(function () {
+      return new Promise(function (ok) { setTimeout(ok, 400); });
+    });
+    return result;
+  }
+
+  function slug(text) {
+    return ("post-" + text.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")).slice(0, 64);
+  }
+
+  // Monta o ranking com as 5 postagens mais vistas
+  function ranking() {
+    var top = posts.map(function (p) {
+      var key = ("post-" + String(p.id).toLowerCase().replace(/[^a-z0-9-]+/g, "-")).slice(0, 64);
+      return { post: p, views: cache[key] || 0 };
+    }).filter(function (x) { return x.views > 0; })
+      .sort(function (a, b) { return b.views - a.views; })
+      .slice(0, 5);
+
+    var list = document.getElementById("rankingList");
+    list.textContent = "";
+    top.forEach(function (x) {
+      var li = document.createElement("li");
+      var item = document.createElement(/^https?:/i.test(x.post.applet) ? "a" : "span");
+      if (item.tagName === "A") {
+        item.href = x.post.applet;
+        item.target = "_blank";
+        item.rel = "noopener noreferrer";
+      }
+      item.textContent = x.post.titulo;
+      li.append(item, " (" + x.views.toLocaleString("pt-BR") + " visualizações)");
+      list.appendChild(li);
+    });
+    document.getElementById("rankingBox").hidden = top.length === 0;
+  }
+
+  function show(key, value) {
+    cache[key] = value;
+    ranking();
+    document.querySelectorAll('.views-badge[data-key="' + key + '"] b')
+      .forEach(function (b) { b.textContent = value.toLocaleString("pt-BR"); });
+  }
+
+  // Conta 1 vez por dia, por navegador, por postagem
+  function count(key) {
+    if (!ONLINE) return;
+    var mark = "visto:" + key, today = new Date().toDateString();
+    try {
+      if (localStorage.getItem(mark) === today) return;
+      localStorage.setItem(mark, today);
+    } catch (e) {}
+    request("hit", key).then(function (v) { show(key, v); }).catch(function () {});
+  }
+
+  // Só conta quando o título fica 2 segundos visível na tela
+  var timers = new Map();
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      clearTimeout(timers.get(en.target));
+      if (en.isIntersecting) {
+        timers.set(en.target, setTimeout(function () {
+          count(en.target.dataset.viewsKey);
+          observer.unobserve(en.target);
+        }, 2000));
+      }
+    });
+  }, { threshold: 1 });
+
+  var LINKS = 'a[href*="amazon."], a[href*="amzn."], a[href*="link.amazon"]';
+  var TITLES = 'h2, h3, h4, [class*="title"], [class*="titulo"]';
+
+  function addBadges() {
+    document.querySelectorAll(LINKS).forEach(function (link) {
+      if (link.closest("header") || link.closest(".actions") || /Aprendendo GeoGebra/i.test(link.textContent)) return;
+      if (link.nextElementSibling && link.nextElementSibling.matches(".views-badge")) return;
+
+      // Sobe no HTML até achar o cartão da postagem (o que tem o título)
+      var card = link.parentElement, title = null;
+      while (card && card !== document.body) {
+        if (card.querySelectorAll(LINKS).length > 1) return;
+        title = card.querySelector(TITLES);
+        if (title) break;
+        card = card.parentElement;
+      }
+      if (!title) return;
+
+      var postId = card.dataset.postId;
+      var key = postId ? ("post-" + String(postId).toLowerCase().replace(/[^a-z0-9-]+/g, "-")).slice(0, 64) : slug(title.textContent.trim());
+      var badge = document.createElement("span");
+      badge.className = "views-badge";
+      badge.dataset.key = key;
+      badge.title = "Visualizações";
+      badge.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
+        '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>…</b>';
+      link.insertAdjacentElement("afterend", badge);
+
+      title.dataset.viewsKey = key;
+      observer.observe(title);
+
+      if (key in cache) show(key, cache[key]);
+      else {
+        cache[key] = 0;
+        request("get", key).then(function (v) { show(key, Math.max(v, cache[key])); })
+          .catch(function () {});
+      }
+    });
+  }
+
+  // As postagens são carregadas depois, então observamos a página
+  new MutationObserver(addBadges).observe(document.body, { childList: true, subtree: true });
+  addBadges();
+})();
+</script>
+<script>
+document.getElementById('ggbBtn').addEventListener('click', function () {
+  var box = document.getElementById('ggbBox'), f = document.getElementById('ggbFrame');
+  box.hidden = !box.hidden;
+  if (!box.hidden && !f.src) f.src = f.dataset.src;   // só carrega no primeiro clique
+  this.setAttribute('aria-expanded', !box.hidden);
+  this.textContent = box.hidden ? '📐 Usar GeoGebra aqui' : '✕ Fechar GeoGebra';
+});
+</script>
+<script>document.querySelector('.hero').dataset.date = new Date().toLocaleDateString('pt-BR', { weekday:'long', day:'numeric', month:'long', year:'numeric' });</script>
+<dialog id="appBox" aria-label="Aplicativo GeoGebra" style="width:100vw;height:100vh;height:100dvh;max-width:100vw;max-height:100vh;max-height:100dvh;margin:0;padding:0;border:0;background:#fff">
+<div style="display:flex;flex-direction:column;height:100%">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#14213d;color:#fff"><strong>Aplicativo GeoGebra</strong><button id="appClose" class="btn btn-sm">✕ Fechar</button></div>
+<iframe id="appFrame" title="Aplicativo GeoGebra" data-src="https://www.geogebra.org/classic/cgt6f9ca?embed" style="flex:1;width:100%;border:0" allowfullscreen></iframe>
+</div></dialog>
+<script>
+(function(){
+  var d = document.getElementById('appBox'), f = document.getElementById('appFrame');
+  document.getElementById('appBtn').addEventListener('click', function () {
+    if (!f.src) f.src = f.dataset.src;
+    d.showModal();
+  });
+  document.getElementById('appClose').addEventListener('click', function () { d.close(); });
+})();
+</script>
+<script>
+document.getElementById('expBtn').addEventListener('click', function () {
+  var f = document.getElementById('expFrame'), a = document.getElementById('expLink');
+  var id = a.href.indexOf('nztvpjrd') > -1 ? 'djw7dh4t' : 'nztvpjrd';
+  a.href = 'https://www.geogebra.org/classic/' + id;
+  f.src = a.href + '?embed';
+  f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+</script>
+</body></html>
