@@ -1,5 +1,13 @@
 [
   {
+    "id": 1798624854709,
+    "titulo": "Geometria Espacial - Tetratedro e Prisma",
+    "categoria": "GeoGebra",
+    "applet": "https://drive.google.com/file/d/1hrrkQVHgnNyY1oJN0d7ZztNKn4BRSuzP/view?usp=sharing",
+    "imagem": "http://danielcnn.github.io/sitetutorial/ggespacial.png",
+    "dica": "Applets criados com geogebra, sobre geometria espacial."
+  },
+  {
     "id": 1798544471818,
     "titulo": "Geogebra Interativo",
     "categoria": "GeoGebra",
