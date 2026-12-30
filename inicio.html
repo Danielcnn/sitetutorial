@@ -108,7 +108,7 @@ body,body:not(.dark){--bg:#fff}body.dark{--bg:#0f1a30}
 .category-badge{color:var(--green);text-transform:uppercase}.card h3{font-family:'Source Sans 3',sans-serif;font-size:1.35rem}
 .tip-box{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-size:1rem;padding:0;border:0}
 .tip-box.open{display:block}.more{align-self:flex-start;border:0;background:none;padding:0;color:var(--blue);font:600 .9rem 'Source Sans 3',sans-serif;cursor:pointer}
-@media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr);gap:0}aside{display:contents}aside>*{order:2}aside>.m-social{order:-2}aside>.m-exp{order:-1}.layout>div{order:0;margin-bottom:28px}}
+@media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr);gap:0}aside{display:contents}aside>*{order:2}aside>.m-social{order:-2}.layout>div{order:0;margin-bottom:28px}}
 .hero{justify-content:space-between;padding:34px 36px;border-radius:18px;background:linear-gradient(#ffffff14 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,#ffffff14 1px,transparent 1px) 0 0/26px 26px,linear-gradient(120deg,#14213d,#2257d6)}
 .hero p{font-size:1.1rem;opacity:.9}.hero svg{width:210px;flex:none}
 @media(max-width:700px){.hero{padding:24px 20px}.hero svg{display:none}}
@@ -125,15 +125,17 @@ body.dark{--bg:#121212;--card:#1b1b1b;--ink:#f2f2f2;--mut:#b5b8be;--line:#333;--
 .tip-box{color:var(--mut)}
 .posts-box{height:92vh;min-height:720px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:8px;scrollbar-gutter:stable}
 .posts-box:focus-visible{outline:2px solid var(--blue)}
-.posts-box .card:first-child .card-img{max-height:300px}
+.posts-box .card:first-child .card-img{max-height:420px;object-fit:contain;background:#fff}
 @media(max-width:800px){.posts-box{height:85vh;min-height:560px;padding:10px}}
 .lab{margin-bottom:40px}
-.lab-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start}
-.lab-list{display:flex;flex-direction:column;gap:10px;max-height:85vh;overflow-y:auto}
-.lab-list .btn{flex:none;justify-content:center;text-align:center}
-.lab-list .btn[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-.lab iframe{display:block;width:100%;height:85vh;min-height:620px;border:1px solid var(--line);border-radius:8px;background:#fff}
-@media(max-width:800px){.lab-grid{grid-template-columns:minmax(0,1fr)}.lab-list{max-height:220px}.lab iframe{height:75vh;min-height:480px}}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+.lab select{width:100%;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:600 1rem 'Source Sans 3',sans-serif;cursor:pointer}
+.lab option{padding:8px 6px}
+.lab{max-width:1100px;margin-left:auto;margin-right:auto}
+.lab-applet{width:100%;min-height:200px;background:#fff;overflow:hidden}
+@media(max-width:800px){.lab-grid{grid-template-columns:minmax(0,1fr)}}
+.wrap{max-width:1600px}
+@media(min-width:801px){.layout>div{align-self:stretch;display:flex;flex-direction:column}.posts-box{flex:1 0 0;height:auto;min-height:max(92vh,720px)}}
 </style></head><body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WPKBPZM2"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -158,42 +160,92 @@ body.dark{--bg:#121212;--card:#1b1b1b;--ink:#f2f2f2;--mut:#b5b8be;--line:#333;--
 <h2>Postagens populares</h2>
 <ol id="rankingList"></ol>
 </section>
-<div class="box m-exp"><h2>Experimente</h2>
-<iframe id="expFrame" src="https://www.geogebra.org/classic/cgt6f9ca?embed" title="Exemplo interativo no GeoGebra" loading="lazy" allowfullscreen style="display:block;width:100%;height:340px;border:1px solid var(--line);border-radius:8px;background:#fff"></iframe>
-<p style="margin:8px 0 0;font-size:.9rem"><a id="expLink" href="https://www.geogebra.org/classic/nztvpjrd" target="_blank" rel="noopener noreferrer">Abrir em tela maior ↗</a></p>
-<button type="button" id="expBtn" class="btn btn-amazon" style="display:flex;width:100%;margin-top:10px;justify-content:center;text-align:left">🔄 Alternar exemplo</button></div>
 <div class="box"><h2>Ebook</h2><a class="btn btn-amazon" href="https://link.amazon/B05dat2Uu" target="_blank" rel="noopener noreferrer sponsored">📚 Aprendendo GeoGebra</a><a class="btn btn-amazon" style="margin-top:10px" href="https://link.amazon/B00v7cCOp" target="_blank" rel="noopener noreferrer sponsored">📘 Fundamentos de Matemática</a></div>
 </aside></div>
 <div class="wrap"><section class="box lab" aria-labelledby="labTitle">
 <h2 id="labTitle">Applets para praticar</h2>
 <div class="lab-grid">
-<div id="labList" class="lab-list"></div>
-<div><iframe id="labFrame" title="Applet GeoGebra" loading="lazy" allowfullscreen></iframe>
+<select id="labList" size="3" aria-label="Escolha um applet"></select>
+<div><div id="labFrame" class="lab-applet"><div id="labApplet"></div></div>
 <p style="margin:8px 0 0"><a id="labLink" target="_blank" rel="noopener noreferrer">Abrir em tela maior ↗</a></p></div>
 </div></section></div>
+<script src="https://www.geogebra.org/apps/deployggb.js"></script>
 <script>
 (function () {
   // Para publicar outro applet, acrescente uma linha: ["Nome", "código depois de /m/"]
   var applets = [
     ["Sistema de equações", "v94pxzph"],
     ["Método de Newton-Raphson - Versão 01", "pvu9s7qr"],
-    ["Gerando integrais definidas", "x7afn8db"]
+    ["Gerando integrais definidas", "x7afn8db"],
+    ["Teorema do Ângulo Externo", "xs9kvzfx"],
+    ["Soma dos ângulos internos de um polígono regular", "jgsbmvct"],
+    ["Polígono de 5 lados", "rmgwrveh"],
+    ["Triângulo retângulo (1)", "ztxs5zxp"],
+    ["Circunferência inscrita", "d2yzhaef"],
+    ["BP - 2027", "hckrwvbg"],
+    ["SBM ENA PROFMAT 2017 Questão 03", "sbwrvwfc"],
+    ["Equação da reta tangente", "jfnahqbx"],
+    ["Puzzle 03", "gg89j66c"],
+    ["Triângulos retângulos - Verificação", "wyvu92zb"],
+    ["Incentro", "wfyvyttw"],
+    ["Triângulo retângulo (2)", "hehqnzqu"],
+    ["Matriz Inversa (1)", "jmgmvdhc"],
+    ["Matriz Inversa (2)", "uafqcgbt"],
+    ["Regra dos Trapézios", "yw7td2pa"],
+    ["Área do triângulo (1)", "yucgazcu"],
+    ["Cópia de 2 Teorema de Euclides [Quiz]", "sk2b3dc8"],
+    ["Integrais Definidas", "h4rxxsth"],
+    ["Método da Bissecção", "hpe3wd4s"],
+    ["Método da Bisseção", "gytj39mz"],
+    ["Ângulo inscrito (1)", "mvd5v8wb"],
+    ["Ângulo inscrito (2)", "c73hb2vf"],
+    ["Quadrante (1)", "r76duy7n"],
+    ["Área de regiões sombreadas (1)", "n2ezvq9z"],
+    ["Regra dos trapézios [Aplicativo]", "cgt6f9ca"],
+    ["Teorema de Euclides (Quiz)", "kxtguwvk"],
+    ["Teorema de Pitágoras (Quiz)", "suzhghe4"],
+    ["Eneágono", "reumdsz8"],
+    ["Área do paralelogramo - construção QUIZ", "rsv2bjxc"],
+    ["Cópia de Soma dos ângulos internos de um triângulo", "xczfhrn5"],
+    ["Quadrante (2)", "kkzmktre"],
+    ["Cópia de Matriz Inversa", "aygc3h7c"],
+    ["Sem Título", "ywwk3rjk"],
+    ["Função - Tabela de Pontos", "qpdrdwcq"],
+    ["Área entre curvas", "fq3svwcz"],
+    ["Área de regiões sombreadas (2)", "n4ux532t"],
+    ["Área de regiões sombreadas (3)", "embjnchk"],
+    ["Teorema de Varignon", "xu33yvsr"],
+    ["Proporção perfeita", "xjcm7shb"],
+    ["Teorema de Euclides [Quiz]", "yyjchhc4"],
+    ["2 Teorema de Euclides [Quiz]", "ntqmfsgs"],
+    ["Área do triângulo 4", "ugjzpfn7"],
+    ["Área do triângulo 3", "memh9zww"],
+    ["Área do triângulo 2", "zav8gxvx"],
+    ["Área do triângulo (2)", "y5jz3erf"],
+    ["(x^3 - 2x + 1 = 0) - Método da Bissecção", "ptsaynu8"],
+    ["Valor de uma função num ponto", "cg9dechk"]
   ];
   var list = document.getElementById("labList"),
       frame = document.getElementById("labFrame"),
       link = document.getElementById("labLink");
   function open(i) {
-    frame.src = "https://www.geogebra.org/material/iframe/id/" + applets[i][1];
-    frame.title = applets[i][0];
+    // Ajusta o applet à largura do quadro e calcula a altura sozinho
+    frame.innerHTML = '<div id="labApplet"></div>';
+    frame.setAttribute("aria-label", applets[i][0]);
+    new GGBApplet({
+      material_id: applets[i][1],
+      scaleContainerClass: "lab-applet",
+      autoHeight: true,
+      allowUpscale: true,
+      borderColor: "#ffffff",
+      showFullscreenButton: true
+    }, true).inject("labApplet");
     link.href = "https://www.geogebra.org/m/" + applets[i][1];
-    Array.prototype.forEach.call(list.children, function (b, n) { b.setAttribute("aria-pressed", n === i); });
+    list.selectedIndex = i;
   }
-  applets.forEach(function (a, i) {
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "btn btn-amazon"; b.textContent = a[0];
-    b.onclick = function () { open(i); };
-    list.appendChild(b);
-  });
+  applets.forEach(function (a) { list.add(new Option(a[0])); });
+  list.size = 3; // itens visíveis; os demais aparecem ao rolar
+  list.onchange = function () { open(list.selectedIndex); };
   open(0);
 })();
 </script>
@@ -688,14 +740,5 @@ document.getElementById('ggbBtn').addEventListener('click', function () {
   });
   document.getElementById('appClose').addEventListener('click', function () { d.close(); });
 })();
-</script>
-<script>
-document.getElementById('expBtn').addEventListener('click', function () {
-  var f = document.getElementById('expFrame'), a = document.getElementById('expLink');
-  var id = a.href.indexOf('nztvpjrd') > -1 ? 'djw7dh4t' : 'nztvpjrd';
-  a.href = 'https://www.geogebra.org/classic/' + id;
-  f.src = a.href + '?embed';
-  f.scrollIntoView({ behavior: 'smooth', block: 'center' });
-});
 </script>
 </body></html>
