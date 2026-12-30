@@ -31,57 +31,59 @@ fetch(API + "/hit/" + NS + "/" + key, { keepalive: true }).catch(function () {})
     })(window,document,'script','dataLayer','GTM-WPKBPZM2');</script>
     
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 <style>
-:root{--bg:#f5f8fc;--card:#fff;--ink:#14213d;--mut:#5a6785;--line:#d5deec;--blue:#2257d6;--green:#1d7a4c;--amber:#f4a623}
-body.dark{--bg:#0f1a30;--card:#18263f;--ink:#eef2fb;--mut:#a9b6d3;--line:#2d3e60;--blue:#5b8cff}
-*{box-sizing:border-box}body{margin:0;font:16px/1.6 'Source Sans 3',system-ui,sans-serif;color:var(--ink);background:var(--bg) linear-gradient(var(--line) 1px,transparent 1px) 0 0/28px 28px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px)}
-.container{max-width:1100px;margin:auto;padding:20px}
-header{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;padding:24px 0}
-h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:0 0 10px}h1{font-size:clamp(2rem,5vw,3.4rem)}
-figure{margin:0;background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:12px;text-align:center}figure svg{width:100%;max-height:250px}figure input{width:90%}
-.btn{display:inline-flex;gap:6px;align-items:center;padding:10px 18px;border:2px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.95rem;font-weight:600;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 var(--ink);transition:.12s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)}.btn:active{transform:translateY(3px);box-shadow:none}
-.btn-primary{background:var(--blue);color:#fff}.btn-amazon{background:var(--amber);color:#14213d}.card-links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.btn-danger{color:#c62828}.btn-sm{padding:5px 12px;font-size:.85rem}
+:root{--bg:#f6f8fc;--card:#fff;--ink:#14213d;--mut:#5a6785;--line:#dbe3f1;--blue:#2257d6;--green:#1d7a4c;--amber:#f4a623}
+body.dark{--bg:#0f1a30;--card:#18263f;--ink:#eef2fb;--mut:#a9b6d3;--line:#2d3e60;--blue:#3f74ea;--green:#55c28c}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:16px/1.6 'Source Sans 3',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+.container{max-width:1100px;margin:auto;padding:0 20px 40px}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:0 0 10px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 0}
+.brand{font:800 1.2rem 'Bricolage Grotesque',sans-serif}
+.social{display:flex;gap:8px}
+.icon{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.15rem;text-decoration:none;cursor:pointer}
+.icon:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+header{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;padding:36px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/28px 28px,var(--card)}
+h1{font-size:clamp(2rem,5vw,3.3rem)}header p{color:var(--mut);font-size:1.1rem}
+figure{margin:0;text-align:center}figure svg{width:100%;max-height:260px}figure input{width:80%}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:10px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:600 .95rem 'Source Sans 3',sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--blue)}.btn-primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn-amazon{background:var(--amber);border-color:var(--amber);color:#14213d}.btn-danger{color:#c62828}.btn-sm{padding:6px 12px;font-size:.85rem}
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.filter-btn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:12px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;font-family:inherit;font-size:1rem;font-weight:600;cursor:pointer}
-.filter-btn b{font-size:1.8rem;color:var(--green)}.filter-btn small{color:var(--mut)}
-.filter-btn.active{border-color:var(--blue);box-shadow:inset 0 -5px var(--blue)}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.tiles{display:flex;gap:8px;overflow-x:auto;padding:20px 0 12px}
+.filter-btn{flex:none;display:flex;gap:8px;align-items:center;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:600 .95rem 'Source Sans 3',sans-serif;cursor:pointer}
+.filter-btn b{color:var(--green);font-size:1.15rem}.filter-btn small{color:var(--mut);font-weight:400}
+.filter-btn.active{background:var(--ink);border-color:var(--ink);color:var(--bg)}.filter-btn.active :is(b,small){color:inherit}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}.toolbar input{flex:1;min-width:220px}
 body:not(.admin) :is(#addBtn,#exportBtn,.card-actions){display:none}
-input[type=search],.modal :is(input,select,textarea){width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
-.status-bar{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--mut);margin:12px 0;font-size:.9rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px}
-.card,.modal,.empty-state{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}.card{display:flex;flex-direction:column;gap:12px}
-.card-header,.card-footer,.modal-header{display:flex;justify-content:space-between;gap:10px;align-items:center}.card-footer{margin-top:auto}
-.category-badge{color:var(--green);font-weight:600;font-size:.85rem}.card-img{width:100%;height:180px;object-fit:contain;background:#fff;border-radius:10px;cursor:zoom-in}
-.tip-box{border-left:4px solid var(--amber);padding-left:12px;white-space:pre-wrap;max-height:10em;overflow:auto}.empty-state{grid-column:1/-1;text-align:center}
+input[type=search],.modal :is(input,select,textarea){width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+.status-bar{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--mut);margin:8px 0 16px;font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:20px}
+.card,.modal,.empty-state,.ranking{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}.card{display:flex;flex-direction:column;gap:12px}
+.ranking{margin-top:16px}.ranking a{color:var(--blue);font-weight:600}
+.card-header,.card-footer,.modal-header{display:flex;justify-content:space-between;gap:10px;align-items:center}.card-footer{margin-top:auto}.card-links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.category-badge{color:var(--green);font-weight:600;font-size:.85rem}.card-img{width:100%;height:180px;object-fit:contain;background:#fff;border-radius:12px;cursor:zoom-in}
+.tip-box{color:var(--mut);white-space:pre-wrap;max-height:10em;overflow:auto}.empty-state{grid-column:1/-1;text-align:center}
 .modal-backdrop{display:none;position:fixed;inset:0;background:#000b;place-items:center;padding:16px;z-index:9}.modal-backdrop.open{display:grid}
 .modal{width:min(520px,100%);max-height:90vh;overflow:auto}.modal form>div{margin-bottom:10px;gap:10px}.lightbox-img{max-width:95%;max-height:90vh}.modal-footer{display:flex;justify-content:flex-end}
 .toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;z-index:10}.toast.show{opacity:1}
-.ranking{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}.ranking a{color:var(--blue);font-weight:600}
-@media(max-width:700px){header{grid-template-columns:1fr}}
+@media(max-width:700px){header{grid-template-columns:1fr;padding:22px}}
 </style></head><body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WPKBPZM2"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="container">
+<div class="topbar"><span class="brand">△ Matemática e GeoGebra</span><nav class="social" aria-label="Redes sociais do canal"><a class="icon" href="https://tiktok.com/@oprofessordematematica" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a><a class="icon" href="https://www.youtube.com/@GeogebraOficial" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a><a class="icon" href="https://www.instagram.com/puzzles.geometria" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a class="icon" href="https://t.me/professordematematica" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><i class="fa-brands fa-telegram" aria-hidden="true"></i></a><button id="themeToggle" class="icon" aria-label="Alternar tema">🌙</button></nav></div>
 <header><div><h1>Matemática que você pode mexer</h1><p>Dicas, applets de GeoGebra e desafios de cálculo, métodos numéricos e geometria.</p>
-<button id="themeToggle" class="btn" aria-label="Alternar tema">🌙</button>
-<nav class="actions" aria-label="Redes sociais do canal">
-<a class="btn" href="https://tiktok.com/@oprofessordematematica" target="_blank" rel="noopener noreferrer">🎵 TikTok</a>
-<a class="btn" href="https://www.youtube.com/@GeogebraOficial" target="_blank" rel="noopener noreferrer">▶️ YouTube</a>
-<a class="btn" href="https://www.instagram.com/puzzles.geometria" target="_blank" rel="noopener noreferrer">📷 Instagram</a>
-<a class="btn" href="https://t.me/professordematematica" target="_blank" rel="noopener noreferrer">✈️ Telegram</a>
-</nav></div>
+<div class="actions"><a class="btn btn-primary" href="https://www.geogebra.org/classic" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 21 19H3Z"/><circle cx="12" cy="13.5" r="3.5"/></svg>GeoGebra Classic ↗</a><button id="ggbBtn" class="btn" aria-expanded="false" aria-controls="ggbBox">📐 Usar GeoGebra aqui</button><a class="btn" href="https://link.amazon/B05dat2Uu" target="_blank" rel="noopener noreferrer sponsored">📚 Aprendendo GeoGebra</a></div>
+
+</div>
 <figure><svg viewBox="-55 15 250 180" role="img" aria-label="Dois quadrados, um girado, com a área comum sombreada">
 <polygon id="sombra" fill="#f4a623" opacity=".6"/><rect x="70" y="70" width="120" height="120" fill="none" stroke="#1d7a4c" stroke-width="3"/>
 <rect id="azul" x="70" y="70" width="120" height="120" fill="none" stroke="#2257d6" stroke-width="3"/></svg>
 <input id="ang" type="range" min="0" max="90" value="30" aria-label="Ângulo α"></figure></header>
 <nav class="tiles" aria-label="Áreas"><button class="filter-btn active" data-category="Todos"><b>∞</b>Todos<small></small></button><button class="filter-btn" data-category="Matemática"><b>∑</b>Matemática<small></small></button><button class="filter-btn" data-category="Geometria"><b>△</b>Geometria<small></small></button><button class="filter-btn" data-category="GeoGebra"><b>◎</b>GeoGebra<small></small></button><button class="filter-btn" data-category="Cálculo"><b>∫</b>Cálculo<small></small></button><button class="filter-btn" data-category="Métodos Numéricos"><b>≈</b>Métodos Numéricos<small></small></button><button class="filter-btn" data-category="Puzzles de Geometria"><b>✦</b>Puzzles de Geometria<small></small></button></nav>
-<div class="actions"><a class="btn" href="https://link.amazon/B05dat2Uu" target="_blank" rel="noopener noreferrer sponsored">📚 Aprendendo GeoGebra</a>
-<a class="btn" href="https://www.geogebra.org/classic" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 21 19H3Z"/><circle cx="12" cy="13.5" r="3.5"/></svg>GeoGebra Classic ↗</a>
-<button id="ggbBtn" class="btn" aria-expanded="false" aria-controls="ggbBox">📐 Usar GeoGebra aqui</button>
-<button id="refreshBtn" class="btn">↻ Atualizar</button><button id="addBtn" class="btn btn-primary">＋ Adicionar Dica</button><button id="exportBtn" class="btn">⬇ Exportar JSON</button></div>
+
 <section id="ggbBox" class="ranking" hidden>
 <h2>GeoGebra Classic</h2>
 <iframe id="ggbFrame" title="GeoGebra Classic" data-src="https://www.geogebra.org/classic" style="width:100%;height:75vh;min-height:420px;border:0;border-radius:10px;background:#fff" allowfullscreen></iframe>
@@ -90,7 +92,7 @@ input[type=search],.modal :is(input,select,textarea){width:100%;padding:12px;bor
 <h2>⭐ Favoritos: mais vistos</h2>
 <ol id="rankingList"></ol>
 </section>
-<input type="search" id="searchInput" placeholder="Buscar por título, dica ou categoria..." aria-label="Buscar">
+<div class="toolbar"><input type="search" id="searchInput" placeholder="Buscar por título, dica ou categoria..." aria-label="Buscar"><button id="refreshBtn" class="btn">↻ Atualizar</button><button id="addBtn" class="btn btn-primary">＋ Adicionar Dica</button><button id="exportBtn" class="btn">⬇ Exportar JSON</button></div>
 <div class="status-bar"><span id="statusText">Carregando dados...</span><span id="countText"></span></div>
 <main id="cardsGrid" class="grid"></main></div>
 <!-- Modal Adicionar / Editar -->
