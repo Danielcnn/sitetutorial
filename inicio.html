@@ -140,7 +140,7 @@ body.dark{--bg:#121212;--card:#1b1b1b;--ink:#f2f2f2;--mut:#b5b8be;--line:#333;--
 <div class="tools"><button id="refreshBtn" class="btn">↻ Atualizar</button><button id="addBtn" class="btn btn-primary">＋ Adicionar Dica</button><button id="exportBtn" class="btn">⬇ Exportar JSON</button></div>
 <main id="cardsGrid" class="grid"></main></div>
 <aside>
-<div class="box menu"><a class="tab" href="#">Início</a><a class="tab" href="https://www.geogebra.org/classic" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 21 19H3Z"/><circle cx="12" cy="13.5" r="3.5"/></svg>GeoGebra Classic ↗</a><button id="ggbBtn" class="tab" aria-expanded="false" aria-controls="ggbBox">📐 Usar GeoGebra aqui</button><button id="themeToggle" class="tab end" aria-label="Alternar tema">🌙</button></div>
+<div class="box menu"><a class="tab" href="#">Início</a><a class="tab" href="https://www.geogebra.org/classic" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 21 19H3Z"/><circle cx="12" cy="13.5" r="3.5"/></svg>GeoGebra Classic ↗</a><button id="ggbBtn" class="tab" aria-expanded="false" aria-controls="ggbBox">📐 Usar GeoGebra aqui</button><button id="appBtn" class="tab" aria-haspopup="dialog">🧩 Abrir aplicativo</button><button id="themeToggle" class="tab end" aria-label="Alternar tema">🌙</button></div>
 <div class="box m-social"><h2>Siga o canal</h2><nav class="social" aria-label="Redes sociais do canal"><a class="icon" href="https://tiktok.com/@oprofessordematematica" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a><a class="icon" href="https://www.youtube.com/@GeogebraOficial" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a><a class="icon" href="https://www.instagram.com/puzzles.geometria" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a class="icon" href="https://t.me/professordematematica" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><i class="fa-brands fa-telegram" aria-hidden="true"></i></a></nav></div>
 <div class="box"><h2>Marcadores</h2><nav class="tiles" aria-label="Áreas"><button class="filter-btn active" data-category="Todos"><b>∞</b>Todos<small></small></button><button class="filter-btn" data-category="Matemática"><b>∑</b>Matemática<small></small></button><button class="filter-btn" data-category="Geometria"><b>△</b>Geometria<small></small></button><button class="filter-btn" data-category="GeoGebra"><b>◎</b>GeoGebra<small></small></button><button class="filter-btn" data-category="Cálculo"><b>∫</b>Cálculo<small></small></button><button class="filter-btn" data-category="Métodos Numéricos"><b>≈</b>Métodos Numéricos<small></small></button><button class="filter-btn" data-category="Puzzles de Geometria"><b>✦</b>Puzzles de Geometria<small></small></button></nav></div>
 <section id="rankingBox" class="box" hidden>
@@ -148,8 +148,9 @@ body.dark{--bg:#121212;--card:#1b1b1b;--ink:#f2f2f2;--mut:#b5b8be;--line:#333;--
 <ol id="rankingList"></ol>
 </section>
 <div class="box m-exp"><h2>Experimente</h2>
-<iframe src="https://www.geogebra.org/classic/cgt6f9ca?embed" title="Exemplo interativo no GeoGebra" loading="lazy" allowfullscreen style="display:block;width:100%;height:340px;border:1px solid var(--line);border-radius:8px;background:#fff"></iframe>
-<p style="margin:8px 0 0;font-size:.9rem"><a href="https://www.geogebra.org/classic/nztvpjrd" target="_blank" rel="noopener noreferrer">Abrir em tela maior ↗</a></p></div>
+<iframe id="expFrame" src="https://www.geogebra.org/classic/nztvpjrd?embed" title="Exemplo interativo no GeoGebra" loading="lazy" allowfullscreen style="display:block;width:100%;height:340px;border:1px solid var(--line);border-radius:8px;background:#fff"></iframe>
+<p style="margin:8px 0 0;font-size:.9rem"><a id="expLink" href="https://www.geogebra.org/classic/nztvpjrd" target="_blank" rel="noopener noreferrer">Abrir em tela maior ↗</a></p>
+<button type="button" id="expBtn" class="btn btn-amazon" style="display:flex;width:100%;margin-top:10px;justify-content:center;text-align:left">🔄 Alternar exemplo</button></div>
 <div class="box"><h2>Ebook</h2><a class="btn btn-amazon" href="https://link.amazon/B05dat2Uu" target="_blank" rel="noopener noreferrer sponsored">📚 Aprendendo GeoGebra</a><a class="btn btn-amazon" style="margin-top:10px" href="https://link.amazon/B00v7cCOp" target="_blank" rel="noopener noreferrer sponsored">📘 Fundamentos de Matemática</a></div>
 </aside></div>
 <!-- Modal Adicionar / Editar -->
@@ -628,4 +629,28 @@ document.getElementById('ggbBtn').addEventListener('click', function () {
 });
 </script>
 <script>document.querySelector('.hero').dataset.date = new Date().toLocaleDateString('pt-BR', { weekday:'long', day:'numeric', month:'long', year:'numeric' });</script>
+<dialog id="appBox" aria-label="Aplicativo GeoGebra" style="width:100vw;height:100vh;height:100dvh;max-width:100vw;max-height:100vh;max-height:100dvh;margin:0;padding:0;border:0;background:#fff">
+<div style="display:flex;flex-direction:column;height:100%">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#14213d;color:#fff"><strong>Aplicativo GeoGebra</strong><button id="appClose" class="btn btn-sm">✕ Fechar</button></div>
+<iframe id="appFrame" title="Aplicativo GeoGebra" data-src="https://www.geogebra.org/classic/cgt6f9ca?embed" style="flex:1;width:100%;border:0" allowfullscreen></iframe>
+</div></dialog>
+<script>
+(function(){
+  var d = document.getElementById('appBox'), f = document.getElementById('appFrame');
+  document.getElementById('appBtn').addEventListener('click', function () {
+    if (!f.src) f.src = f.dataset.src;
+    d.showModal();
+  });
+  document.getElementById('appClose').addEventListener('click', function () { d.close(); });
+})();
+</script>
+<script>
+document.getElementById('expBtn').addEventListener('click', function () {
+  var f = document.getElementById('expFrame'), a = document.getElementById('expLink');
+  var id = a.href.indexOf('nztvpjrd') > -1 ? 'djw7dh4t' : 'nztvpjrd';
+  a.href = 'https://www.geogebra.org/classic/' + id;
+  f.src = a.href + '?embed';
+  f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+</script>
 </body></html>
