@@ -32,6 +32,7 @@ fetch(API + "/hit/" + NS + "/" + key, { keepalive: true }).catch(function () {})
     
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f8fc;--card:#fff;--ink:#14213d;--mut:#5a6785;--line:#dbe3f1;--blue:#2257d6;--green:#1d7a4c;--amber:#f4a623}
@@ -111,6 +112,17 @@ body,body:not(.dark){--bg:#fff}body.dark{--bg:#0f1a30}
 .hero{justify-content:space-between;padding:34px 36px;border-radius:18px;background:linear-gradient(#ffffff14 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,#ffffff14 1px,transparent 1px) 0 0/26px 26px,linear-gradient(120deg,#14213d,#2257d6)}
 .hero p{font-size:1.1rem;opacity:.9}.hero svg{width:210px;flex:none}
 @media(max-width:700px){.hero{padding:24px 20px}.hero svg{display:none}}
+/* jornal moderno */
+body,body:not(.dark){--bg:#fff;--card:#fff;--ink:#121212;--mut:#55585e;--line:#e2e2e2;--blue:#1565c0}
+body.dark{--bg:#121212;--card:#1b1b1b;--ink:#f2f2f2;--mut:#b5b8be;--line:#333;--blue:#64a8f5}
+[data-cat="Matemática"],[data-category="Matemática"]{--c:#d62839}[data-cat="Geometria"],[data-category="Geometria"]{--c:#0b8f5a}[data-cat="GeoGebra"],[data-category="GeoGebra"]{--c:#1565c0}[data-cat="Cálculo"],[data-category="Cálculo"]{--c:#7b2cbf}[data-cat="Métodos Numéricos"],[data-category="Métodos Numéricos"]{--c:#d96c00}[data-cat="Puzzles de Geometria"],[data-category="Puzzles de Geometria"]{--c:#c2187a}
+.box h2{border:0;border-top:4px solid var(--ink);padding-top:8px;font-size:1rem}
+.filter-btn{border-left:5px solid var(--c,var(--ink));padding-left:10px}
+.grid{gap:28px 24px}.card{border-top:4px solid var(--c,var(--ink));padding-top:12px}
+.card:first-child{grid-column:1/-1}.card:first-child .card-img{height:auto;max-height:440px}.card:first-child h3{font-size:clamp(1.6rem,4vw,2.5rem)}
+.card h3{font-family:'Playfair Display',serif;font-size:1.4rem}
+.category-badge{background:var(--c,var(--ink));color:#fff;padding:2px 10px;font-size:.75rem}
+.tip-box{color:var(--mut)}
 </style></head><body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WPKBPZM2"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -336,7 +348,7 @@ body,body:not(.dark){--bg:#fff}body.dark{--bg:#0f1a30}
         const amazonHtml = `<a class="btn btn-amazon btn-sm" href="https://link.amazon/B09SxpKBu" target="_blank" rel="noopener noreferrer sponsored">🛒 Ver na Amazon</a>`;
 
         return `
-          <article class="card" data-post-id="${escapeHtml(post.id)}">
+          <article class="card" data-cat="${escapeHtml(post.categoria)}" data-post-id="${escapeHtml(post.id)}">
             <div class="card-header">
               <h3 class="card-title">${escapeHtml(post.titulo)}</h3>
               <span class="category-badge">${escapeHtml(post.categoria)}</span>
@@ -624,4 +636,5 @@ document.getElementById('ggbBtn').addEventListener('click', function () {
   this.textContent = box.hidden ? '📐 Usar GeoGebra aqui' : '✕ Fechar GeoGebra';
 });
 </script>
+<script>document.querySelector('.hero').dataset.date = new Date().toLocaleDateString('pt-BR', { weekday:'long', day:'numeric', month:'long', year:'numeric' });</script>
 </body></html>
