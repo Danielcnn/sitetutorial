@@ -1,5 +1,13 @@
 [
   {
+    "id": 1798724157760,
+    "titulo": "Simulador Mega Sena 01",
+    "categoria": "GeoGebra",
+    "applet": "https://www.geogebra.org/m/tvdufj4m",
+    "imagem": "https://danielcnn.github.io/sitetutorial/mega2.png",
+    "dica": "Criei um applet que usa resultados anteriores como base para simular e visualizar o que acontece com os números. Dá para testar, observar os padrões e ver a matemática funcionando na prática, direto no navegador. Agora é com você, vamos embarcar nessa!!!"
+  },
+  {
     "id": 1798667334525,
     "titulo": "Área de regiões sombreadas",
     "categoria": "GeoGebra",
