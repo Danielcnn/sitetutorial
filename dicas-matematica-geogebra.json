@@ -1,5 +1,13 @@
 [
   {
+    "id": 1798914605068,
+    "titulo": "Chuva de verão (animação)",
+    "categoria": "GeoGebra",
+    "applet": "https://www.geogebra.org/m/p5esqzye",
+    "imagem": "http://danielcnn.github.io/sitetutorial/chuva2027.png",
+    "dica": "Animação elaborada em geogebra, sobre a previsão do tempo, muita chuva."
+  },
+  {
     "id": 1798914318916,
     "titulo": "Animação Moinho",
     "categoria": "GeoGebra",
